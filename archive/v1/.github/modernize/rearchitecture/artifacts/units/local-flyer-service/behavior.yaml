@@ -1,0 +1,50 @@
+unit: local-flyer-service
+side_effects:
+  - source_loc: "server.js:22"
+    effect: "Loads only OPENAI_API_KEY from the local .env file when the process environment does not already define it."
+    must_preserve: true
+  - source_loc: "server.js:109"
+    effect: "Reports whether the OpenAI key is configured without returning its value."
+    must_preserve: true
+  - source_loc: "api/generate-artwork/service.js:64"
+    effect: "Tracks a process-local generation count and enforces five requests per 15-minute window."
+    must_preserve: true
+  - source_loc: "api/generate-artwork/service.js:204"
+    effect: "Calls the OpenAI image-generation endpoint with a server-held bearer credential."
+    must_preserve: true
+branches:
+  - source_loc: "server.js:58"
+    condition: "request body exceeds 32 KiB"
+    behavior: "Rejects and destroys the request with status 413."
+    must_preserve: true
+  - source_loc: "server.js:84"
+    condition: "requested static path is outside the explicit allowlist or contains '..'"
+    behavior: "Returns 404 JSON rather than serving the path."
+    must_preserve: true
+  - source_loc: "api/generate-artwork/service.js:120"
+    condition: "model, style, aspect ratio, palette, layout, references, content profile, or text is invalid"
+    behavior: "Rejects the request before rate limiting or provider access."
+    must_preserve: true
+  - source_loc: "api/generate-artwork/service.js:245"
+    condition: "OPENAI_API_KEY is missing or blank"
+    behavior: "Returns 503 with setup guidance."
+    must_preserve: true
+error_paths:
+  - source_loc: "server.js:69"
+    trigger: "Request body is not valid JSON."
+    outcome: "Return 400 JSON with an explicit validation error."
+    contract: "400 { error: string }"
+    must_preserve: true
+  - source_loc: "api/generate-artwork/service.js:216"
+    trigger: "OpenAI returns a non-success status."
+    outcome: "Capture request ID internally and return a sanitized local provider error."
+    contract: "502 { error: string, requestId?: string }"
+    must_preserve: true
+  - source_loc: "server.js:145"
+    trigger: "Unhandled request processing error."
+    outcome: "Log a safe message and return 500 when headers have not been sent."
+    contract: "500 { error: string }"
+    must_preserve: true
+concurrency:
+  model: event-loop
+  tx_boundary: null

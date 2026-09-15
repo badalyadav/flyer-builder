@@ -1,0 +1,65 @@
+contracts:
+  - name: local-service-health
+    unit: local-flyer-service
+    type: rest
+    stability: must_preserve
+    source_loc: "server.js:101"
+    contract:
+      method: "GET"
+      path: "/api/health"
+      request: "No body"
+      response: "200 JSON { localOnly: true, openAiConfigured: boolean }"
+      error: "Unexpected server failures return 500 JSON { error }"
+      auth: "None; loopback-only server"
+    target_contract:
+      method: "GET /api/health -> HealthResponse"
+      notes: "Preserve boolean configuration reporting without exposing the key."
+    semantic_divergence: []
+  - name: browser-artwork-generation
+    unit: flyer-editor-page
+    type: rest
+    stability: must_preserve
+    source_loc: "app.js:753"
+    contract:
+      method: "POST"
+      path: "/api/generate-artwork"
+      request: "JSON { model, style, aspectRatio, title, description, subject, guidance, palette, layout, inspirationIds, contentBlocks, scheduleItemCount }"
+      response: "200 JSON { imageDataUrl, requestId }; imageDataUrl is a PNG data URL"
+      error: "Non-2xx JSON { error, requestId? }; browser displays error text"
+      auth: "No browser credential; server owns OPENAI_API_KEY"
+    target_contract:
+      method: "POST /api/generate-artwork -> ArtworkGenerationResponse"
+      notes: "Keep secrets server-side and preserve actionable JSON errors."
+    semantic_divergence: []
+  - name: local-artwork-generation
+    unit: local-flyer-service
+    type: rest
+    stability: must_preserve
+    source_loc: "server.js:117"
+    contract:
+      method: "POST"
+      path: "/api/generate-artwork"
+      request: "JSON body no larger than 32 KiB; validated generation fields"
+      response: "200 JSON { imageDataUrl, requestId }"
+      error: "400 invalid input; 413 oversized body; 429 local rate limit; 502 provider failure; 503 missing key"
+      auth: "None at local boundary; service injects OPENAI_API_KEY upstream"
+    target_contract:
+      method: "POST /api/generate-artwork -> ArtworkGenerationResponse"
+      notes: "Preserve validation, local rate limiting, timeout, and safe provider errors."
+    semantic_divergence: []
+  - name: openai-image-generation
+    unit: local-flyer-service
+    type: rest
+    stability: may_change
+    source_loc: "api/generate-artwork/service.js:204"
+    contract:
+      method: "POST"
+      path: "https://api.openai.com/v1/images/generations"
+      request: "Bearer-authenticated JSON { model, prompt, size, n: 1 }"
+      response: "JSON data[0].b64_json and x-request-id response header"
+      error: "Any non-2xx result is converted to a safe local 502 response"
+      auth: "Bearer OPENAI_API_KEY"
+    target_contract:
+      method: "requestArtwork(input, apiKey, fetchImpl) -> Promise<{ imageDataUrl, requestId }>"
+      notes: "Provider details may evolve, but the key must remain server-side and provider failures must be sanitized."
+    semantic_divergence: []

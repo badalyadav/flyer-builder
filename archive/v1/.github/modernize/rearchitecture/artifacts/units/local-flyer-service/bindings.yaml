@@ -1,0 +1,33 @@
+unit: local-flyer-service
+bindings:
+  - type: route-declaration
+    name: "GET /api/health"
+    source_loc: "server.js:109"
+    target: "OpenAI configuration health response"
+    must_appear_in_target: true
+    notes: "Must not expose the key."
+  - type: route-declaration
+    name: "POST /api/generate-artwork"
+    source_loc: "server.js:117"
+    target: "Validated artwork-generation service"
+    must_appear_in_target: true
+    notes: "Reads a bounded JSON body and delegates to createArtworkResponse."
+  - type: route-declaration
+    name: "Static GET/HEAD allowlist"
+    source_loc: "server.js:76"
+    target: "Application files"
+    must_appear_in_target: true
+    notes: "Only explicitly allowed browser files are served."
+runtime_config:
+  - key: "OPENAI_API_KEY"
+    source_loc: "server.js:22"
+    source: env
+    default_value: ""
+    must_appear_in_target: true
+    notes: "May be loaded from .env; never sent to the browser."
+  - key: "PORT"
+    source_loc: "server.js:7"
+    source: env
+    default_value: "8787"
+    must_appear_in_target: true
+    notes: "Loopback server port."

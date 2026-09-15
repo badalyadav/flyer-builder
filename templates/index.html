@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flyer Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=10">
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=19"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Flyer Studio home">
+      <span class="brand-mark">FS</span>
+      <span>
+        <strong>Flyer Studio</strong>
+        <small>Build the prompt, then generate</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span id="saveStatus">Ready</span>
+      <button id="newButton" class="button secondary" type="button">Start new</button>
+      <button id="downloadButton" class="button primary" type="button" disabled>Download flyer</button>
+    </div>
+  </header>
+
+  <nav class="workflow-tabs" aria-label="Flyer builder sections">
+    <button class="workflow-tab active" type="button" data-tab="content"><span>1</span><strong>Content</strong><small>Who, what, when</small></button>
+    <span class="tab-line"></span>
+    <button class="workflow-tab" type="button" data-tab="palette"><span>2</span><strong>Palette</strong><small>Color direction</small></button>
+    <span class="tab-line"></span>
+    <button class="workflow-tab" type="button" data-tab="layout"><span>3</span><strong>Layout</strong><small>Composition</small></button>
+    <span class="tab-line"></span>
+    <button class="workflow-tab" type="button" data-tab="assets"><span>4</span><strong>Assets</strong><small>Visual subject</small></button>
+    <span class="tab-line"></span>
+    <button class="workflow-tab" type="button" data-tab="prompt"><span>5</span><strong>Prompt</strong><small>Review</small></button>
+  </nav>
+
+  <main class="workspace">
+    <section class="builder-panel">
+      <div class="tab-content">
+        <section class="tab-panel active" data-panel="content">
+          <div class="intro">
+            <p class="kicker">Content</p>
+            <h1>Tell us about the event.</h1>
+            <p>Start with the essentials. Add optional details only when needed.</p>
+          </div>
+
+          <div class="preset-section required-section">
+            <div class="preset-heading">
+              <div><h2>Organizer</h2></div>
+            </div>
+            <div id="organizerRows" class="preset-rows"></div>
+          </div>
+
+          <div class="preset-section required-section">
+            <div class="preset-heading">
+              <div><h2>Event</h2></div>
+            </div>
+            <div class="field-grid">
+              <label>Event title <b>*</b><input data-field="content.event.title" maxlength="100"></label>
+              <label>Subtitle<input data-field="content.event.subtitle" maxlength="140"></label>
+              <label>Category or series<input data-field="content.event.category" maxlength="60" placeholder="Festival, weekly puja, notice…"></label>
+              <label class="span-2">Description or invitation<textarea data-field="content.event.description" rows="3" maxlength="500"></textarea></label>
+            </div>
+          </div>
+
+          <div class="preset-section required-section">
+            <div class="preset-heading">
+              <div><h2>Date and time</h2></div>
+            </div>
+            <div class="field-grid">
+              <label>Day label<input data-field="content.occurrence.dayLabel" maxlength="40" placeholder="Saturday or Every Tuesday"></label>
+              <label>Recurrence<input data-field="content.occurrence.recurrence" maxlength="80" placeholder="Every Monday"></label>
+              <label>Start date<input data-field="content.occurrence.startDate" type="date"></label>
+              <label>End date<input data-field="content.occurrence.endDate" type="date"></label>
+              <label>Overall start time<input data-field="content.occurrence.startTime" type="time"></label>
+              <label>Overall end time<input data-field="content.occurrence.endTime" type="time"></label>
+            </div>
+          </div>
+
+          <div class="preset-section required-section">
+            <div class="preset-heading">
+              <div><h2>Venue</h2></div>
+            </div>
+            <div class="field-grid">
+              <label>Venue name <b>*</b><input data-field="content.venue.name" maxlength="120"></label>
+              <label>Room or area<input data-field="content.venue.room" maxlength="80"></label>
+              <label class="span-2">Address<textarea data-field="content.venue.address" rows="2" maxlength="240"></textarea></label>
+              <label class="span-2">Accessibility or parking note<input data-field="content.venue.accessibility" maxlength="180"></label>
+            </div>
+          </div>
+
+          <div class="preset-section required-section">
+            <div class="preset-heading">
+              <div><h2>Schedule</h2></div>
+              <button class="text-button" type="button" data-add-row="schedule">+ Add program item</button>
+            </div>
+            <div id="scheduleRows" class="preset-rows"></div>
+          </div>
+
+          <details class="preset-section optional-section">
+            <summary><span>More details</span><small>Optional</small></summary>
+            <div class="optional-content">
+              <div class="subsection-heading"><div><h3>Highlights and notices</h3><small>Admission, registration, closures, dress code, or important announcements</small></div><button class="text-button" type="button" data-add-row="highlights">+ Add</button></div>
+              <div id="highlightRows" class="preset-rows compact"></div>
+
+              <div class="subsection-heading"><div><h3>Sponsors</h3><small>Invite sponsorship or recognize confirmed sponsors</small></div></div>
+              <div class="sponsorship-controls">
+                <label>Sponsorship
+                  <select data-field="content.sponsorship.mode">
+                    <option value="none">Not shown</option>
+                    <option value="open">Call for sponsors</option>
+                    <option value="named">Show sponsors</option>
+                  </select>
+                </label>
+                <div id="openSponsorship" class="sponsorship-open" hidden>
+                  <img src="{{ url_for('static', filename='assets/sponsorship-qr.png') }}?v=1" alt="Default sponsorship QR code">
+                  <label>Contact number<input data-field="content.sponsorship.phone" maxlength="40"></label>
+                  <label>QR destination<input data-field="content.sponsorship.qrUrl" maxlength="240"></label>
+                </div>
+                <div id="namedSponsorship" hidden>
+                  <label>Sponsor heading
+                    <input data-field="content.sponsorship.heading" list="sponsorHeadingOptions" maxlength="80" placeholder="Sponsored by">
+                    <datalist id="sponsorHeadingOptions">
+                      <option value="Sponsored by"></option>
+                      <option value="Brought to you by"></option>
+                      <option value="Presented by"></option>
+                      <option value="With support from"></option>
+                    </datalist>
+                  </label>
+                  <div class="inline-action"><span>Sponsor names</span><button class="text-button" type="button" data-add-row="sponsors">+ Add another</button></div>
+                  <div id="sponsorRows" class="preset-rows compact"></div>
+                </div>
+              </div>
+
+              <div class="subsection-heading"><div><h3>Contact details</h3><small>Phone, website, email, social handle, or other contact</small></div><button class="text-button" type="button" data-add-row="contacts">+ Add</button></div>
+              <div id="contactRows" class="preset-rows compact"></div>
+
+              <div class="subsection-heading"><div><h3>Calls to action</h3><small>Register, donate, sponsor, buy tickets, or scan a QR code</small></div><button class="text-button" type="button" data-add-row="callsToAction">+ Add</button></div>
+              <div id="actionRows" class="preset-rows compact"></div>
+
+              <label>Footer message<textarea data-field="content.footer" rows="2" maxlength="240" placeholder="All are welcome · Har Har Mahadev"></textarea></label>
+            </div>
+          </details>
+        </section>
+
+        <section class="tab-panel" data-panel="palette">
+          <div class="intro">
+            <p class="kicker">Color direction</p>
+            <h1>Choose a palette.</h1>
+            <p>The default matches the notebook. Choose a preset or let the app select one for this prompt.</p>
+          </div>
+          <div class="panel-action-row">
+            <span>Six curated semantic palettes</span>
+            <button id="randomPalette" class="text-button" type="button">Choose for me</button>
+          </div>
+          <div id="paletteGrid" class="choice-grid palette-grid"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="layout">
+          <div class="intro">
+            <p class="kicker">Composition</p>
+            <h1>Choose a layout direction.</h1>
+            <p>The model receives a clear composition instruction. The balanced layout reproduces the notebook default.</p>
+          </div>
+          <div class="panel-action-row">
+            <span>Five controlled layout directions</span>
+            <button id="randomLayout" class="text-button" type="button">Choose for me</button>
+          </div>
+          <div id="layoutGrid" class="choice-grid layout-grid"></div>
+          <div class="canvas-size-section">
+            <div class="panel-action-row"><span>4:5 mobile flyer canvas</span></div>
+            <div class="canvas-size-grid">
+              <button class="canvas-size-option selected" type="button" data-output-size="standard">
+                <strong>Standard</strong><span>1088 × 1360</span><small>Recommended direct 4:5 generation</small>
+              </button>
+              <button class="canvas-size-option" type="button" data-output-size="large">
+                <strong>High resolution</strong><span>2112 × 2640</span><small>Direct 4:5 generation for printing</small>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="assets">
+          <div class="intro">
+            <p class="kicker">Artwork subject</p>
+            <h1>Describe the central image.</h1>
+            <p>Describe the primary artwork and choose whether to include the official organizer logo.</p>
+          </div>
+          <div class="form-section open">
+            <div class="section-title">
+              <span>SHOW</span>
+              <div><h2>Primary visual subject</h2><p>Use one clear sentence.</p></div>
+            </div>
+            <label>Show<textarea data-field="visualSubject" rows="4" maxlength="240" required></textarea></label>
+            <label class="toggle-field">
+              <input data-field="includeLogo" type="checkbox">
+              <span><strong>Include official organizer logo</strong><small>Disable this temporarily for a logo-free flyer.</small></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="prompt">
+          <div class="intro">
+            <p class="kicker">Canonical prompt</p>
+            <h1>Review before generating.</h1>
+            <p>Every active tab contributes to this server-built prompt. Identical prompts share the same fingerprint and cached flyer.</p>
+          </div>
+          <div class="prompt-inspector">
+            <div class="prompt-heading">
+              <span><strong>Compiled prompt</strong><small>Built from all current tab selections</small></span>
+              <span id="promptState" class="status-pill">Building</span>
+            </div>
+            <pre id="compiledPrompt"></pre>
+            <div class="prompt-meta">
+              <span>Prompt fingerprint</span>
+              <code id="promptHash">—</code>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="shared-actions">
+        <div class="generation-summary">
+          <span class="ai-mark">AI</span>
+          <div>
+            <strong>Generate from all current tabs</strong>
+            <small id="selectionSummary">Default palette · Balanced layout</small>
+          </div>
+        </div>
+        <button id="generateButton" class="button generate" type="button">Generate flyer</button>
+        <p id="generateStatus" class="generation-status" role="status">4:5 · 1088 × 1360 · High quality · PNG</p>
+      </div>
+    </section>
+
+    <section class="preview-panel">
+      <div class="preview-toolbar">
+        <div>
+          <span class="preview-label">Generated flyer</span>
+          <strong id="previewStatus">Waiting for generation</strong>
+        </div>
+        <div class="api-indicator"><span id="apiDot"></span><span id="apiStatus">Checking API key</span></div>
+      </div>
+      <div class="canvas-stage">
+        <div class="flyer-frame">
+          <div id="loadingPreview" class="loading-preview" hidden>
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <p>Generating your flyer</p>
+            <small>Creating the image at high quality. This can take a minute or two.</small>
+          </div>
+          <div id="emptyPreview" class="empty-preview">
+            <div class="empty-orbit"><span>ॐ</span></div>
+            <p>Your prompt is ready.</p>
+            <small>Move through the tabs in any order, then use the shared Generate button.</small>
+          </div>
+          <img id="generatedFlyer" alt="Generated event flyer">
+        </div>
+      </div>
+      <div class="preview-footer">
+        <span id="modelSummary">Model loading…</span>
+        <span>Prompt version <code id="promptVersion">—</code></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

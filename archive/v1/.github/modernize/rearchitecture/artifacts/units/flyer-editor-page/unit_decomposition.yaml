@@ -1,0 +1,27 @@
+unit: flyer-editor-page
+commit: false
+candidate_splits:
+  - id: "studio-config.js:4-83"
+    drivers: [concern_split, reuse_split]
+    rationale: "Formats, palettes, built-in artwork, and defaults are configuration catalogs with different change cadence from UI event handling."
+    source_slice: {file: studio-config.js, lines: [4, 83]}
+  - id: "app.js:89-337"
+    drivers: [concern_split, reuse_split]
+    rationale: "SVG primitives and fixed templates form a composition engine that can be tested independently from browser state and network behavior."
+    source_slice: {file: app.js, lines: [89, 337]}
+  - id: "app.js:438-471"
+    drivers: [data_ownership_split, change_cadence_split]
+    rationale: "Event-to-draft normalization owns source provenance and defaults, and will expand independently as the canonical event repository gains richer fields."
+    source_slice: {file: app.js, lines: [438, 471]}
+  - id: "app.js:473-503"
+    drivers: [concern_split, lifecycle_split]
+    rationale: "The current artwork picker conflates final embedded assets with the future inspiration/reference gallery and requires separate selection lifecycles."
+    source_slice: {file: app.js, lines: [473, 503]}
+  - id: "app.js:615-660"
+    drivers: [protocol_split, execution_model_split]
+    rationale: "Artwork generation is asynchronous API-client behavior with loading and error contracts separate from deterministic flyer composition."
+    source_slice: {file: app.js, lines: [615, 660]}
+  - id: "app.js:229-337"
+    drivers: [concern_split, change_cadence_split]
+    rationale: "The three fixed templates contain layout policy; introducing selectable layout propositions requires layout specifications independent of rendering code."
+    source_slice: {file: app.js, lines: [229, 337]}

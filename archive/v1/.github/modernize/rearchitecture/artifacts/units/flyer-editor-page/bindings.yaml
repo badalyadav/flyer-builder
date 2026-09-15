@@ -1,0 +1,45 @@
+unit: flyer-editor-page
+bindings:
+  - type: convention
+    name: "DOMContent execution through deferred end-of-body scripts"
+    source_loc: "index.html:260"
+    target: "data snapshot, studio catalog, QR library, then app.js"
+    must_appear_in_target: true
+    notes: "app.js expects the event snapshot and qrcode global to be available."
+  - type: convention
+    name: "data-editor and named form controls"
+    source_loc: "index.html:42"
+    target: "Editor state synchronization"
+    must_appear_in_target: true
+    notes: "Form element names are used as FlyerDraft property keys."
+  - type: listener
+    name: "form input"
+    source_loc: "app.js:798"
+    target: "State update, count update, render, and draft save"
+    must_appear_in_target: true
+    notes: "Checkboxes map to booleans; other controls map to strings."
+  - type: listener
+    name: "calendar event change"
+    source_loc: "app.js:807"
+    target: "applyEvent"
+    must_appear_in_target: true
+    notes: "Empty selection preserves the current editable content and clears eventId."
+  - type: listener
+    name: "generate artwork click"
+    source_loc: "app.js:861"
+    target: "generateArtwork"
+    must_appear_in_target: true
+    notes: "Generation is an explicit user action."
+  - type: listener
+    name: "download click"
+    source_loc: "app.js:860"
+    target: "downloadPng"
+    must_appear_in_target: true
+    notes: "Both header and preview download buttons invoke the same action."
+runtime_config:
+  - key: "rhtcc-flyer-studio-v1"
+    source_loc: "app.js:13"
+    source: code
+    default_value: "No stored draft"
+    must_appear_in_target: true
+    notes: "Browser localStorage key for the current draft."
