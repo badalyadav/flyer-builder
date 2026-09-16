@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import csv
 import json
 from pathlib import Path
 from typing import Any
@@ -8,10 +7,21 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = ROOT_DIR / "data"
 CATALOG_PATH = DATA_DIR / "flyer-catalog.json"
-CALENDAR_PATTERN = "calendar-events-*.csv"
+PRESET_DIR = DATA_DIR / "presets"
 
-REQUIRED_CATALOG_KEYS = {"organization", "flyerTypes", "programs"}
-REQUIRED_CALENDAR_COLUMNS = {"date", "id", "title", "category", "type_label"}
+REQUIRED_CATALOG_KEYS = {"version", "defaultPresetId", "organization"}
+REQUIRED_PRESET_KEYS = {
+    "id",
+    "name",
+    "description",
+    "flyerType",
+    "event",
+    "occurrence",
+    "schedule",
+    "visualSubject",
+    "palette",
+    "layout",
+}
 
 
 class CatalogError(ValueError):
@@ -24,40 +34,34 @@ def _load_configuration() -> dict[str, Any]:
     except (OSError, json.JSONDecodeError) as error:
         raise CatalogError(f"Could not load flyer catalog: {error}") from error
     if not isinstance(catalog, dict) or not REQUIRED_CATALOG_KEYS.issubset(catalog):
-        raise CatalogError("Flyer catalog must define organization, flyerTypes, and programs.")
+        raise CatalogError("Flyer catalog must define version, defaultPresetId, and organization.")
     return catalog
 
 
-def _load_calendar_events() -> list[dict[str, Any]]:
-    events: list[dict[str, Any]] = []
-    for path in sorted(DATA_DIR.glob(CALENDAR_PATTERN)):
+def _load_presets() -> list[dict[str, Any]]:
+    presets: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    for path in sorted(PRESET_DIR.glob("*.json")):
         try:
-            with path.open("r", encoding="utf-8-sig", newline="") as stream:
-                reader = csv.DictReader(stream)
-                if not reader.fieldnames or not REQUIRED_CALENDAR_COLUMNS.issubset(reader.fieldnames):
-                    raise CatalogError(f"{path.name} is missing required calendar columns.")
-                for row in reader:
-                    if row.get("published", "true").strip().lower() == "false":
-                        continue
-                    events.append(
-                        {
-                            "id": row["id"].strip(),
-                            "date": row["date"].strip(),
-                            "title": row["title"].strip(),
-                            "category": row["category"].strip(),
-                            "typeLabel": row["type_label"].strip(),
-                            "tithi": row.get("tithi", "").strip(),
-                            "description": row.get("description", "").strip(),
-                            "featured": row.get("featured", "").strip().lower() == "true",
-                            "scheduleStatus": row.get("schedule_status", "").strip(),
-                            "scheduleMessage": row.get("schedule_message", "").strip(),
-                        }
-                    )
-        except OSError as error:
+            preset = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
             raise CatalogError(f"Could not load {path.name}: {error}") from error
-    return sorted(events, key=lambda event: (event["date"], event["title"]))
+        if not isinstance(preset, dict) or not REQUIRED_PRESET_KEYS.issubset(preset):
+            raise CatalogError(f"{path.name} is missing required preset fields.")
+        if preset["flyerType"] not in {"event", "recurring"}:
+            raise CatalogError(f"{path.name} has an unsupported flyerType.")
+        if preset["id"] in seen_ids:
+            raise CatalogError(f"Duplicate preset id: {preset['id']}.")
+        seen_ids.add(preset["id"])
+        presets.append(preset)
+    if not presets:
+        raise CatalogError("No flyer preset JSON files were found.")
+    return sorted(presets, key=lambda preset: preset["name"])
 
 
 def load_flyer_catalog() -> dict[str, Any]:
     catalog = _load_configuration()
-    return {**catalog, "calendarEvents": _load_calendar_events()}
+    presets = _load_presets()
+    if catalog["defaultPresetId"] not in {preset["id"] for preset in presets}:
+        raise CatalogError("The default flyer preset does not exist.")
+    return {**catalog, "presets": presets}

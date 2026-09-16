@@ -1,0 +1,47 @@
+{
+  "id": "holi-celebration",
+  "name": "Holi Celebration",
+  "description": "A colorful family Holi gathering with music, food, and community festivities.",
+  "flyerType": "event",
+  "event": {
+    "title": "Holi Celebration",
+    "subtitle": "Festival of Colors",
+    "category": "Festival and community event",
+    "description": "Celebrate the arrival of spring with colors, music, delicious food, and joyful community fun."
+  },
+  "occurrence": {
+    "dayLabel": "Sunday",
+    "startDate": "2027-03-21",
+    "endDate": "",
+    "startTime": "11:00",
+    "endTime": "14:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "11:00",
+      "endTime": "",
+      "title": "Welcome & Puja",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "11:30",
+      "endTime": "",
+      "title": "Playing with Colors",
+      "description": "Family-friendly organic colors."
+    },
+    {
+      "date": "",
+      "startTime": "13:00",
+      "endTime": "",
+      "title": "Music & Lunch",
+      "description": ""
+    }
+  ],
+  "footer": "Come dressed in white and ready for color",
+  "visualSubject": "A joyful family-friendly Holi celebration with clouds of vibrant pink, yellow, blue, and orange color",
+  "palette": "lotus-rose",
+  "layout": "balanced"
+}

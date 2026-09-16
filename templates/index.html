@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=12">
-  <script defer src="{{ url_for('static', filename='app.js') }}?v=22"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=23"></script>
 </head>
 <body>
   <header class="topbar">
@@ -50,22 +50,14 @@
 
           <div class="preset-section required-section starter-section">
             <div class="preset-heading">
-              <div><h2>Choose a flyer template</h2><small>The template determines which source supplies the initial fields. You can edit every populated field afterward.</small></div>
+              <div><h2>Choose a flyer preset</h2><small>Start with a ready-made event and design template. You can edit every populated field afterward.</small></div>
             </div>
             <div class="catalog-grid">
-              <label>Flyer template
-                <select id="flyerType"></select>
-              </label>
-              <label id="calendarEventField"><span>Calendar event <b>*</b> <small>Defaults to today or the next upcoming event</small></span>
-                <select id="calendarEvent">
-                  <option value="">Choose an event</option>
-                </select>
-              </label>
-              <label id="programPresetField"><span id="programPresetLabel">Program preset</span>
-                <select id="programPreset"></select>
+              <label>Flyer preset
+                <select id="flyerPreset"></select>
               </label>
             </div>
-            <p id="catalogHelp" class="catalog-help">Loading calendar and flyer presets…</p>
+            <p id="catalogHelp" class="catalog-help">Loading flyer presets…</p>
           </div>
 
           <div class="preset-section required-section">

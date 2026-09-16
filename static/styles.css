@@ -272,7 +272,7 @@ select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(150, 63, 
 .preset-heading h2 { font-size: 16px; }
 .preset-heading small, .subsection-heading small { color: var(--muted); display: block; font-size: 10px; }
 .field-grid { display: grid; gap: 0 10px; grid-template-columns: 1fr 1fr; }
-.catalog-grid { display: grid; gap: 0 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.catalog-grid { display: grid; gap: 0 10px; grid-template-columns: minmax(0, 1fr); }
 .catalog-grid label { margin-bottom: 4px; }
 .catalog-grid label[hidden] { display: none; }
 .catalog-grid b { color: var(--accent); }

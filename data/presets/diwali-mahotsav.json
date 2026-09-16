@@ -1,0 +1,47 @@
+{
+  "id": "diwali-mahotsav",
+  "name": "Diwali Mahotsav",
+  "description": "A family Diwali celebration with Lakshmi puja, cultural performances, and dinner.",
+  "flyerType": "event",
+  "event": {
+    "title": "Diwali Mahotsav",
+    "subtitle": "Festival of Lights Celebration",
+    "category": "Festival and community event",
+    "description": "Join us for a radiant evening of Lakshmi puja, music, cultural performances, and community dinner."
+  },
+  "occurrence": {
+    "dayLabel": "Sunday",
+    "startDate": "2026-11-08",
+    "endDate": "",
+    "startTime": "17:00",
+    "endTime": "21:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "17:00",
+      "endTime": "",
+      "title": "Lakshmi Ganesh Puja",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Cultural Program",
+      "description": "Music and dance performances."
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Community Dinner",
+      "description": ""
+    }
+  ],
+  "footer": "Wishing everyone a joyful and prosperous Diwali",
+  "visualSubject": "Lakshmi and Ganesha with rows of glowing diyas, an ornate rangoli, marigolds, and golden festive light",
+  "palette": "saffron-sunrise",
+  "layout": "hero-top"
+}

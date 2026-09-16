@@ -1,0 +1,47 @@
+{
+  "id": "radha-ashtami-mahotsava",
+  "name": "Radha Ashtami Mahotsava",
+  "description": "A devotional celebration of the divine appearance of Shri Radha Rani with puja, aarti, prasad, bhajans, and cultural performances.",
+  "flyerType": "event",
+  "event": {
+    "title": "Shri Radhashtami Mahotsav",
+    "subtitle": "Celebrating the Divine Appearance of Shri Radha Rani",
+    "category": "Festival and devotional celebration",
+    "description": "Join us in celebrating the auspicious occasion of Shri Radhashtami and seek the divine blessings of Shri Radha Rani and Shri Krishna."
+  },
+  "occurrence": {
+    "dayLabel": "Friday",
+    "startDate": "2026-09-18",
+    "endDate": "",
+    "startTime": "19:00",
+    "endTime": "",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "19:00",
+      "endTime": "",
+      "title": "Shri Radha Krishna Puja",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:30",
+      "endTime": "",
+      "title": "Aarti & Maha Prasad",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Cultural Program, Bhajan & Nritya",
+      "description": ""
+    }
+  ],
+  "footer": "Radhe Radhe - Jai Shri Radhe",
+  "visualSubject": "Shri Radha and Krishna in ornate pink ceremonial attire beneath jeweled floral arches, framed by pink lotus flowers, garlands, temple bells, and warm golden devotional light",
+  "palette": "maroon-gold",
+  "layout": "hero-top"
+}

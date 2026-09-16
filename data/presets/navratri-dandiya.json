@@ -1,0 +1,47 @@
+{
+  "id": "navratri-dandiya",
+  "name": "Navratri & Dandiya Night",
+  "description": "A festive Navratri evening with Durga puja, garba, dandiya, and prasad.",
+  "flyerType": "event",
+  "event": {
+    "title": "Navratri & Dandiya Night",
+    "subtitle": "An Evening of Devotion, Garba & Celebration",
+    "category": "Festival and cultural celebration",
+    "description": "Celebrate Navratri with family and friends through Durga puja, garba, dandiya, and joyful community festivities."
+  },
+  "occurrence": {
+    "dayLabel": "Sunday",
+    "startDate": "2026-10-11",
+    "endDate": "",
+    "startTime": "17:30",
+    "endTime": "21:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "17:30",
+      "endTime": "",
+      "title": "Durga Puja & Aarti",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Garba & Dandiya",
+      "description": "Bring your dandiya sticks and festive attire."
+    },
+    {
+      "date": "",
+      "startTime": "20:30",
+      "endTime": "",
+      "title": "Maha Prasad",
+      "description": ""
+    }
+  ],
+  "footer": "All ages are welcome",
+  "visualSubject": "Goddess Durga framed by a vibrant garba circle, colorful dandiya sticks, marigolds, and festive lights",
+  "palette": "lotus-rose",
+  "layout": "hero-top"
+}

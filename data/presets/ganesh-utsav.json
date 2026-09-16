@@ -1,0 +1,47 @@
+{
+  "id": "ganesh-utsav",
+  "name": "Ganesh Utsav",
+  "description": "A multi-day Ganesh Chaturthi celebration with puja, aarti, prasad, and visarjan.",
+  "flyerType": "event",
+  "event": {
+    "title": "Ganesh Utsav",
+    "subtitle": "Sri Ganesha Puja & Community Celebration",
+    "category": "Festival and community event",
+    "description": "Join us in welcoming Lord Ganesha with devotion, prayer, music, and community celebration."
+  },
+  "occurrence": {
+    "dayLabel": "September 3-14, 2027",
+    "startDate": "2027-09-03",
+    "endDate": "2027-09-14",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "2027-09-03",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Ganesh Sthapana & Puja",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:15",
+      "endTime": "",
+      "title": "Aarti & Maha Prasad",
+      "description": ""
+    },
+    {
+      "date": "2027-09-14",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Ganesh Visarjan",
+      "description": ""
+    }
+  ],
+  "footer": "Ganpati Bappa Morya!",
+  "visualSubject": "Lord Ganesha surrounded by marigolds, modaks, rangoli, and glowing diyas",
+  "palette": "maroon-gold",
+  "layout": "balanced"
+}

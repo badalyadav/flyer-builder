@@ -1,0 +1,47 @@
+{
+  "id": "maha-shivaratri",
+  "name": "Maha Shivaratri",
+  "description": "An evening Shiva observance with abhishekam, bhajans, aarti, and prasad.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maha Shivaratri",
+    "subtitle": "A Sacred Night of Lord Shiva",
+    "category": "Vrat and devotional observance",
+    "description": "Spend a sacred evening in prayer with Rudra Abhishekam, Shiva bhajans, aarti, and Maha Prasad."
+  },
+  "occurrence": {
+    "dayLabel": "Friday",
+    "startDate": "2027-03-05",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "22:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Rudra Abhishekam",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:30",
+      "endTime": "",
+      "title": "Shiva Bhajans",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "21:00",
+      "endTime": "",
+      "title": "Aarti & Maha Prasad",
+      "description": ""
+    }
+  ],
+  "footer": "Har Har Mahadev! Om Namah Shivaya",
+  "visualSubject": "Lord Shiva and a flower-adorned Shivling beneath moonlight with a trishul, damru, and glowing diyas",
+  "palette": "evening-aarti",
+  "layout": "centered"
+}

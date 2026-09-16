@@ -1,0 +1,47 @@
+{
+  "id": "sundarkand-paath",
+  "name": "Weekly Sundarkand Paath",
+  "description": "A reusable weekly devotional flyer for Sundarkand Paath, aarti, and prasad.",
+  "flyerType": "recurring",
+  "event": {
+    "title": "Sundarkand Paath",
+    "subtitle": "Weekly Sundarkand Paath, Aarti & Maha Prasad",
+    "category": "Recurring devotional program",
+    "description": "Join us for Sundarkand Paath, Aarti, and Maha Prasad."
+  },
+  "occurrence": {
+    "dayLabel": "Every Tuesday",
+    "startDate": "",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": "Every Tuesday"
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Sundarkand Paath",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:30",
+      "endTime": "",
+      "title": "Aarti",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:45",
+      "endTime": "",
+      "title": "Maha Prasad",
+      "description": ""
+    }
+  ],
+  "footer": "Jai Shri Ram",
+  "visualSubject": "Lord Hanuman seated with an open Ramayana, surrounded by marigolds, temple lamps, and warm devotional light",
+  "palette": "maroon-gold",
+  "layout": "schedule-first"
+}

@@ -46,14 +46,18 @@ class AppTests(unittest.TestCase):
         self.assertIn("Create a clean", response.json["prompt"])
         self.assertEqual(len(response.json["promptHash"]), 64)
 
-    def test_flyer_catalog_combines_configuration_and_calendar(self):
+    def test_flyer_catalog_loads_json_presets(self):
         response = self.client.get("/api/flyer-catalog")
         self.assertEqual(response.status_code, 200)
-        self.assertGreater(len(response.json["calendarEvents"]), 100)
-        self.assertEqual(response.json["calendarEvents"][0]["date"][:4], "2026")
-        self.assertEqual({item["id"] for item in response.json["flyerTypes"]}, {"event", "recurring"})
-        self.assertIn("rudra-abhishekam", {item["id"] for item in response.json["programs"]})
-        self.assertIn("satyanarayan-katha", {item["id"] for item in response.json["programs"]})
+        self.assertEqual(response.json["defaultPresetId"], "ganesh-utsav")
+        presets = {item["id"]: item for item in response.json["presets"]}
+        self.assertEqual(len(presets), 7)
+        self.assertEqual(presets["ganesh-utsav"]["event"]["title"], "Ganesh Utsav")
+        self.assertEqual(presets["radha-ashtami-mahotsava"]["occurrence"]["startDate"], "2026-09-18")
+        self.assertEqual(len(presets["radha-ashtami-mahotsava"]["schedule"]), 3)
+        self.assertEqual(presets["sundarkand-paath"]["flyerType"], "recurring")
+        self.assertIn("diwali-mahotsav", presets)
+        self.assertIn("navratri-dandiya", presets)
 
     def test_generate_requires_api_key(self):
         with patch.dict(os.environ, {"OPENAI_API_KEY": ""}):

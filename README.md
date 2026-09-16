@@ -32,13 +32,12 @@ request with quality fixed to `high`.
 
 ## Current workflow
 
-1. Choose one of the two initial flyer templates:
-   - **Events & Festivals** selects the nearest upcoming event from the 2026–2028
-     calendar CSV files by default. An optional program preset can add schedule
-     details without replacing the selected event.
-   - **Recurring Events** requires a reusable preset such as Sundarkand Paath,
-     Satyanarayan Katha, or Rudra Abhishekam. The preset supplies event copy,
-     recurrence, schedule, artwork direction, and footer.
+1. Choose a ready-made flyer preset from one dropdown. Included examples are
+   **Ganesh Utsav**, **Navratri & Dandiya Night**, **Diwali Mahotsav**,
+   **Maha Shivaratri**, **Holi Celebration**, **Radha Ashtami Mahotsava**, and
+   **Weekly Sundarkand Paath**.
+   Each preset supplies the event copy, date or recurrence, schedule, artwork
+   direction, palette, layout, and footer.
 2. Edit the organizer, event, date and time, venue, and program schedule. Expand
    **Optional rich details** for highlights,
    sponsors, contacts, calls to action, and footer copy.
@@ -49,10 +48,9 @@ request with quality fixed to `high`.
 5. Use the shared **Generate flyer** button from any tab.
 6. Download the generated PNG or start again.
 
-Calendar CSV files remain the source of dated festival facts. Shared organization
-details, flyer-type behavior, and reusable program schedules live in
-`data/flyer-catalog.json`, so program information does not need to be duplicated
-across yearly calendars.
+Each preset is a standalone JSON file in `data/presets/`. Add another JSON file
+there to make a new option appear in the dropdown. Shared organization, venue,
+contact, and sponsorship defaults live in `data/flyer-catalog.json`.
 
 The sections are predefined to keep setup practical. The organizer starts with the
 Redmond Hindu Temple & Culture Center name and website logo. Additional rows are
