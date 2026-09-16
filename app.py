@@ -8,6 +8,7 @@ from flask import Flask, jsonify, render_template, request
 from openai import APIConnectionError, OpenAI, OpenAIError
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMediaType
 
+from flyer_catalog import CatalogError, load_flyer_catalog
 from flyer_service import MODEL, OUTPUT_SIZES, PROMPT_VERSION, QUALITY, SIZE, ValidationError, compile_prompt, generate_flyer
 
 load_dotenv()
@@ -33,6 +34,15 @@ def health():
         size=SIZE,
         outputSizes={key: f"{width}x{height}" for key, (width, height) in OUTPUT_SIZES.items()},
     )
+
+
+@app.get("/api/flyer-catalog")
+def flyer_catalog():
+    try:
+        return jsonify(load_flyer_catalog())
+    except CatalogError as error:
+        app.logger.exception("Could not load flyer catalog")
+        return jsonify(error=str(error)), 500
 
 
 @app.post("/api/build-prompt")

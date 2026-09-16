@@ -1,4 +1,4 @@
-const STORAGE_KEY = "flyer-studio-minimal-presets-v8";
+const STORAGE_KEY = "flyer-studio-minimal-presets-v10";
 
 const palettes = [
   { id: "maroon-gold", name: "Temple Maroon", note: "Default", colors: ["#2E1118", "#561824", "#C99435", "#F7E7C3"] },
@@ -19,6 +19,10 @@ const layouts = [
 
 const defaultState = {
   activeTab: "content",
+  catalogVersion: null,
+  flyerType: "event",
+  calendarEventId: "",
+  programId: "none",
   content: {
     organizers: [{ name: "Redmond Hindu Temple & Culture Center" }],
     event: {
@@ -54,7 +58,10 @@ const defaultState = {
       qrUrl: "https://link.clover.com/urlshortener/wbsJ3y",
     },
     sponsors: [{ name: "" }],
-    contacts: [],
+    contacts: [
+      { type: "Phone", label: "Phone", value: "425-766-3352" },
+      { type: "Website", label: "Website", value: "www.rhtcc.org" },
+    ],
     callsToAction: [],
     footer: "",
   },
@@ -74,6 +81,7 @@ let compileTimer;
 let compileSequence = 0;
 let apiReady = false;
 let isGenerating = false;
+let catalog = null;
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -110,6 +118,7 @@ function persistState() {
 function payload() {
   return {
     content: state.content,
+    flyerType: state.flyerType,
     visualSubject: state.visualSubject,
     palette: state.palette,
     layout: state.layout,
@@ -138,6 +147,235 @@ function initialize() {
   checkHealth();
   compilePrompt();
   fitPreview();
+  loadCatalog();
+}
+
+async function loadCatalog() {
+  const help = $("#catalogHelp");
+  try {
+    const response = await fetch("/api/flyer-catalog");
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "The flyer catalog could not be loaded.");
+    catalog = result;
+    buildCatalogChoices();
+  } catch (error) {
+    help.textContent = error.message;
+    help.classList.add("error");
+  }
+}
+
+function buildCatalogChoices() {
+  const flyerType = $("#flyerType");
+  const calendarEvent = $("#calendarEvent");
+  flyerType.replaceChildren(...catalog.flyerTypes.map((item) => option(item.id, item.name)));
+  const empty = option("", "Choose an event");
+  calendarEvent.replaceChildren(empty, ...catalog.calendarEvents.map((event) => (
+    option(event.id, `${event.date} — ${event.title}`)
+  )));
+  const needsInitialization = applyCatalogOrganization();
+  if (!catalog.flyerTypes.some((item) => item.id === state.flyerType)) state.flyerType = "event";
+  flyerType.onchange = () => applyFlyerType(flyerType.value);
+  $("#programPreset").onchange = () => applyProgram($("#programPreset").value);
+  calendarEvent.onchange = () => applyCalendarEvent(calendarEvent.value);
+  if (needsInitialization || !selectionMatchesFlyerType()) {
+    populateFlyerType(state.flyerType);
+    return;
+  }
+  configureCatalogFields();
+  flyerType.value = state.flyerType;
+  calendarEvent.value = state.calendarEventId;
+  $("#programPreset").value = state.programId;
+  updateCatalogHelp();
+}
+
+function applyCatalogOrganization() {
+  if (state.catalogVersion === catalog.version) return false;
+  state.content.organizers = clone(catalog.organization.organizers);
+  state.content.venue = clone(catalog.organization.venue);
+  state.content.contacts = clone(catalog.organization.contacts);
+  state.content.sponsorship = {
+    ...state.content.sponsorship,
+    ...clone(catalog.organization.sponsorship),
+  };
+  state.catalogVersion = catalog.version;
+  return true;
+}
+
+function option(value, label) {
+  const element = document.createElement("option");
+  element.value = value;
+  element.textContent = label;
+  return element;
+}
+
+function applyFlyerType(id) {
+  if (!catalog.flyerTypes.some((item) => item.id === id)) return;
+  populateFlyerType(id);
+}
+
+function populateFlyerType(id) {
+  state.flyerType = id;
+  state.calendarEventId = "";
+  state.programId = "none";
+  state.content.event = { title: "", subtitle: "", category: "", description: "" };
+  state.content.occurrence = {
+    dayLabel: "", startDate: "", endDate: "", startTime: "", endTime: "", recurrence: "",
+  };
+  state.content.schedule = [];
+  state.content.highlights = [];
+  state.content.callsToAction = [];
+  state.content.footer = "";
+  state.content.sponsorship.mode = "none";
+  const flyerType = selectedFlyerType();
+  Object.assign(state.content.event, {
+    category: flyerType.defaults?.category || "",
+    subtitle: flyerType.defaults?.subtitle || "",
+    description: flyerType.defaults?.description || "",
+  });
+  state.content.footer = flyerType.defaults?.footer || "";
+
+  configureCatalogFields();
+  if (flyerType.calendarMode === "required") {
+    const nearest = nearestCalendarEvent();
+    if (nearest) {
+      state.calendarEventId = nearest.id;
+      applyCalendarEventData(nearest);
+    }
+    state.visualSubject = "Traditional devotional artwork appropriate to the selected Hindu festival or observance";
+  } else {
+    state.programId = flyerType.defaultProgramId;
+    applyProgramData(catalog.programs.find((item) => item.id === state.programId));
+  }
+  $("#flyerType").value = state.flyerType;
+  $("#calendarEvent").value = state.calendarEventId;
+  $("#programPreset").value = state.programId;
+  syncContentControls();
+  updateCatalogHelp();
+  promptInputChanged();
+}
+
+function selectedFlyerType() {
+  return catalog.flyerTypes.find((item) => item.id === state.flyerType);
+}
+
+function selectionMatchesFlyerType() {
+  const flyerType = selectedFlyerType();
+  const calendarEvent = catalog.calendarEvents.find((item) => item.id === state.calendarEventId);
+  const hasCurrentCalendarEvent = calendarEvent && calendarEvent.date >= localToday();
+  const hasProgram = catalog.programs.some((item) => (
+    item.id === state.programId && item.id !== "none" && item.supportedFlyerTypes?.includes(state.flyerType)
+  ));
+  return flyerType.calendarMode === "required" ? hasCurrentCalendarEvent : hasProgram && !state.calendarEventId;
+}
+
+function configureCatalogFields() {
+  const flyerType = selectedFlyerType();
+  const usesCalendar = flyerType.calendarMode === "required";
+  $("#calendarEventField").hidden = !usesCalendar;
+  $("#calendarEvent").required = usesCalendar;
+  $("#programPresetLabel").innerHTML = flyerType.programMode === "required"
+    ? "Recurring event preset <b>*</b>"
+    : "Program preset <small>Optional</small>";
+  populateProgramChoices(flyerType);
+}
+
+function populateProgramChoices(flyerType) {
+  const program = $("#programPreset");
+  const choices = catalog.programs.filter((item) => (
+    (item.id === "none" && flyerType.programMode === "optional")
+    || item.supportedFlyerTypes?.includes(flyerType.id)
+  ));
+  program.replaceChildren(...choices.map((item) => option(item.id, item.name)));
+  program.required = flyerType.programMode === "required";
+}
+
+function nearestCalendarEvent() {
+  const today = localToday();
+  return catalog.calendarEvents.find((event) => event.date >= today) || catalog.calendarEvents.at(-1);
+}
+
+function localToday() {
+  const now = new Date();
+  return [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+}
+
+function applyCalendarEventData(event) {
+  state.content.event.title = event.title;
+  state.content.event.category = event.typeLabel || event.category;
+  state.content.event.description = event.description || event.tithi || selectedFlyerType().defaults?.description || "";
+  state.content.occurrence.startDate = event.date;
+  state.content.occurrence.endDate = "";
+  state.content.occurrence.dayLabel = "";
+  state.content.occurrence.recurrence = "";
+}
+
+function applyCalendarEvent(id) {
+  const event = catalog.calendarEvents.find((item) => item.id === id);
+  if (!event) return;
+  state.calendarEventId = id;
+  applyCalendarEventData(event);
+  syncContentControls();
+  updateCatalogHelp();
+  promptInputChanged();
+}
+
+function applyProgramData(program) {
+  if (!program || program.id === "none") {
+    state.content.schedule = [];
+    if (state.flyerType === "event") {
+      const defaults = selectedFlyerType().defaults || {};
+      state.content.event.subtitle = defaults.subtitle || "";
+      state.content.footer = defaults.footer || "";
+      state.content.occurrence.recurrence = "";
+      state.visualSubject = "Traditional devotional artwork appropriate to the selected Hindu festival or observance";
+    }
+    return;
+  }
+  if (state.flyerType === "recurring") {
+    state.content.event = clone(program.event);
+    state.content.occurrence.startDate = "";
+    state.content.occurrence.endDate = "";
+    state.content.occurrence.dayLabel = "";
+    state.content.occurrence.recurrence = program.recurrence;
+  } else {
+    state.content.event.subtitle = program.event.title;
+    state.content.occurrence.recurrence = "";
+  }
+  state.content.schedule = clone(program.schedule);
+  state.content.footer = program.footer;
+  state.visualSubject = program.visualSubject;
+}
+
+function applyProgram(id) {
+  state.programId = id;
+  const program = catalog.programs.find((item) => item.id === id);
+  applyProgramData(program);
+  syncContentControls();
+  updateCatalogHelp();
+  promptInputChanged();
+}
+
+function syncContentControls() {
+  renderRepeaters();
+  $$("[data-field]").forEach((control) => {
+    if (control.type === "checkbox") control.checked = Boolean(getPath(control.dataset.field));
+    else control.value = getPath(control.dataset.field) || "";
+  });
+}
+
+function updateCatalogHelp() {
+  if (!catalog) return;
+  const flyerType = catalog.flyerTypes.find((item) => item.id === state.flyerType);
+  const event = catalog.calendarEvents.find((item) => item.id === state.calendarEventId);
+  const program = catalog.programs.find((item) => item.id === state.programId);
+  const details = [flyerType?.description];
+  if (event) details.push(`Calendar: ${event.title} on ${event.date}.`);
+  if (program && program.id !== "none") details.push(`Program: ${program.description}`);
+  $("#catalogHelp").textContent = details.filter(Boolean).join(" ");
 }
 
 function bindStaticFields() {
@@ -247,10 +485,20 @@ function renderSchedule() {
       createInput("Starts", item.startTime, (value) => updateRow("schedule", index, "startTime", value), { type: "time" }),
       createInput("Ends", item.endTime, (value) => updateRow("schedule", index, "endTime", value), { type: "time" }),
       createInput("Details", item.description, (value) => updateRow("schedule", index, "description", value), { maxLength: 180 }),
-      removeButton("Remove program item", () => removeRow("schedule", index), state.content.schedule.length === 1),
+      removeButton(
+        "Remove program item",
+        () => removeRow("schedule", index),
+        state.content.schedule.length === 1 && flyerTypeRequiresSchedule(),
+      ),
     );
     container.append(row);
   });
+  if (!state.content.schedule.length) {
+    const empty = document.createElement("p");
+    empty.className = "catalog-help";
+    empty.textContent = "No program is needed for this flyer type. Add an item if details become available.";
+    container.append(empty);
+  }
 }
 
 function renderSimpleRows(key, selector, fields) {
@@ -288,10 +536,16 @@ function addRow(key) {
 }
 
 function removeRow(key, index) {
-  if (key === "schedule" && state.content[key].length === 1) return;
+  if (key === "schedule" && state.content[key].length === 1 && flyerTypeRequiresSchedule()) return;
   state.content[key].splice(index, 1);
   renderRepeaters();
   promptInputChanged();
+}
+
+function flyerTypeRequiresSchedule() {
+  return catalog
+    ? Boolean(catalog.flyerTypes.find((item) => item.id === state.flyerType)?.scheduleRequired)
+    : ["event", "recurring"].includes(state.flyerType);
 }
 
 function buildPaletteChoices() {
@@ -504,11 +758,8 @@ function resetFlyer() {
   if (!window.confirm("Start over with the rich default flyer details?")) return;
   localStorage.removeItem(STORAGE_KEY);
   state = clone(defaultState);
-  renderRepeaters();
-  $$("[data-field]").forEach((control) => {
-    if (control.type === "checkbox") control.checked = Boolean(getPath(control.dataset.field));
-    else control.value = getPath(control.dataset.field) || "";
-  });
+  syncContentControls();
+  if (catalog) buildCatalogChoices();
   buildPaletteChoices();
   buildLayoutChoices();
   buildOutputSizeChoices();

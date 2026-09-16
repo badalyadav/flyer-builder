@@ -272,6 +272,19 @@ select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(150, 63, 
 .preset-heading h2 { font-size: 16px; }
 .preset-heading small, .subsection-heading small { color: var(--muted); display: block; font-size: 10px; }
 .field-grid { display: grid; gap: 0 10px; grid-template-columns: 1fr 1fr; }
+.catalog-grid { display: grid; gap: 0 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.catalog-grid label { margin-bottom: 4px; }
+.catalog-grid label[hidden] { display: none; }
+.catalog-grid b { color: var(--accent); }
+.catalog-help {
+  background: #f7f1ea;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+  margin: 8px 0 0;
+  padding: 10px 12px;
+}
 .field-grid label { margin-bottom: 4px; }
 .field-grid .span-2 { grid-column: 1 / -1; }
 .field-grid b { color: var(--accent); }
@@ -614,7 +627,7 @@ select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(150, 63, 
   .group-type { grid-column: 2 / 3; }
   .content-item, .schedule-item { grid-template-columns: 1fr; }
   .schedule-details { grid-column: auto; }
-  .field-grid, .organizer-row, .schedule-row, .simple-row, .sponsors-row, .contacts-row, .callsToAction-row, .sponsorship-open { grid-template-columns: 1fr; }
+  .field-grid, .catalog-grid, .organizer-row, .schedule-row, .simple-row, .sponsors-row, .contacts-row, .callsToAction-row, .sponsorship-open { grid-template-columns: 1fr; }
   .field-grid .span-2 { grid-column: auto; }
   .shared-actions { align-items: stretch; grid-template-columns: 1fr; }
   .generation-status { margin-left: 0; }

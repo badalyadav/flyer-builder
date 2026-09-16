@@ -46,6 +46,15 @@ class AppTests(unittest.TestCase):
         self.assertIn("Create a clean", response.json["prompt"])
         self.assertEqual(len(response.json["promptHash"]), 64)
 
+    def test_flyer_catalog_combines_configuration_and_calendar(self):
+        response = self.client.get("/api/flyer-catalog")
+        self.assertEqual(response.status_code, 200)
+        self.assertGreater(len(response.json["calendarEvents"]), 100)
+        self.assertEqual(response.json["calendarEvents"][0]["date"][:4], "2026")
+        self.assertEqual({item["id"] for item in response.json["flyerTypes"]}, {"event", "recurring"})
+        self.assertIn("rudra-abhishekam", {item["id"] for item in response.json["programs"]})
+        self.assertIn("satyanarayan-katha", {item["id"] for item in response.json["programs"]})
+
     def test_generate_requires_api_key(self):
         with patch.dict(os.environ, {"OPENAI_API_KEY": ""}):
             response = self.client.post("/api/generate-flyer", json={})

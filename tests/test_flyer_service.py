@@ -59,6 +59,7 @@ def valid_payload():
             "footer": "With blessings from the temple family",
         },
         "visualSubject": "Lord Ganesha surrounded by marigolds and glowing diyas",
+        "flyerType": "event",
         "palette": "maroon-gold",
         "layout": "balanced",
         "outputSize": "standard",
@@ -149,6 +150,26 @@ class FlyerServiceTests(unittest.TestCase):
         payload["content"]["highlights"] = [{"label": "", "value": ""}]
         prompt = compile_prompt(payload)["prompt"]
         self.assertNotIn("[Highlights]", prompt)
+
+    def test_calendar_event_flyer_does_not_require_a_program(self):
+        payload = valid_payload()
+        payload["content"]["schedule"] = []
+        prompt = compile_prompt(payload)["prompt"]
+        self.assertNotIn("[Program]", prompt)
+        self.assertIn("calendar-backed event or festival", prompt)
+
+    def test_recurring_flyer_requires_a_schedule(self):
+        payload = valid_payload()
+        payload["flyerType"] = "recurring"
+        payload["content"]["schedule"] = []
+        with self.assertRaisesRegex(ValidationError, "At least one schedule item"):
+            validate_request(payload)
+
+    def test_rejects_deferred_flyer_types(self):
+        payload = valid_payload()
+        payload["flyerType"] = "sponsorship"
+        with self.assertRaisesRegex(ValidationError, "not supported"):
+            validate_request(payload)
 
     def test_content_palette_and_layout_change_fingerprint(self):
         original = compile_prompt(valid_payload())

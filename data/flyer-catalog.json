@@ -1,0 +1,186 @@
+{
+  "version": 2,
+  "organization": {
+    "organizers": [
+      {
+        "name": "Redmond Hindu Temple & Culture Center"
+      }
+    ],
+    "venue": {
+      "name": "Redmond Hindu Temple & Cultural Center",
+      "room": "",
+      "address": "18210 Redmond Way, Suite 300, Redmond, WA 98052",
+      "accessibility": ""
+    },
+    "contacts": [
+      {
+        "type": "Phone",
+        "label": "Phone",
+        "value": "425-766-3352"
+      },
+      {
+        "type": "Website",
+        "label": "Website",
+        "value": "www.rhtcc.org"
+      }
+    ],
+    "sponsorship": {
+      "mode": "none",
+      "heading": "Sponsored by",
+      "phone": "+1 (425) 766-3352",
+      "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"
+    }
+  },
+  "flyerTypes": [
+    {
+      "id": "event",
+      "name": "Events & Festivals",
+      "description": "Select a dated festival or observance from the calendar. A program preset is optional and adds schedule details without replacing the calendar event.",
+      "calendarMode": "required",
+      "programMode": "optional",
+      "scheduleRequired": false,
+      "defaults": {
+        "category": "Festival and community event",
+        "subtitle": "",
+        "description": "Join us for prayer, celebration, and community.",
+        "footer": "All are welcome"
+      }
+    },
+    {
+      "id": "recurring",
+      "name": "Recurring Events",
+      "description": "Select a recurring-event preset. It supplies the event copy, recurrence, schedule, artwork direction, and footer.",
+      "calendarMode": "none",
+      "programMode": "required",
+      "defaultProgramId": "sundarkand",
+      "scheduleRequired": true,
+      "defaults": {
+        "category": "Recurring devotional program",
+        "footer": "All are welcome"
+      }
+    }
+  ],
+  "programs": [
+    {
+      "id": "none",
+      "name": "No program preset",
+      "description": "Keep the current program details.",
+      "recurrence": "",
+      "visualSubject": ""
+    },
+    {
+      "id": "rudra-abhishekam",
+      "name": "Rudra Abhishekam",
+      "description": "Recurring Lord Shiva worship seen in the archived flyers.",
+      "supportedFlyerTypes": ["event", "recurring"],
+      "recurrence": "Every Monday",
+      "visualSubject": "Lord Shiva and a flower-adorned Shivling with a copper abhishekam vessel, trishul, damru, and glowing diyas",
+      "event": {
+        "title": "Rudra Abhishekam",
+        "subtitle": "Weekly Lord Shiva Puja",
+        "category": "Recurring devotional program",
+        "description": "Join us for the sacred Rudra Abhishekam and seek the blessings of Lord Shiva for peace, prosperity, good health, and spiritual well-being."
+      },
+      "schedule": [
+        {
+          "date": "",
+          "startTime": "19:00",
+          "endTime": "",
+          "title": "Rudra Abhishekam",
+          "description": ""
+        },
+        {
+          "date": "",
+          "startTime": "19:30",
+          "endTime": "",
+          "title": "Aarti",
+          "description": ""
+        },
+        {
+          "date": "",
+          "startTime": "19:45",
+          "endTime": "",
+          "title": "Maha Prasad",
+          "description": ""
+        }
+      ],
+      "footer": "Har Har Mahadev! Om Namah Shivaya"
+    },
+    {
+      "id": "sundarkand",
+      "name": "Sundarkand Paath",
+      "description": "Recurring Hanuman devotional program seen in the archived flyers.",
+      "supportedFlyerTypes": ["event", "recurring"],
+      "recurrence": "Every Tuesday",
+      "visualSubject": "Lord Hanuman seated with an open Ramayana, surrounded by marigolds, temple lamps, and warm devotional light",
+      "event": {
+        "title": "Sundarkand Paath",
+        "subtitle": "Weekly Sundarkand Path, Aarti & Maha Prasad",
+        "category": "Recurring devotional program",
+        "description": "Join us for Sundarkand Paath, Aarti, and Maha Prasad."
+      },
+      "schedule": [
+        {
+          "date": "",
+          "startTime": "18:00",
+          "endTime": "",
+          "title": "Sundarkand Path",
+          "description": ""
+        },
+        {
+          "date": "",
+          "startTime": "19:30",
+          "endTime": "",
+          "title": "Aarti",
+          "description": ""
+        },
+        {
+          "date": "",
+          "startTime": "19:45",
+          "endTime": "",
+          "title": "Maha Prasad",
+          "description": ""
+        }
+      ],
+      "footer": "Jai Shri Ram"
+    },
+    {
+      "id": "satyanarayan-katha",
+      "name": "Satyanarayan Katha",
+      "description": "Recurring Satyanarayan puja and katha program.",
+      "supportedFlyerTypes": ["event", "recurring"],
+      "recurrence": "Every Purnima",
+      "visualSubject": "Lord Vishnu as Satyanarayan with Lakshmi, a decorated puja kalash, flowers, fruits, and glowing diyas",
+      "event": {
+        "title": "Satyanarayan Katha",
+        "subtitle": "Sri Satyanarayan Puja & Katha",
+        "category": "Recurring devotional program",
+        "description": "Join us for Sri Satyanarayan Puja and Katha, followed by Aarti and Maha Prasad."
+      },
+      "schedule": [
+        {
+          "date": "",
+          "startTime": "18:00",
+          "endTime": "",
+          "title": "Sri Satyanarayan Puja",
+          "description": ""
+        },
+        {
+          "date": "",
+          "startTime": "19:00",
+          "endTime": "",
+          "title": "Satyanarayan Katha",
+          "description": ""
+        },
+        {
+          "date": "",
+          "startTime": "19:45",
+          "endTime": "",
+          "title": "Aarti & Maha Prasad",
+          "description": ""
+        }
+      ],
+      "footer": "All are welcome"
+    }
+  ]
+}

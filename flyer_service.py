@@ -18,7 +18,7 @@ OUTPUT_SIZES = {
     "large": (2112, 2640),
 }
 SIZE = "1088x1360"
-PROMPT_VERSION = "embedded-sponsorship-qr-v1"
+PROMPT_VERSION = "flyer-intent-catalog-v2"
 LOGO_PATH = Path(__file__).resolve().parent / "static" / "assets" / "logo.png"
 SPONSORSHIP_QR_PATH = Path(__file__).resolve().parent / "static" / "assets" / "sponsorship-qr.png"
 
@@ -48,6 +48,11 @@ TEMPLATE_BACKGROUNDS = {
     "evening-aarti": "#24183E",
 }
 
+FLYER_TYPE_DIRECTIONS = {
+    "event": "This is a calendar-backed event or festival flyer. Give the event and date clear visual hierarchy; show a program only when one is supplied.",
+    "recurring": "This is a recurring-program flyer. Emphasize the recurrence and the repeatable program.",
+}
+
 
 class ValidationError(ValueError):
     pass
@@ -56,6 +61,7 @@ class ValidationError(ValueError):
 @dataclass(frozen=True)
 class FlyerRequest:
     content: dict[str, Any]
+    flyer_type: str
     visual_subject: str
     palette: str
     layout: str
@@ -132,7 +138,7 @@ def _validate_organizers(value: Any) -> list[dict[str, str]]:
     return organizers
 
 
-def _validate_schedule(value: Any) -> list[dict[str, str]]:
+def _validate_schedule(value: Any, *, required: bool) -> list[dict[str, str]]:
     schedule = []
     for index, item in enumerate(_list(value, "Schedule", 20), 1):
         item = _object(item, f"Schedule item {index}")
@@ -145,7 +151,7 @@ def _validate_schedule(value: Any) -> list[dict[str, str]]:
                 "description": _text(item.get("description"), "Schedule description", 180),
             }
         )
-    if not schedule:
+    if required and not schedule:
         raise ValidationError("At least one schedule item is required.")
     return schedule
 
@@ -158,7 +164,7 @@ def _validate_simple_rows(value: Any, name: str, maximum: int, fields: dict[str,
     return rows
 
 
-def _validate_content(value: Any) -> dict[str, Any]:
+def _validate_content(value: Any, *, schedule_required: bool) -> dict[str, Any]:
     content = _object(value, "Content")
     event = _object(content.get("event"), "Event")
     occurrence = _object(content.get("occurrence"), "Date and time")
@@ -189,7 +195,7 @@ def _validate_content(value: Any) -> dict[str, Any]:
             "room": _text(venue.get("room"), "Venue room", 80),
             "accessibility": _text(venue.get("accessibility"), "Accessibility note", 180),
         },
-        "schedule": _validate_schedule(content.get("schedule")),
+        "schedule": _validate_schedule(content.get("schedule", []), required=schedule_required),
         "highlights": _validate_simple_rows(content.get("highlights", []), "Highlights", 8, {"label": 60, "value": 180}),
         "sponsorship": {
             "mode": sponsorship_mode,
@@ -212,6 +218,9 @@ def _validate_content(value: Any) -> dict[str, Any]:
 def validate_request(payload: Any) -> FlyerRequest:
     if not isinstance(payload, dict):
         raise ValidationError("A JSON object is required.")
+    flyer_type = _text(payload.get("flyerType"), "Flyer type", 30) or "event"
+    if flyer_type not in FLYER_TYPE_DIRECTIONS:
+        raise ValidationError("The selected flyer type is not supported.")
     palette = _text(payload.get("palette"), "Palette", 40, required=True)
     if palette not in PALETTE_DIRECTIONS:
         raise ValidationError("The selected palette is not supported.")
@@ -222,7 +231,8 @@ def validate_request(payload: Any) -> FlyerRequest:
     if output_size not in OUTPUT_SIZES:
         raise ValidationError("The selected output size is not supported.")
     return FlyerRequest(
-        content=_validate_content(payload.get("content")),
+        content=_validate_content(payload.get("content"), schedule_required=flyer_type == "recurring"),
+        flyer_type=flyer_type,
         visual_subject=_text(payload.get("visualSubject"), "Visual subject", 240, required=True),
         palette=palette,
         layout=layout,
@@ -382,6 +392,7 @@ def build_prompt(request: FlyerRequest) -> str:
         "VISIBLE COPY:\n"
         f"{_format_content(request.content)}\n\n"
         f"STYLE:\nPalette: {PALETTE_DIRECTIONS[request.palette]}.{category_direction}\n"
+        f"Flyer intent: {FLYER_TYPE_DIRECTIONS[request.flyer_type]}\n"
         f"Subject: {request.visual_subject}.\n{LAYOUT_DIRECTIONS[request.layout]} "
         f"{logo_direction}"
         f"{sponsorship_direction}"
