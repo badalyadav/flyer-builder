@@ -320,7 +320,7 @@ function renderOrganizers() {
   const logo = document.createElement("label");
   logo.className = "organizer-logo";
   const preview = document.createElement("img");
-  preview.src = "/static/assets/logo.svg?v=4";
+  preview.src = "/static/assets/logo.svg?v=36";
   preview.alt = "Redmond Hindu Temple & Culture Center logo";
   logo.append(preview);
   row.append(
