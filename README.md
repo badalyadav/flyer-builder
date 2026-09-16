@@ -16,13 +16,15 @@ python -m venv .venv
 Copy-Item .\.env.example .\.env
 ```
 
-Add your own OpenAI API key to `.env`, then start the application:
+Add your own OpenAI API key to `.env`, then, with the virtual environment
+already active, start the application in development mode:
 
 ```powershell
-.\.venv\Scripts\python.exe .\app.py
+python -m flask --app app run --debug --host 127.0.0.1 --port 8787
 ```
 
-Open <http://127.0.0.1:8787>.
+Open <http://127.0.0.1:8787>. The development server automatically reloads
+when source files change.
 
 The server reads `OPENAI_API_KEY` from the repository-root `.env` file. The key is
 never sent to browser code. Clicking **Generate artwork** makes a paid OpenAI image
