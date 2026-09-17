@@ -173,9 +173,6 @@ select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(150, 63, 
 .toggle-field input { flex: 0 0 auto; height: 18px; margin: 0; width: 18px; }
 .toggle-field span, .toggle-field strong, .toggle-field small { display: block; }
 .toggle-field small { color: var(--muted); font-weight: 400; margin: 3px 0 0; }
-.logo-options { margin-top: 6px; }
-.logo-options[hidden] { display: none; }
-
 .content-group-list { display: grid; gap: 14px; margin-top: 25px; }
 .content-group {
   background: #fbf8f4;

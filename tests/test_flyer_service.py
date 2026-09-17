@@ -9,7 +9,9 @@ from PIL import Image, ImageChops
 
 from flyer_service import (
     MODEL,
+    PALETTE_DIRECTIONS,
     QUALITY,
+    TEMPLATE_BACKGROUNDS,
     ValidationError,
     _build_sponsorship_template,
     _sponsorship_geometry,
@@ -63,8 +65,6 @@ def valid_payload():
         "palette": "maroon-gold",
         "layout": "balanced",
         "outputSize": "standard",
-        "logoSize": "small",
-        "logoFidelity": "high",
     }
 
 
@@ -129,23 +129,11 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertEqual(request.content["event"]["title"], "Ganesh Chaturthi")
         self.assertEqual(request.output_size, "standard")
         self.assertTrue(request.include_logo)
-        self.assertEqual(request.logo_size, "small")
-        self.assertEqual(request.logo_fidelity, "high")
         self.assertEqual(len(request.content["schedule"]), 2)
 
         invalid = valid_payload()
         invalid["content"]["organizers"] = []
         with self.assertRaisesRegex(ValidationError, "At least one organizer"):
-            validate_request(invalid)
-
-        invalid = valid_payload()
-        invalid["logoSize"] = "enormous"
-        with self.assertRaisesRegex(ValidationError, "logo size"):
-            validate_request(invalid)
-
-        invalid = valid_payload()
-        invalid["logoFidelity"] = "maximum"
-        with self.assertRaisesRegex(ValidationError, "logo fidelity"):
             validate_request(invalid)
 
     def test_rejects_invalid_dates_and_times(self):
@@ -207,17 +195,46 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertIn("Do not include or invent an organizer logo", compiled["prompt"])
         self.assertNotEqual(original["promptHash"], compiled["promptHash"])
 
-        changed = valid_payload()
-        changed["logoSize"] = "medium"
-        compiled = compile_prompt(changed)
-        self.assertIn("16% of the canvas", compiled["prompt"])
-        self.assertNotEqual(original["promptHash"], compiled["promptHash"])
+        self.assertIn("roughly 8-10% of the canvas width", original["prompt"])
+        self.assertIn("unchanged, high-fidelity visual asset", original["prompt"])
+        self.assertIn("Do not redraw, regenerate, reinterpret, restyle, simplify", original["prompt"])
 
         changed = valid_payload()
+        changed["logoSize"] = "large"
         changed["logoFidelity"] = "low"
-        compiled = compile_prompt(changed)
-        self.assertIn("fine-detail simplification", compiled["prompt"])
-        self.assertNotEqual(original["promptHash"], compiled["promptHash"])
+        self.assertEqual(original, compile_prompt(changed))
+
+    def test_all_palettes_compile_with_role_based_directions(self):
+        expected_palette_terms = {
+            "maroon-gold": "deep temple maroon",
+            "saffron-sunrise": "luminous saffron",
+            "peacock-jewel": "sapphire blue only for secondary depth",
+            "lotus-rose": "lotus rose for headings",
+            "sandalwood": "dark sandalwood for readable text",
+            "evening-aarti": "midnight indigo as the dominant background",
+            "kumkum-marigold": "kumkum crimson for headings",
+            "temple-jade": "temple jade for headings",
+        }
+        self.assertEqual(set(PALETTE_DIRECTIONS), set(expected_palette_terms))
+        self.assertEqual(set(TEMPLATE_BACKGROUNDS), set(expected_palette_terms))
+
+        fingerprints = set()
+        for palette, expected_term in expected_palette_terms.items():
+            with self.subTest(palette=palette):
+                payload = valid_payload()
+                payload["palette"] = palette
+                compiled = compile_prompt(payload)
+                self.assertIn("60/30/10 hierarchy", compiled["prompt"])
+                self.assertIn(expected_term, compiled["prompt"])
+                fingerprints.add(compiled["promptHash"])
+
+        self.assertEqual(len(fingerprints), len(expected_palette_terms))
+
+    def test_rejects_unsupported_palette(self):
+        payload = valid_payload()
+        payload["palette"] = "festival-rainbow"
+        with self.assertRaisesRegex(ValidationError, "selected palette is not supported"):
+            validate_request(payload)
 
     def test_generation_is_high_quality_and_cached_by_prompt(self):
         images = FakeImages()

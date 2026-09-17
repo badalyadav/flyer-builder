@@ -18,17 +18,51 @@ OUTPUT_SIZES = {
     "large": (2112, 2640),
 }
 SIZE = "1088x1360"
-PROMPT_VERSION = "flyer-intent-catalog-v2"
+PROMPT_VERSION = "flyer-intent-catalog-v4"
 LOGO_PATH = Path(__file__).resolve().parent / "static" / "assets" / "logo.png"
 SPONSORSHIP_QR_PATH = Path(__file__).resolve().parent / "static" / "assets" / "sponsorship-qr.png"
 
 PALETTE_DIRECTIONS = {
-    "maroon-gold": "a deep maroon, warm cream, and antique gold palette",
-    "saffron-sunrise": "a luminous saffron, warm ivory, and ceremonial gold palette",
-    "peacock-jewel": "a rich peacock teal, deep blue, and polished gold palette",
-    "lotus-rose": "a soft lotus rose, warm ivory, and muted gold palette",
-    "sandalwood": "a natural sandalwood, warm cream, and burnished bronze palette",
-    "evening-aarti": "a deep indigo, plum, and glowing diya-gold palette",
+    "maroon-gold": (
+        "use a disciplined 60/30/10 hierarchy: deep temple maroon as the dominant background and framing, "
+        "warm cream for highly readable text and breathing space, and antique gold only for fine borders, "
+        "icons, and ceremonial highlights"
+    ),
+    "saffron-sunrise": (
+        "use a disciplined 60/30/10 hierarchy: warm ivory as the dominant field, burnt vermilion for headings "
+        "and structural panels, luminous saffron as a supporting festival color, and ceremonial gold sparingly "
+        "for ornament and highlights"
+    ),
+    "peacock-jewel": (
+        "use a disciplined 60/30/10 hierarchy: warm ivory or peacock teal as the dominant field, peacock teal "
+        "for borders and structural panels, sapphire blue only for secondary depth, and antique gold sparingly "
+        "for ceremonial highlights; keep body text warm ivory on dark areas or deep teal on light areas"
+    ),
+    "lotus-rose": (
+        "use a disciplined 60/30/10 hierarchy: warm ivory as the dominant field, lotus rose for headings and "
+        "main decorative forms, dusty rose as a supporting tone, and muted gold only for fine ornament and "
+        "ceremonial highlights"
+    ),
+    "sandalwood": (
+        "use a disciplined 60/30/10 hierarchy: warm cream as the dominant field, dark sandalwood for readable "
+        "text and framing, terracotta as a restrained supporting tone, and burnished bronze only for borders "
+        "and sacred accents"
+    ),
+    "evening-aarti": (
+        "use a disciplined 60/30/10 hierarchy: midnight indigo as the dominant background, warm lamp ivory for "
+        "all essential text, restrained vermilion only as a supporting note, and flame gold sparingly for diya "
+        "glow, fine borders, and sacred highlights; do not wash the composition in purple"
+    ),
+    "kumkum-marigold": (
+        "use a disciplined 60/30/10 hierarchy: warm ivory as the dominant field, kumkum crimson for headings "
+        "and framing, marigold orange as the supporting festival color, and antique gold sparingly for fine "
+        "ornament and ceremonial highlights"
+    ),
+    "temple-jade": (
+        "use a disciplined 60/30/10 hierarchy: warm cream as the dominant field, temple jade for headings, "
+        "borders, and structural panels, leaf green only as a supporting botanical tone, and antique gold "
+        "sparingly for sacred ornament and highlights"
+    ),
 }
 
 LAYOUT_DIRECTIONS = {
@@ -39,33 +73,15 @@ LAYOUT_DIRECTIONS = {
     "schedule-first": "Give the program schedule strong visual priority while keeping the artwork clearly visible.",
 }
 
-LOGO_SIZE_DIRECTIONS = {
-    "small": (
-        "Render it as a compact supporting mark near a top corner, no wider than about 10% of the canvas. "
-        "It must not compete with the event title or central artwork. "
-    ),
-    "medium": (
-        "Render it as a supporting mark near the top, no wider than about 16% of the canvas. "
-        "Keep it visually secondary to the event title and central artwork. "
-    ),
-    "large": (
-        "Render it prominently near the top, no wider than about 22% of the canvas. "
-        "Keep it separate from the central artwork. "
-    ),
-}
-
-LOGO_FIDELITY_DIRECTIONS = {
-    "high": "Preserve its exact proportions, colors, lettering, and fine details; do not redraw or stylize it. ",
-    "low": "Preserve its recognizable identity, proportions, and colors; minor fine-detail simplification is acceptable. ",
-}
-
 TEMPLATE_BACKGROUNDS = {
     "maroon-gold": "#5B1520",
     "saffron-sunrise": "#8E3017",
-    "peacock-jewel": "#083B43",
+    "peacock-jewel": "#075E62",
     "lotus-rose": "#7E2448",
     "sandalwood": "#5F3C24",
-    "evening-aarti": "#24183E",
+    "evening-aarti": "#22264B",
+    "kumkum-marigold": "#9E2635",
+    "temple-jade": "#185B4B",
 }
 
 FLYER_TYPE_DIRECTIONS = {
@@ -87,8 +103,6 @@ class FlyerRequest:
     layout: str
     output_size: str
     include_logo: bool
-    logo_size: str
-    logo_fidelity: str
 
 
 def _text(value: Any, name: str, maximum: int, *, required: bool = False) -> str:
@@ -252,12 +266,6 @@ def validate_request(payload: Any) -> FlyerRequest:
     output_size = _text(payload.get("outputSize"), "Output size", 20) or "standard"
     if output_size not in OUTPUT_SIZES:
         raise ValidationError("The selected output size is not supported.")
-    logo_size = _text(payload.get("logoSize"), "Logo size", 20) or "small"
-    if logo_size not in LOGO_SIZE_DIRECTIONS:
-        raise ValidationError("The selected logo size is not supported.")
-    logo_fidelity = _text(payload.get("logoFidelity"), "Logo fidelity", 20) or "high"
-    if logo_fidelity not in LOGO_FIDELITY_DIRECTIONS:
-        raise ValidationError("The selected logo fidelity is not supported.")
     return FlyerRequest(
         content=_validate_content(payload.get("content"), schedule_required=flyer_type == "recurring"),
         flyer_type=flyer_type,
@@ -266,8 +274,6 @@ def validate_request(payload: Any) -> FlyerRequest:
         layout=layout,
         output_size=output_size,
         include_logo=_boolean(payload.get("includeLogo"), "Include logo", default=True),
-        logo_size=logo_size,
-        logo_fidelity=logo_fidelity,
     )
 
 
@@ -411,9 +417,12 @@ def build_prompt(request: FlyerRequest) -> str:
         else ""
     )
     logo_direction = (
-        "Integrate the supplied official logo exactly once. "
-        f"{LOGO_FIDELITY_DIRECTIONS[request.logo_fidelity]}"
-        f"{LOGO_SIZE_DIRECTIONS[request.logo_size]}"
+        "Use the supplied official logo exactly once as an unchanged, high-fidelity visual asset. "
+        "Keep the logo exactly as supplied: preserve its original proportions, geometry, colors, gradients, "
+        "lettering, language scripts, Om symbol, borders, and every fine detail. Do not redraw, regenerate, "
+        "reinterpret, restyle, simplify, crop, distort, recolor, replace, or add anything to the logo. "
+        "Render the complete logo as a compact supporting mark near a top corner, roughly 8-10% of the canvas "
+        "width. It must remain visually secondary to the event title and central artwork. "
         if request.include_logo
         else "Do not include or invent an organizer logo. "
     )

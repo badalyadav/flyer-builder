@@ -33,21 +33,24 @@ with quality fixed to `high`.
 ## Current workflow
 
 1. Choose a ready-made flyer preset from one dropdown. Included examples are
-   **Ganesh Utsav**, **Navratri & Dandiya Night**, **Diwali Mahotsav**,
-   **Maha Shivaratri**, **Holi Celebration**, **Radha Ashtami Mahotsava**, and
-   **Weekly Sundarkand Paath**.
+   **Ganesh Utsav**, **Ganpati Visarjan**, **Navratri & Dandiya Night**,
+   **Diwali Mahotsav**, **Maha Shivaratri**, **Holi Celebration**,
+   **Radha Ashtami Mahotsava**, and **Weekly Sundarkand Paath**.
    Each preset supplies the event copy, date or recurrence, schedule, artwork
    direction, palette, layout, and footer.
 2. Edit the organizer, event, date and time, venue, and program schedule. Expand
    **Optional rich details** for highlights,
    sponsors, contacts, calls to action, and footer copy.
-3. Keep the defaults or adjust the **Palette**, **Layout**, 4:5 canvas size, and
-   **Assets** tabs. Generate directly at 1088×1360 or 2112×2640. These are exact
-   4:5 dimensions accepted by the image API; generated artwork is never cropped.
+3. Keep the defaults or choose from eight role-balanced palettes, then adjust the
+   **Layout**, 4:5 canvas size, and **Assets** tabs. Each palette assigns dominant,
+   supporting, text, and accent colors rather than supplying an unordered color
+   list. Generate directly at 1088×1360 or 2112×2640. These are exact 4:5
+   dimensions accepted by the image API; generated artwork is never cropped.
 4. Inspect the canonical prompt and its stable fingerprint in the **Prompt** tab.
 5. Use **Generate one** for the current palette and layout, or **Generate 6 samples**
-   for a gallery that represents every palette and layout with balanced randomized
-   combinations. Gallery generation runs two requests at a time.
+   for a rotating gallery drawn from the eight palettes and five layouts with
+   balanced randomized combinations. Gallery generation runs two requests at a
+   time.
 6. Select a gallery sample to make it the active flyer, then download its PNG or
    start again.
 
@@ -70,16 +73,17 @@ and ornamentation around the fixed QR as an integrated part of the flyer. No
 placeholder detection, post-generation overlay, cropping, or resizing is used.
 
 The official organizer logo is enabled by default and can be disabled from the
-**Assets** tab. Its requested size can be set to small, medium, or large; because
-the image model composes the flyer, these are approximate canvas-width constraints
-rather than a post-generation pixel resize. High fidelity is the default and gives
-the image model stricter instructions to preserve fine logo details. Logo-free
-flyers use text-only generation unless a protected QR template is required.
+**Assets** tab. It is always requested at high fidelity as a compact supporting
+mark roughly 8–10% of the canvas width. Because the image model composes the flyer,
+this is an approximate canvas-width constraint rather than a post-generation pixel
+resize. Logo-free flyers use text-only generation unless a protected QR template
+is required.
 
 The server sends the temple logo to the image-edit endpoint as an image reference.
-The precision-focused image model is instructed to integrate that logo into the
-generated composition while preserving its identity. No post-generation logo
-overlay is applied.
+The image model is instructed to reproduce it once at roughly 8–10% of the canvas
+width while preserving its proportions, colors, lettering, scripts, Om symbol,
+borders, and fine details without redrawing or restyling it. No post-generation
+logo overlay is applied.
 
 The first generation for a prompt makes a paid OpenAI request. The server caches the
 result by prompt fingerprint, so repeating identical inputs returns the identical

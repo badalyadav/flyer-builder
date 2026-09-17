@@ -5,10 +5,12 @@ const GALLERY_CONCURRENCY = 2;
 const palettes = [
   { id: "maroon-gold", name: "Temple Maroon", note: "Default", colors: ["#2E1118", "#561824", "#C99435", "#F7E7C3"] },
   { id: "saffron-sunrise", name: "Saffron Sunrise", note: "Warm and celebratory", colors: ["#FFF2D8", "#A53D18", "#E8781A", "#D9A928"] },
-  { id: "peacock-jewel", name: "Peacock Jewel", note: "Rich and ceremonial", colors: ["#082D35", "#0D5961", "#193B67", "#E2A83B"] },
+  { id: "peacock-jewel", name: "Peacock Jewel", note: "Balanced and ceremonial", colors: ["#F4E7C5", "#075E62", "#174A7E", "#D6A735"] },
   { id: "lotus-rose", name: "Lotus Rose", note: "Soft and welcoming", colors: ["#FBEAED", "#9D315B", "#CA5C73", "#D79B45"] },
   { id: "sandalwood", name: "Sandalwood", note: "Natural and traditional", colors: ["#E9D3AF", "#6F4728", "#A66A34", "#B88634"] },
-  { id: "evening-aarti", name: "Evening Aarti", note: "Deep and luminous", colors: ["#17132D", "#34265E", "#6E3A76", "#F0B84A"] },
+  { id: "evening-aarti", name: "Evening Aarti", note: "Sacred and luminous", colors: ["#FFF0CE", "#22264B", "#B74827", "#E9A62A"] },
+  { id: "kumkum-marigold", name: "Kumkum Marigold", note: "Warm festival energy", colors: ["#FFF2D2", "#9E2635", "#E8791A", "#C99A2E"] },
+  { id: "temple-jade", name: "Temple Jade", note: "Cool and devotional", colors: ["#F3E8C8", "#185B4B", "#36765C", "#C39A3B"] },
 ];
 
 const layouts = [
@@ -71,8 +73,6 @@ const defaultState = {
   layout: "balanced",
   outputSize: "standard",
   includeLogo: true,
-  logoSize: "small",
-  logoFidelity: "high",
   compiledPrompt: "",
   promptHash: "",
   generatedPromptHash: "",
@@ -133,8 +133,6 @@ function payload(overrides = {}) {
     layout: state.layout,
     outputSize: state.outputSize,
     includeLogo: state.includeLogo,
-    logoSize: state.logoSize,
-    logoFidelity: state.logoFidelity,
     ...overrides,
   };
 }
@@ -142,7 +140,6 @@ function payload(overrides = {}) {
 function initialize() {
   renderRepeaters();
   bindStaticFields();
-  updateLogoControls();
   buildPaletteChoices();
   buildLayoutChoices();
   buildOutputSizeChoices();
@@ -258,14 +255,9 @@ function bindStaticFields() {
     control.addEventListener("input", () => {
       setPath(control.dataset.field, control.type === "checkbox" ? control.checked : control.value);
       if (control.dataset.field === "content.sponsorship.mode") renderSponsorship();
-      if (control.dataset.field === "includeLogo") updateLogoControls();
       promptInputChanged();
     });
   });
-}
-
-function updateLogoControls() {
-  $("#logoOptions").hidden = !state.includeLogo;
 }
 
 function bindTabs() {
@@ -843,7 +835,6 @@ function resetFlyer() {
   localStorage.removeItem(STORAGE_KEY);
   state = clone(defaultState);
   syncContentControls();
-  updateLogoControls();
   if (catalog) buildCatalogChoices();
   buildPaletteChoices();
   buildLayoutChoices();

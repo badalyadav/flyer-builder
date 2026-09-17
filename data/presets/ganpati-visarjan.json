@@ -1,0 +1,47 @@
+{
+  "id": "ganpati-visarjan",
+  "name": "Ganpati Visarjan",
+  "description": "A Ganpati Visarjan program with Ganesh Pujan, Visarjan rituals, and Maha Prasadam.",
+  "flyerType": "event",
+  "event": {
+    "title": "Ganpati Visarjan",
+    "subtitle": "Ganpati Bappa Morya!",
+    "category": "Festival and devotional program",
+    "description": "Join us for an auspicious evening of Ganesh Pujan, Visarjan, and Maha Prasadam."
+  },
+  "occurrence": {
+    "dayLabel": "Friday",
+    "startDate": "2026-09-25",
+    "endDate": "",
+    "startTime": "19:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "19:00",
+      "endTime": "",
+      "title": "Ganesh Pujan",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:30",
+      "endTime": "",
+      "title": "Ganpati Visarjan",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Maha Prasadam",
+      "description": ""
+    }
+  ],
+  "footer": "Ganpati Bappa Morya!",
+  "visualSubject": "Lord Ganesha during Ganpati Visarjan puja and rituals, with a flower-adorned Ganesha murti, devotees performing aarti, marigold garlands, modaks, kalash, coconuts, incense, glowing diyas, and ceremonial Visarjan procession symbolism",
+  "palette": "saffron-sunrise",
+  "layout": "schedule-first"
+}

@@ -53,8 +53,20 @@ class AppTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json["defaultPresetId"], "ganesh-utsav")
         presets = {item["id"]: item for item in response.json["presets"]}
-        self.assertEqual(len(presets), 7)
+        self.assertEqual(len(presets), 8)
         self.assertEqual(presets["ganesh-utsav"]["event"]["title"], "Ganesh Utsav")
+        visarjan = presets["ganpati-visarjan"]
+        self.assertEqual(visarjan["occurrence"]["startDate"], "2026-09-25")
+        self.assertEqual(
+            [(item["startTime"], item["title"]) for item in visarjan["schedule"]],
+            [
+                ("19:00", "Ganesh Pujan"),
+                ("19:30", "Ganpati Visarjan"),
+                ("20:00", "Maha Prasadam"),
+            ],
+        )
+        self.assertIn("Ganpati Visarjan puja and rituals", visarjan["visualSubject"])
+        self.assertEqual(visarjan["layout"], "schedule-first")
         self.assertEqual(presets["radha-ashtami-mahotsava"]["occurrence"]["startDate"], "2026-09-18")
         self.assertEqual(len(presets["radha-ashtami-mahotsava"]["schedule"]), 3)
         self.assertEqual(presets["sundarkand-paath"]["flyerType"], "recurring")

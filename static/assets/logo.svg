@@ -1,42 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="-24 -24 1128 1128" role="img" aria-labelledby="logo-title logo-description">
-  <title id="logo-title">Redmond Hindu Temple golden flower insignia</title>
-  <desc id="logo-description">A polished-gold eight-petal flower with a flat dark-bronze inscription band, flower-texture cutout lettering, and a centered dark-bronze Om.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1057 1057" role="img" aria-labelledby="title desc">
+  <title id="title">Eight-petal lotus with bronze band and Om</title>
+  <desc id="desc">A polished-gold lotus silhouette, dark-bronze annular band with separated English and Hindi temple names, and a matching traced Om glyph.</desc>
   <defs>
-    <path id="flower-shape" d="M540 0C533 38 520 58 504 72C469 103 427 130 404 177C401 182 399 188 397 193C392 191 386 188 380 186C331 169 282 180 235 183C214 184 191 179 158 158C180 190 185 213 184 235C181 281 170 330 187 379C189 385 191 391 194 396C188 398 182 400 177 403C130 426 103 468 72 503C58 519 38 532 0 540C38 547 58 560 72 576C103 611 130 653 177 676C182 679 188 681 193 683C191 688 188 694 186 700C169 749 180 798 183 845C184 866 179 889 158 922C190 900 213 895 235 896C281 899 330 910 379 893C385 891 391 889 396 886C398 892 400 898 403 903C426 950 468 977 503 1008C519 1022 532 1042 540 1080C547 1042 560 1022 576 1008C611 977 653 950 676 903C679 898 681 892 683 887C688 889 694 892 700 894C749 911 798 900 845 897C866 896 889 901 922 922C900 890 895 867 896 845C899 799 910 750 893 701C891 695 889 689 886 684C892 682 898 680 903 677C950 654 977 612 1008 577C1022 561 1042 548 1080 540C1042 533 1022 520 1008 504C977 469 950 427 903 404C898 401 892 399 887 397C889 392 892 386 894 380C911 331 900 282 897 235C896 214 901 191 922 158C890 180 867 185 845 184C799 181 750 170 701 187C695 189 689 191 684 194C682 188 680 182 677 177C654 130 612 103 577 72C561 58 548 38 540 0Z"/>
+    <path id="temple-name-arc" d="M 258.7 643.0 A 293.1 293.1 0 1 1 798.3 643.0"/>
+    <path id="temple-name-hindi-arc" d="M 235.1 665.3 A 323.7 323.7 0 0 0 821.9 665.3"/>
     <radialGradient id="gold-face" cx="31%" cy="24%" r="86%" fx="24%" fy="17%">
-      <stop offset="0" stop-color="#fff8b5"/>
-      <stop offset=".16" stop-color="#f7e17d"/>
-      <stop offset=".39" stop-color="#e1c45e"/>
-      <stop offset=".64" stop-color="#d9ad37"/>
-      <stop offset=".84" stop-color="#c9860e"/>
-      <stop offset="1" stop-color="#934700"/>
+      <stop offset="0" stop-color="#f6dc86"/>
+      <stop offset=".16" stop-color="#e8c45e"/>
+      <stop offset=".39" stop-color="#c99a3f"/>
+      <stop offset=".64" stop-color="#b87921"/>
+      <stop offset=".84" stop-color="#96510c"/>
+      <stop offset="1" stop-color="#5f2900"/>
     </radialGradient>
-    <linearGradient id="gold-edge" x1="134" y1="92" x2="940" y2="995" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#fff68f"/>
-      <stop offset=".14" stop-color="#f4dc42"/>
-      <stop offset=".38" stop-color="#b96b00"/>
-      <stop offset=".56" stop-color="#ffe76b"/>
-      <stop offset=".72" stop-color="#a75600"/>
-      <stop offset=".9" stop-color="#f5c719"/>
-      <stop offset="1" stop-color="#733500"/>
-    </linearGradient>
-    <radialGradient id="face-lustre" cx="27%" cy="18%" r="72%" fx="19%" fy="10%">
-      <stop offset="0" stop-color="#ffffec" stop-opacity=".98"/>
-      <stop offset=".11" stop-color="#fffbd0" stop-opacity=".72"/>
-      <stop offset=".28" stop-color="#fff4a5" stop-opacity=".22"/>
-      <stop offset=".57" stop-color="#fff2a0" stop-opacity=".02"/>
-      <stop offset="1" stop-color="#fff2a0" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="warm-reflection" cx="77%" cy="80%" r="62%" fx="86%" fy="89%">
-      <stop offset="0" stop-color="#ffe34d" stop-opacity=".52"/>
-      <stop offset=".18" stop-color="#edae00" stop-opacity=".26"/>
-      <stop offset=".52" stop-color="#9a4800" stop-opacity=".11"/>
-      <stop offset="1" stop-color="#9a4800" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="thin-relief" x="-9%" y="-9%" width="118%" height="118%" color-interpolation-filters="sRGB">
-      <feDropShadow dx="10" dy="13" stdDeviation="8" flood-color="#5a2b00" flood-opacity=".48"/>
-      <feDropShadow dx="-3" dy="-4" stdDeviation="3" flood-color="#fff7a8" flood-opacity=".9"/>
+    <filter id="gold-lustre" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="soft-form"/>
+      <feSpecularLighting in="soft-form" surfaceScale="7" specularConstant=".55" specularExponent="18" lighting-color="#fff9cf" result="shine">
+        <feDistantLight azimuth="315" elevation="55"/>
+      </feSpecularLighting>
+      <feComposite in="shine" in2="SourceAlpha" operator="in" result="contained-shine"/>
+      <feBlend in="SourceGraphic" in2="contained-shine" mode="screen"/>
     </filter>
     <linearGradient id="bronze-face" x1="284" y1="238" x2="812" y2="856" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#70411f"/>
@@ -46,58 +28,41 @@
       <stop offset=".82" stop-color="#2e160c"/>
       <stop offset="1" stop-color="#573018"/>
     </linearGradient>
-    <linearGradient id="om-bronze" x1="390" y1="350" x2="700" y2="730" gradientUnits="userSpaceOnUse">
+    <linearGradient id="om-bronze" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#49200e"/>
       <stop offset=".28" stop-color="#281007"/>
       <stop offset=".62" stop-color="#0a0302"/>
       <stop offset="1" stop-color="#321208"/>
     </linearGradient>
-    <g id="om-shape">
-      <path d="m 564,354 a 24,24 0 0 1 -24,24 24,24 0 0 1 -24,-24 24,24 0 0 1 24,-24 24,24 0 0 1 24,24 z"/>
-      <path d="m476 366c11 26 33 40 61 41 23 1 43-13 58-40l40 32c-27 23-60 35-95 36-33 0-57-21-64-69z"/>
-      <path d="m369 421c61-21 111-16 137 19 33 45 13 95-32 124l-39 21-28-45 36-19c34-18 45-41 32-60-14-21-46-20-80-8z"/>
-      <path d="m480 541c33 9 62-4 81-30 20-28 31-66 65-75 47-13 83 15 98 63 15 51 4 117-21 152-23 33-66 35-93 7-25-26-28-66-19-108 2 35 11 62 27 75 18 15 41 5 53-19 15-32 19-98-1-125-10-14-24-12-36 2-20 24-32 53-56 67-34 20-68 8-98-9z"/>
-      <path d="m323 548c14 37 31 73 57 100 30 31 70 46 103 39 31-6 48-26 43-55-4-23-15-44-29-61l35-20c19 27 28 60 30 93 3 41-10 69-38 79-36 13-82 4-119-18-44-26-70-83-82-157z"/>
-    </g>
-    <filter id="om-edge-feather" x="-8%" y="-8%" width="116%" height="116%">
-      <feGaussianBlur stdDeviation="2.4"/>
-    </filter>
-    <mask id="om-soft-boundary" maskUnits="userSpaceOnUse" x="280" y="290" width="500" height="500">
-      <use href="#om-shape" fill="white" filter="url(#om-edge-feather)"/>
-    </mask>
-    <filter id="om-soft-relief" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="soft-form"/>
-      <feSpecularLighting in="soft-form" surfaceScale="6" specularConstant=".36" specularExponent="18" lighting-color="#b77a3c" result="soft-light">
-        <feDistantLight azimuth="315" elevation="52"/>
-      </feSpecularLighting>
-      <feComposite in="soft-light" in2="SourceAlpha" operator="in" result="contained-light"/>
-      <feBlend in="SourceGraphic" in2="contained-light" mode="screen"/>
-    </filter>
-    <path id="upper-inscription-guide" d="M223 540A317 317 0 0 1 857 540"/>
-    <path id="lower-inscription-guide" d="M223 540A317 317 0 0 0 857 540"/>
-    <mask id="bronze-band-text-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1080">
-      <rect width="1080" height="1080" fill="white"/>
-      <g fill="black" font-family="'Nimbus Roman', 'Times New Roman', serif" font-size="38" font-weight="700" letter-spacing=".35" text-anchor="middle" dominant-baseline="central" alignment-baseline="central">
-        <text><textPath href="#upper-inscription-guide" startOffset="50%">REDMOND HINDU TEMPLE &amp; CULTURE CENTER</textPath></text>
-        <text><textPath href="#lower-inscription-guide" startOffset="50%">HINDU PRAYER &amp; CULTURE CENTER</textPath></text>
-        <circle cx="227.5389" cy="593.4512" r="9.5"/>
-        <circle cx="852.4611" cy="593.4512" r="9.5"/>
-      </g>
+    <style>
+      svg > path:first-of-type {
+        fill: url(#gold-face);
+        filter: url(#gold-lustre);
+      }
+
+      svg > path[mask="url(#band-cutouts)"] {
+        fill: url(#bronze-face);
+      }
+
+      svg > path[fill="#3a2a0c"]:not([mask]) {
+        fill: url(#om-bronze);
+      }
+    </style>
+    <mask id="band-cutouts" x="0" y="0" width="1057" height="1057" maskUnits="userSpaceOnUse" mask-type="luminance">
+      <rect width="1057" height="1057" fill="white"/>
+      <text fill="black" font-family="'Times New Roman', Times, serif" font-size="44" font-weight="700">
+        <textPath href="#temple-name-arc" startOffset="50%" text-anchor="middle">REDMOND HINDU TEMPLE &amp; CULTURE CENTER</textPath>
+      </text>
+      <text fill="black" font-family="'Nirmala UI', sans-serif" font-size="40" font-weight="700" letter-spacing="2.4">
+        <textPath href="#temple-name-hindi-arc" startOffset="50%" text-anchor="middle">रेडमंड हिंदू मंदिर एवम् सांस्कृतिक केंद्र</textPath>
+      </text>
+      <line x1="224.782904" y1="648.086696" x2="263.862663" y2="632.699286" stroke="black" stroke-width="6"/>
+      <line x1="832.217096" y1="648.086696" x2="793.137337" y2="632.699286" stroke="black" stroke-width="6"/>
     </mask>
   </defs>
-
-  <g filter="url(#thin-relief)">
-    <use href="#flower-shape" fill="none" stroke="#713300" stroke-width="18" stroke-linejoin="round"/>
-    <use href="#flower-shape" fill="url(#gold-face)" stroke="url(#gold-edge)" stroke-width="12" stroke-linejoin="round"/>
-    <use href="#flower-shape" fill="url(#face-lustre)"/>
-    <use href="#flower-shape" fill="url(#warm-reflection)"/>
-    <use href="#flower-shape" fill="none" stroke="#fff9b5" stroke-width="4" stroke-linejoin="round" opacity=".9" transform="translate(-3 -3)"/>
-    <use href="#flower-shape" fill="none" stroke="#9c4c00" stroke-width="3" stroke-linejoin="round" opacity=".78" transform="translate(3 3)"/>
-  </g>
-  <g id="bronze-band" mask="url(#bronze-band-text-cutouts)" aria-label="Flat dark-bronze band with flower-texture cutout inscriptions">
-    <path d="M896 540A356 356 0 1 1 184 540A356 356 0 1 1 896 540ZM818 540A278 278 0 1 0 262 540A278 278 0 1 0 818 540Z" fill="url(#bronze-face)" fill-rule="evenodd"/>
-  </g>
-  <g id="om-symbol" fill="url(#om-bronze)" transform="translate(0 10)" mask="url(#om-soft-boundary)" filter="url(#om-soft-relief)" aria-label="Om symbol">
-    <use href="#om-shape"/>
-  </g>
+  <path fill="#d89a32" d="M 528.50 0.00 C 537.03 12.67, 556.47 25.33, 576.29 38.00 C 595.60 50.33, 615.28 62.67, 630.33 75.00 C 660.84 100.00, 672.34 125.00, 677.45 150.00 C 678.40 154.67, 680.50 160.50, 679.00 164.00 C 681.24 160.80, 686.84 158.17, 690.82 155.54 C 712.11 141.47, 737.92 131.93, 777.17 135.82 C 796.53 137.75, 819.17 142.94, 841.54 147.87 C 864.52 152.93, 887.22 157.72, 902.21 154.79 C 899.28 169.78, 904.07 192.48, 909.13 215.46 C 914.06 237.83, 919.25 260.47, 921.18 279.83 C 925.07 319.08, 915.53 344.89, 901.46 366.18 C 898.83 370.16, 896.20 375.76, 892.66 377.18 C 896.50 376.50, 902.33 378.60, 907.00 379.55 C 932.00 384.66, 957.00 396.16, 982.00 426.67 C 994.33 441.72, 1006.67 461.40, 1019.00 480.71 C 1031.67 500.53, 1044.33 519.97, 1057.00 528.50 C 1044.33 537.03, 1031.67 556.47, 1019.00 576.29 C 1006.67 595.60, 994.33 615.28, 982.00 630.33 C 957.00 660.84, 932.00 672.34, 907.00 677.45 C 902.33 678.40, 896.50 680.50, 893.00 679.00 C 896.20 681.24, 898.83 686.84, 901.46 690.82 C 915.53 712.11, 925.07 737.92, 921.18 777.17 C 919.25 796.53, 914.06 819.17, 909.13 841.54 C 904.07 864.52, 899.28 887.22, 902.21 902.21 C 887.22 899.28, 864.52 904.07, 841.54 909.13 C 819.17 914.06, 796.53 919.25, 777.17 921.18 C 737.92 925.07, 712.11 915.53, 690.82 901.46 C 686.84 898.83, 681.24 896.20, 679.82 892.66 C 680.50 896.50, 678.40 902.33, 677.45 907.00 C 672.34 932.00, 660.84 957.00, 630.33 982.00 C 615.28 994.33, 595.60 1006.67, 576.29 1019.00 C 556.47 1031.67, 537.03 1044.33, 528.50 1057.00 C 519.97 1044.33, 500.53 1031.67, 480.71 1019.00 C 461.40 1006.67, 441.72 994.33, 426.67 982.00 C 396.16 957.00, 384.66 932.00, 379.55 907.00 C 378.60 902.33, 376.50 896.50, 378.00 893.00 C 375.76 896.20, 370.16 898.83, 366.18 901.46 C 344.89 915.53, 319.08 925.07, 279.83 921.18 C 260.47 919.25, 237.83 914.06, 215.46 909.13 C 192.48 904.07, 169.78 899.28, 154.79 902.21 C 157.72 887.22, 152.93 864.52, 147.87 841.54 C 142.94 819.17, 137.75 796.53, 135.82 777.17 C 131.93 737.92, 141.47 712.11, 155.54 690.82 C 158.17 686.84, 160.80 681.24, 164.34 679.82 C 160.50 680.50, 154.67 678.40, 150.00 677.45 C 125.00 672.34, 100.00 660.84, 75.00 630.33 C 62.67 615.28, 50.33 595.60, 38.00 576.29 C 25.33 556.47, 12.67 537.03, 0.00 528.50 C 12.67 519.97, 25.33 500.53, 38.00 480.71 C 50.33 461.40, 62.67 441.72, 75.00 426.67 C 100.00 396.16, 125.00 384.66, 150.00 379.55 C 154.67 378.60, 160.50 376.50, 164.00 378.00 C 160.80 375.76, 158.17 370.16, 155.54 366.18 C 141.47 344.89, 131.93 319.08, 135.82 279.83 C 137.75 260.47, 142.94 237.83, 147.87 215.46 C 152.93 192.48, 157.72 169.78, 154.79 154.79 C 169.78 157.72, 192.48 152.93, 215.46 147.87 C 237.83 142.94, 260.47 137.75, 279.83 135.82 C 319.08 131.93, 344.89 141.47, 366.18 155.54 C 370.16 158.17, 375.76 160.80, 377.18 164.34 C 376.50 160.50, 378.60 154.67, 379.55 150.00 C 384.66 125.00, 396.16 100.00, 426.67 75.00 C 441.72 62.67, 461.40 50.33, 480.71 38.00 C 500.53 25.33, 519.97 12.67, 528.50 0.00 Z"/>
+  <path fill="#3a2a0c" fill-rule="evenodd" mask="url(#band-cutouts)" d="M 528.5 180.5 A 348 348 0 1 1 528.5 876.5 A 348 348 0 1 1 528.5 180.5 Z M 528.5 260.5 A 268 268 0 1 0 528.5 796.5 A 268 268 0 1 0 528.5 260.5 Z"/>
+  <path d="M0 0 C5.304 3.526 9.173 8.333 11.109 14.402 C12.192 22.342 11.533 28.631 6.965 35.305 C2.988 39.801 -2.235 43.095 -8.309 43.605 C-15.408 43.726 -21.271 43.505 -26.832 38.738 C-31.793 33.539 -34.791 28.095 -34.945 20.82 C-34.398 12.89 -31.901 7.714 -25.891 2.402 C-17.632 -3.544 -9.268 -4.617 0 0 Z " fill="#3a2a0c" transform="translate(552.890625,333.59765625)"/>
+  <path d="M0 0 C5.003 2.684 9.148 5.604 13.375 9.375 C14.582 10.431 15.79 11.486 17 12.539 C17.319 12.817 17.319 12.817 18.934 14.224 C22.697 17.459 26.538 20.602 30.375 23.75 C31.131 24.371 31.887 24.991 32.666 25.63 C34.443 27.088 36.221 28.545 38 30 C34.811 34.469 31.235 37.28 26.75 40.312 C26.048 40.79 25.345 41.268 24.622 41.76 C17.408 46.559 9.862 50.393 2 54 C0.85 54.544 -0.3 55.088 -1.484 55.648 C-20.705 64.373 -46.4 71.609 -67.438 65.875 C-68.975 65.292 -70.496 64.665 -72 64 C-72.926 63.633 -73.851 63.265 -74.805 62.887 C-95.055 53.971 -108.008 33.902 -116.199 14.144 C-117.798 9.864 -118.683 5.55 -119 1 C-115.677 2.564 -113.438 4.214 -111 7 C-111 7.66 -111 8.32 -111 9 C-110.425 9.253 -109.85 9.505 -109.258 9.766 C-106.729 11.148 -104.961 12.764 -102.875 14.75 C-89.083 27.192 -72.331 32.717 -53.961 32.25 C-33.892 30.983 -18.31 20.363 -5 6 C-3.27 4.037 -1.622 2.054 0 0 Z " fill="#3a2a0c" transform="translate(596,367)"/>
+  <path d="M0 0 C15.708 14.552 24.069 35.356 24.985 56.525 C25.203 65.578 23.695 73.721 21.205 82.417 C19.462 88.706 19.462 88.706 20.203 92.453 C21.602 94.41 21.602 94.41 23.238 95.203 C44.298 97.048 63.034 91.824 79.48 78.27 C82.767 75.389 86.026 72.482 89.242 69.523 C90.847 68.086 92.502 66.703 94.195 65.371 C96.368 63.601 98.069 61.87 99.852 59.723 C103.113 55.901 106.59 52.377 110.195 48.879 C112.18 46.843 114.044 44.774 115.902 42.625 C130.664 25.631 150.04 5.521 173.803 3.195 C190.427 2.317 203.598 5.491 216.746 16.148 C238.767 36.432 243.946 69.261 245.492 97.584 C246.579 125.604 242.606 154.177 232.602 180.41 C232.408 180.944 232.408 180.944 231.426 183.648 C224.152 202.52 212.192 218.805 193.534 227.451 C176.044 235.074 158.057 238.375 139.555 232.185 C124.089 226.049 114.071 212.121 107.602 197.41 C102.053 183.166 100.091 168.342 100.265 153.171 C100.289 150.949 100.286 148.728 100.279 146.506 C100.295 139.24 100.609 132.451 102.602 125.41 C102.932 125.41 103.262 125.41 103.602 125.41 C103.749 126.463 103.895 127.516 104.047 128.602 C107.16 149.253 115.661 168.826 132.746 181.891 C145.692 191.334 158.606 196.047 174.734 194.016 C186.448 191.869 194.698 185.688 201.762 176.227 C213.622 158.071 218.705 136.868 219.602 115.41 C219.643 114.546 219.684 113.683 219.727 112.793 C220.263 90.712 215.81 67.052 201.164 49.91 C194.159 42.609 186.159 37.875 175.871 37.242 C167.581 37.558 161.349 40.648 155.516 46.504 C148.134 55.257 142.714 65.588 137.173 75.558 C131.112 86.461 124.429 96.68 116.602 106.41 C116.21 106.936 116.21 106.936 114.227 109.598 C102.68 121.969 86.371 123.388 70.352 124.035 C69.283 124.087 68.214 124.138 67.113 124.191 C60.183 124.478 53.489 124.226 46.602 123.41 C46.942 124.091 47.282 124.771 47.633 125.473 C48.682 127.572 49.729 129.672 50.773 131.773 C51.966 134.162 53.188 136.527 54.43 138.891 C69.718 168.169 87.786 210.672 77.602 244.41 C74.193 253.098 70.155 261.647 62.602 267.41 C61.909 267.976 61.217 268.542 60.504 269.125 C36.811 287.201 2.963 290.517 -25.782 286.996 C-31.803 285.938 -37.603 284.336 -43.398 282.41 C-44.574 282.038 -45.75 281.665 -46.961 281.281 C-75.023 271.411 -101.195 250.94 -116.398 225.41 C-117.178 224.189 -117.958 222.967 -118.738 221.746 C-135.281 195.31 -146.015 165.471 -156.023 136.098 C-156.201 135.584 -156.201 135.584 -157.1 132.987 C-157.418 132.037 -157.735 131.088 -158.062 130.109 C-158.346 129.272 -158.629 128.435 -158.92 127.573 C-159.398 125.41 -159.398 125.41 -158.398 122.41 C-158.032 123.078 -157.665 123.747 -157.288 124.435 C-149.782 138.083 -142.146 151.517 -133.398 164.41 C-132.993 165.013 -132.587 165.615 -132.168 166.236 C-127.495 173.161 -122.639 179.902 -117.398 186.41 C-116.735 187.248 -116.071 188.086 -115.387 188.949 C-109.388 196.423 -102.994 203.466 -96.398 210.41 C-96.168 210.655 -96.168 210.655 -95 211.896 C-88.019 219.274 -80.559 225.431 -72.398 231.41 C-71.613 232.025 -70.828 232.64 -70.02 233.273 C-51.507 247.278 -27.173 254.773 -4.086 251.66 C6.195 249.925 14.591 246.882 23.227 240.996 C25.602 239.41 25.602 239.41 27.848 238.328 C30.147 237.125 30.495 235.697 31.602 233.41 C32.592 233.08 33.582 232.75 34.602 232.41 C35.539 230.832 35.539 230.832 36.602 228.41 C37.221 227.204 37.846 226.001 38.477 224.801 C39.185 223.421 39.893 222.04 40.602 220.66 C40.779 220.321 40.779 220.321 41.68 218.605 C50.744 200.815 48.109 180.801 42.269 162.445 C37.288 147.262 28.923 133.541 18.602 121.41 C17.26 119.708 15.926 118 14.602 116.285 C14.024 115.54 13.447 114.795 12.852 114.027 C12.439 113.494 12.027 112.96 11.602 112.41 C8.012 113.949 5.563 116.125 2.727 118.785 C-0.795 122.086 -4.34 124.798 -8.398 127.41 C-9.549 128.185 -10.697 128.962 -11.844 129.742 C-33.552 144.41 -33.552 144.41 -39.398 144.41 C-41.547 139.95 -43.683 135.485 -45.807 131.013 C-46.531 129.493 -47.259 127.975 -47.99 126.459 C-49.041 124.277 -50.08 122.088 -51.117 119.898 C-51.445 119.224 -51.773 118.55 -52.111 117.856 C-53.784 114.289 -55.1 111.368 -54.398 107.41 C-52.14 105.72 -50.118 104.462 -47.648 103.16 C-46.261 102.379 -44.877 101.592 -43.496 100.801 C-42.803 100.404 -42.109 100.008 -41.395 99.6 C-27.055 91.057 -12.906 79.092 -7.055 63.051 C-5.152 55.394 -5.528 47.368 -9.398 40.41 C-16.136 30.503 -26.462 26.709 -37.691 23.82 C-53.94 21.358 -69.252 24.013 -83.398 32.41 C-84.297 33.133 -85.195 33.856 -86.121 34.602 C-88.398 36.41 -88.398 36.41 -90.398 36.41 C-91.632 34.749 -91.632 34.749 -93.008 32.422 C-93.512 31.576 -94.017 30.729 -94.536 29.858 C-95.068 28.947 -95.6 28.036 -96.148 27.098 C-96.421 26.637 -96.421 26.637 -97.798 24.308 C-101.466 18.078 -105.009 11.796 -108.398 5.41 C-109.029 4.274 -109.659 3.139 -110.309 1.969 C-110.635 1.378 -110.961 0.787 -111.298 0.177 C-112.222 -1.496 -113.15 -3.168 -114.078 -4.84 C-115.398 -7.59 -115.398 -7.59 -115.398 -10.59 C-105.284 -13.44 -95.18 -15.962 -84.836 -17.84 C-83.946 -18.003 -83.055 -18.165 -82.138 -18.333 C-52.059 -23.616 -24.043 -20.284 0 0 Z " fill="#3a2a0c" transform="translate(486.3984375,431.58984375)"/>
 </svg>
