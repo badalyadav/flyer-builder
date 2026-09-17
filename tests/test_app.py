@@ -1,5 +1,7 @@
 import os
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import httpx2
@@ -66,8 +68,10 @@ class AppTests(unittest.TestCase):
 
     @patch("app.generate_flyer")
     def test_generate_returns_artwork_without_exposing_key(self, generate_artwork):
+        prompt_hash = "a" * 64
         generate_artwork.return_value = {
             "imageDataUrl": "data:image/png;base64,aW1hZ2U=",
+            "promptHash": prompt_hash,
             "model": "test-model",
             "quality": "high",
         }
@@ -75,7 +79,23 @@ class AppTests(unittest.TestCase):
             response = self.client.post("/api/generate-flyer", json={"event": "test"})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json["quality"], "high")
+        self.assertEqual(response.json["imageUrl"], f"/generated-flyers/{prompt_hash}.png")
         self.assertNotIn("test-secret", response.get_data(as_text=True))
+
+    def test_generated_flyer_is_served_from_cache(self):
+        prompt_hash = "b" * 64
+        with tempfile.TemporaryDirectory() as directory:
+            cache_dir = Path(directory)
+            (cache_dir / f"{prompt_hash}.png").write_bytes(b"png-data")
+            with patch("app.CACHE_DIR", cache_dir):
+                response = self.client.get(f"/generated-flyers/{prompt_hash}.png")
+                response_data = response.get_data()
+                response.close()
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, "image/png")
+        self.assertEqual(response_data, b"png-data")
+        self.assertEqual(self.client.get("/generated-flyers/not-a-hash.png").status_code, 404)
 
     def test_generate_rejects_non_json_request(self):
         with patch.dict(os.environ, {"OPENAI_API_KEY": "test-secret"}):

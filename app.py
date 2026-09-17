@@ -1,10 +1,11 @@
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, abort, jsonify, render_template, request, send_from_directory, url_for
 from openai import APIConnectionError, BadRequestError, OpenAI, OpenAIError, RateLimitError
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMediaType
 
@@ -16,6 +17,7 @@ load_dotenv()
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
 CACHE_DIR = Path(__file__).resolve().parent / ".generated_cache"
+PROMPT_HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
 
 
 @app.get("/")
@@ -45,6 +47,13 @@ def flyer_catalog():
         return jsonify(error=str(error)), 500
 
 
+@app.get("/generated-flyers/<prompt_hash>.png")
+def generated_flyer(prompt_hash: str):
+    if not PROMPT_HASH_PATTERN.fullmatch(prompt_hash):
+        abort(404)
+    return send_from_directory(CACHE_DIR, f"{prompt_hash}.png")
+
+
 @app.post("/api/build-prompt")
 def build_prompt():
     try:
@@ -60,6 +69,7 @@ def generate():
     try:
         payload = request.get_json(silent=False)
         result = generate_flyer(payload, OpenAI(), CACHE_DIR)
+        result["imageUrl"] = url_for("generated_flyer", prompt_hash=result["promptHash"])
         return jsonify(result)
     except ValidationError as error:
         return jsonify(error=str(error)), 400

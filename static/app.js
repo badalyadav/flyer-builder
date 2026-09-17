@@ -77,6 +77,7 @@ const defaultState = {
   promptHash: "",
   generatedPromptHash: "",
   imageDataUrl: "",
+  imageUrl: "",
 };
 
 let state = loadState();
@@ -101,7 +102,7 @@ function clone(value) {
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return { ...clone(defaultState), ...(saved || {}), imageDataUrl: "" };
+    return { ...clone(defaultState), ...(saved || {}), imageDataUrl: "", imageUrl: "" };
   } catch {
     return clone(defaultState);
   }
@@ -119,7 +120,7 @@ function setPath(path, value) {
 }
 
 function persistState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, imageDataUrl: "" }));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, imageDataUrl: "", imageUrl: "" }));
   $("#saveStatus").textContent = "Saved in this browser";
 }
 
@@ -512,6 +513,7 @@ function updateCanvasSize() {
 function promptInputChanged() {
   clearGallery();
   state.imageDataUrl = "";
+  state.imageUrl = "";
   state.generatedPromptHash = "";
   updateSelectionSummary();
   showImage();
@@ -595,6 +597,7 @@ async function generateFlyer() {
     state.promptHash = result.promptHash;
     state.generatedPromptHash = result.promptHash;
     state.imageDataUrl = result.imageDataUrl;
+    state.imageUrl = result.imageUrl;
     $("#modelSummary").textContent = `${result.model} · ${result.quality} · ${result.size}`;
     $("#compiledPrompt").textContent = result.prompt;
     $("#promptHash").textContent = shortHash(result.promptHash);
@@ -725,7 +728,7 @@ function renderGallery() {
     image.className = "gallery-image";
     if (sample.status === "success") {
       const preview = document.createElement("img");
-      preview.src = sample.result.imageDataUrl;
+      preview.src = sample.result.imageUrl;
       preview.alt = `${palette.name} palette with ${layout.name} layout`;
       image.append(preview);
       button.addEventListener("click", () => selectGallerySample(index));
@@ -762,6 +765,7 @@ function selectGallerySample(index) {
   state.promptHash = sample.result.promptHash;
   state.generatedPromptHash = sample.result.promptHash;
   state.imageDataUrl = sample.result.imageDataUrl;
+  state.imageUrl = sample.result.imageUrl;
   $("#compiledPrompt").textContent = sample.result.prompt;
   $("#promptHash").textContent = shortHash(sample.result.promptHash);
   $("#promptVersion").textContent = sample.result.promptVersion;
@@ -796,7 +800,7 @@ function clearGallery() {
 
 function showImage() {
   const image = $("#generatedFlyer");
-  const hasCurrentImage = Boolean(state.imageDataUrl && state.generatedPromptHash === state.promptHash);
+  const hasCurrentImage = Boolean(state.imageUrl && state.generatedPromptHash === state.promptHash);
   const hasGallery = gallerySamples.length > 0;
   const showGallery = hasGallery && !isViewingGallerySelection;
   $("#galleryPreview").hidden = !showGallery;
@@ -805,7 +809,7 @@ function showImage() {
   image.classList.toggle("visible", hasCurrentImage && !isGenerating);
   $("#emptyPreview").hidden = hasCurrentImage || isGenerating;
   $("#loadingPreview").hidden = !isGenerating;
-  image.src = hasCurrentImage ? state.imageDataUrl : "";
+  image.src = hasCurrentImage ? state.imageUrl : "";
   $("#downloadButton").disabled = !hasCurrentImage || isGenerating;
   $("#previewStatus").textContent = isGeneratingGallery
     ? `Generating gallery · ${gallerySamples.filter((sample) => sample.status !== "loading").length} / ${GALLERY_SAMPLE_COUNT}`
@@ -826,9 +830,9 @@ function setLoading(value) {
 }
 
 function downloadFlyer() {
-  if (!state.imageDataUrl) return;
+  if (!state.imageUrl) return;
   const link = document.createElement("a");
-  link.href = state.imageDataUrl;
+  link.href = state.imageUrl;
   link.download = `flyer-${shortHash(state.promptHash)}.png`;
   link.click();
 }
