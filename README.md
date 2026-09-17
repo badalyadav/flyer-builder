@@ -27,8 +27,8 @@ Open <http://127.0.0.1:8787>. The development server automatically reloads
 when source files change.
 
 The server reads `OPENAI_API_KEY` from the repository-root `.env` file. The key is
-never sent to browser code. Clicking **Generate artwork** makes a paid OpenAI image
-request with quality fixed to `high`.
+never sent to browser code. Each uncached flyer makes a paid OpenAI image request
+with quality fixed to `high`.
 
 ## Current workflow
 
@@ -45,8 +45,11 @@ request with quality fixed to `high`.
    **Assets** tabs. Generate directly at 1088×1360 or 2112×2640. These are exact
    4:5 dimensions accepted by the image API; generated artwork is never cropped.
 4. Inspect the canonical prompt and its stable fingerprint in the **Prompt** tab.
-5. Use the shared **Generate flyer** button from any tab.
-6. Download the generated PNG or start again.
+5. Use **Generate one** for the current palette and layout, or **Generate 6 samples**
+   for a gallery that represents every palette and layout with balanced randomized
+   combinations. Gallery generation runs two requests at a time.
+6. Select a gallery sample to make it the active flyer, then download its PNG or
+   start again.
 
 Each preset is a standalone JSON file in `data/presets/`. Add another JSON file
 there to make a new option appear in the dropdown. Shared organization, venue,
@@ -67,8 +70,11 @@ and ornamentation around the fixed QR as an integrated part of the flyer. No
 placeholder detection, post-generation overlay, cropping, or resizing is used.
 
 The official organizer logo is enabled by default and can be disabled from the
-**Assets** tab. Logo-free flyers use text-only generation unless a protected QR
-template is required.
+**Assets** tab. Its requested size can be set to small, medium, or large; because
+the image model composes the flyer, these are approximate canvas-width constraints
+rather than a post-generation pixel resize. High fidelity is the default and gives
+the image model stricter instructions to preserve fine logo details. Logo-free
+flyers use text-only generation unless a protected QR template is required.
 
 The server sends the temple logo to the image-edit endpoint as an image reference.
 The precision-focused image model is instructed to integrate that logo into the

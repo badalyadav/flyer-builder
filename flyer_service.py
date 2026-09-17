@@ -39,6 +39,26 @@ LAYOUT_DIRECTIONS = {
     "schedule-first": "Give the program schedule strong visual priority while keeping the artwork clearly visible.",
 }
 
+LOGO_SIZE_DIRECTIONS = {
+    "small": (
+        "Render it as a compact supporting mark near a top corner, no wider than about 10% of the canvas. "
+        "It must not compete with the event title or central artwork. "
+    ),
+    "medium": (
+        "Render it as a supporting mark near the top, no wider than about 16% of the canvas. "
+        "Keep it visually secondary to the event title and central artwork. "
+    ),
+    "large": (
+        "Render it prominently near the top, no wider than about 22% of the canvas. "
+        "Keep it separate from the central artwork. "
+    ),
+}
+
+LOGO_FIDELITY_DIRECTIONS = {
+    "high": "Preserve its exact proportions, colors, lettering, and fine details; do not redraw or stylize it. ",
+    "low": "Preserve its recognizable identity, proportions, and colors; minor fine-detail simplification is acceptable. ",
+}
+
 TEMPLATE_BACKGROUNDS = {
     "maroon-gold": "#5B1520",
     "saffron-sunrise": "#8E3017",
@@ -67,6 +87,8 @@ class FlyerRequest:
     layout: str
     output_size: str
     include_logo: bool
+    logo_size: str
+    logo_fidelity: str
 
 
 def _text(value: Any, name: str, maximum: int, *, required: bool = False) -> str:
@@ -230,6 +252,12 @@ def validate_request(payload: Any) -> FlyerRequest:
     output_size = _text(payload.get("outputSize"), "Output size", 20) or "standard"
     if output_size not in OUTPUT_SIZES:
         raise ValidationError("The selected output size is not supported.")
+    logo_size = _text(payload.get("logoSize"), "Logo size", 20) or "small"
+    if logo_size not in LOGO_SIZE_DIRECTIONS:
+        raise ValidationError("The selected logo size is not supported.")
+    logo_fidelity = _text(payload.get("logoFidelity"), "Logo fidelity", 20) or "high"
+    if logo_fidelity not in LOGO_FIDELITY_DIRECTIONS:
+        raise ValidationError("The selected logo fidelity is not supported.")
     return FlyerRequest(
         content=_validate_content(payload.get("content"), schedule_required=flyer_type == "recurring"),
         flyer_type=flyer_type,
@@ -238,6 +266,8 @@ def validate_request(payload: Any) -> FlyerRequest:
         layout=layout,
         output_size=output_size,
         include_logo=_boolean(payload.get("includeLogo"), "Include logo", default=True),
+        logo_size=logo_size,
+        logo_fidelity=logo_fidelity,
     )
 
 
@@ -381,7 +411,9 @@ def build_prompt(request: FlyerRequest) -> str:
         else ""
     )
     logo_direction = (
-        "Integrate the supplied official logo once near the top, preserving it faithfully. "
+        "Integrate the supplied official logo exactly once. "
+        f"{LOGO_FIDELITY_DIRECTIONS[request.logo_fidelity]}"
+        f"{LOGO_SIZE_DIRECTIONS[request.logo_size]}"
         if request.include_logo
         else "Do not include or invent an organizer logo. "
     )

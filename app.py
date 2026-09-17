@@ -5,7 +5,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
-from openai import APIConnectionError, OpenAI, OpenAIError
+from openai import APIConnectionError, BadRequestError, OpenAI, OpenAIError, RateLimitError
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMediaType
 
 from flyer_catalog import CatalogError, load_flyer_catalog
@@ -63,6 +63,12 @@ def generate():
         return jsonify(result)
     except ValidationError as error:
         return jsonify(error=str(error)), 400
+    except BadRequestError as error:
+        app.logger.exception("OpenAI rejected the image request")
+        return jsonify(error=f"OpenAI rejected the image request: {error.message}"), 400
+    except RateLimitError:
+        app.logger.exception("OpenAI image rate limit reached")
+        return jsonify(error="OpenAI's image rate limit was reached. Wait a minute and try again."), 429
     except APIConnectionError:
         app.logger.exception("Could not connect to OpenAI")
         return jsonify(error="Could not reach OpenAI. Check your internet connection and try again."), 503

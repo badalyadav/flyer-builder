@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=12">
-  <script defer src="{{ url_for('static', filename='app.js') }}?v=23"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=13">
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=25"></script>
 </head>
 <body>
   <header class="topbar">
@@ -212,6 +212,21 @@
               <input data-field="includeLogo" type="checkbox">
               <span><strong>Include official organizer logo</strong><small>Disable this temporarily for a logo-free flyer.</small></span>
             </label>
+            <div id="logoOptions" class="field-grid logo-options">
+              <label>Logo size
+                <select data-field="logoSize">
+                  <option value="small">Small · about 10% width</option>
+                  <option value="medium">Medium · about 16% width</option>
+                  <option value="large">Large · about 22% width</option>
+                </select>
+              </label>
+              <label>Logo fidelity
+                <select data-field="logoFidelity">
+                  <option value="high">High · strict detail preservation</option>
+                  <option value="low">Standard · allow simplification</option>
+                </select>
+              </label>
+            </div>
           </div>
         </section>
 
@@ -243,7 +258,10 @@
             <small id="selectionSummary">Default palette · Balanced layout</small>
           </div>
         </div>
-        <button id="generateButton" class="button generate" type="button">Generate flyer</button>
+        <div class="generation-actions">
+          <button id="generateButton" class="button secondary" type="button">Generate one</button>
+          <button id="generateGalleryButton" class="button generate" type="button">Generate 6 samples</button>
+        </div>
         <p id="generateStatus" class="generation-status" role="status">4:5 · 1088 × 1360 · High quality · PNG</p>
       </div>
     </section>
@@ -254,10 +272,14 @@
           <span class="preview-label">Generated flyer</span>
           <strong id="previewStatus">Waiting for generation</strong>
         </div>
-        <div class="api-indicator"><span id="apiDot"></span><span id="apiStatus">Checking API key</span></div>
+        <div class="preview-toolbar-actions">
+          <button id="galleryBackButton" class="text-button" type="button" hidden>Back to samples</button>
+          <div class="api-indicator"><span id="apiDot"></span><span id="apiStatus">Checking API key</span></div>
+        </div>
       </div>
       <div class="canvas-stage">
-        <div class="flyer-frame">
+        <div id="galleryPreview" class="gallery-preview" hidden></div>
+        <div id="flyerFrame" class="flyer-frame">
           <div id="loadingPreview" class="loading-preview" hidden>
             <span class="loading-spinner" aria-hidden="true"></span>
             <p>Generating your flyer</p>

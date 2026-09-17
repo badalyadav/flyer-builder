@@ -63,6 +63,8 @@ def valid_payload():
         "palette": "maroon-gold",
         "layout": "balanced",
         "outputSize": "standard",
+        "logoSize": "small",
+        "logoFidelity": "high",
     }
 
 
@@ -127,11 +129,23 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertEqual(request.content["event"]["title"], "Ganesh Chaturthi")
         self.assertEqual(request.output_size, "standard")
         self.assertTrue(request.include_logo)
+        self.assertEqual(request.logo_size, "small")
+        self.assertEqual(request.logo_fidelity, "high")
         self.assertEqual(len(request.content["schedule"]), 2)
 
         invalid = valid_payload()
         invalid["content"]["organizers"] = []
         with self.assertRaisesRegex(ValidationError, "At least one organizer"):
+            validate_request(invalid)
+
+        invalid = valid_payload()
+        invalid["logoSize"] = "enormous"
+        with self.assertRaisesRegex(ValidationError, "logo size"):
+            validate_request(invalid)
+
+        invalid = valid_payload()
+        invalid["logoFidelity"] = "maximum"
+        with self.assertRaisesRegex(ValidationError, "logo fidelity"):
             validate_request(invalid)
 
     def test_rejects_invalid_dates_and_times(self):
@@ -191,6 +205,18 @@ class FlyerServiceTests(unittest.TestCase):
         changed["includeLogo"] = False
         compiled = compile_prompt(changed)
         self.assertIn("Do not include or invent an organizer logo", compiled["prompt"])
+        self.assertNotEqual(original["promptHash"], compiled["promptHash"])
+
+        changed = valid_payload()
+        changed["logoSize"] = "medium"
+        compiled = compile_prompt(changed)
+        self.assertIn("16% of the canvas", compiled["prompt"])
+        self.assertNotEqual(original["promptHash"], compiled["promptHash"])
+
+        changed = valid_payload()
+        changed["logoFidelity"] = "low"
+        compiled = compile_prompt(changed)
+        self.assertIn("fine-detail simplification", compiled["prompt"])
         self.assertNotEqual(original["promptHash"], compiled["promptHash"])
 
     def test_generation_is_high_quality_and_cached_by_prompt(self):
