@@ -3,6 +3,9 @@
 A local, prompt-first flyer generator for temple events. A small set of event inputs
 is compiled into a canonical prompt matching the original notebook experiment.
 
+Historical flyer references are retained in `examples/`. They are examples for
+design review only and are not required at runtime.
+
 ## Run locally
 
 Clone the repository and create an isolated Python environment:
