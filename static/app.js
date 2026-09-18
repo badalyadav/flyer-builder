@@ -49,20 +49,19 @@ const defaultState = {
       accessibility: "",
     },
     schedule: [
-      { date: "", startTime: "18:00", endTime: "", title: "Sri Ganesha Puja", description: "" },
-      { date: "", startTime: "19:00", endTime: "", title: "Rudra Abhishek", description: "" },
-      { date: "", startTime: "19:30", endTime: "", title: "Aarti & Maha Prasad", description: "" },
+      { date: "", startTime: "18:00", endTime: "", title: "Sri Ganesha Puja", devotion: "", description: "" },
+      { date: "", startTime: "19:00", endTime: "", title: "Rudra Abhishek", devotion: "", description: "" },
+      { date: "", startTime: "19:30", endTime: "", title: "Aarti & Maha Prasad", devotion: "", description: "" },
     ],
     highlights: [],
     sponsorship: {
-      mode: "none",
+      mode: "open",
       heading: "Sponsored by",
       phone: "+1 (425) 766-3352",
       qrUrl: "https://link.clover.com/urlshortener/wbsJ3y",
     },
     sponsors: [{ name: "" }],
     contacts: [
-      { type: "Phone", label: "Phone", value: "425-766-3352" },
       { type: "Website", label: "Website", value: "www.rhtcc.org" },
     ],
     callsToAction: [],
@@ -151,6 +150,7 @@ function initialize() {
   $("#generateGalleryButton").addEventListener("click", generateGallery);
   $("#galleryBackButton").addEventListener("click", showGallerySamples);
   $("#downloadButton").addEventListener("click", downloadFlyer);
+  $("#clearSavedEditsButton").addEventListener("click", clearSavedEdits);
   $("#newButton").addEventListener("click", resetFlyer);
   window.addEventListener("beforeunload", persistState);
   new ResizeObserver(fitPreview).observe($(".canvas-stage"));
@@ -178,12 +178,17 @@ async function loadCatalog() {
 
 function buildCatalogChoices() {
   const presetSelect = $("#flyerPreset");
-  presetSelect.replaceChildren(...catalog.presets.map((item) => option(item.id, item.name)));
+  const sortedPresets = [...catalog.presets].sort((left, right) => {
+    const leftDate = left.occurrence.startDate || "9999-12-31";
+    const rightDate = right.occurrence.startDate || "9999-12-31";
+    return leftDate.localeCompare(rightDate) || left.name.localeCompare(right.name);
+  });
+  presetSelect.replaceChildren(...sortedPresets.map((item) => option(item.id, presetLabel(item))));
   presetSelect.onchange = () => applyPreset(presetSelect.value);
   const needsInitialization = applyCatalogOrganization();
   const selectedPreset = catalog.presets.find((item) => item.id === state.presetId);
   if (needsInitialization || !selectedPreset) {
-    applyPreset(catalog.defaultPresetId);
+    applyPreset(selectedPreset?.id || catalog.defaultPresetId);
     return;
   }
   presetSelect.value = state.presetId;
@@ -210,6 +215,31 @@ function option(value, label) {
   return element;
 }
 
+function presetLabel(preset) {
+  const startDate = preset.occurrence.startDate;
+  if (!startDate) return preset.name;
+  const endDate = preset.occurrence.endDate;
+  const datePrefix = endDate && endDate !== startDate
+    ? `${startDate} to ${endDate}`
+    : startDate;
+  return `${datePrefix} — ${preset.name}`;
+}
+
+function isPhoneContact(contact, sponsorshipPhone) {
+  const descriptor = `${contact.type || ""} ${contact.label || ""}`.toLocaleLowerCase();
+  const contactDigits = String(contact.value || "").replace(/\D/g, "");
+  const sponsorshipDigits = String(sponsorshipPhone || "").replace(/\D/g, "");
+  return descriptor.includes("phone")
+    || Boolean(contactDigits && sponsorshipDigits && contactDigits === sponsorshipDigits);
+}
+
+function removeSponsoredPhoneContact() {
+  if (state.content.sponsorship.mode !== "open") return;
+  state.content.contacts = state.content.contacts.filter(
+    (contact) => !isPhoneContact(contact, state.content.sponsorship.phone),
+  );
+}
+
 function applyPreset(id) {
   const preset = catalog.presets.find((item) => item.id === id);
   if (!preset) return;
@@ -219,9 +249,16 @@ function applyPreset(id) {
   state.content.occurrence = clone(preset.occurrence);
   state.content.schedule = clone(preset.schedule);
   state.content.highlights = clone(preset.highlights || []);
+  state.content.contacts = clone(preset.contacts || catalog.organization.contacts);
   state.content.callsToAction = clone(preset.callsToAction || []);
   state.content.footer = preset.footer || "";
-  state.content.sponsorship.mode = "none";
+  const presetSponsorship = clone(preset.sponsorship || {});
+  state.content.sponsorship = {
+    ...clone(catalog.organization.sponsorship),
+    ...presetSponsorship,
+    mode: presetSponsorship.mode || catalog.organization.sponsorship.mode || "open",
+  };
+  removeSponsoredPhoneContact();
   state.visualSubject = preset.visualSubject;
   state.palette = preset.palette;
   state.layout = preset.layout;
@@ -254,7 +291,11 @@ function bindStaticFields() {
     else control.value = getPath(control.dataset.field) || "";
     control.addEventListener("input", () => {
       setPath(control.dataset.field, control.type === "checkbox" ? control.checked : control.value);
-      if (control.dataset.field === "content.sponsorship.mode") renderSponsorship();
+      if (control.dataset.field === "content.sponsorship.mode") {
+        removeSponsoredPhoneContact();
+        renderSponsorship();
+        renderContacts();
+      }
       promptInputChanged();
     });
   });
@@ -307,13 +348,17 @@ function renderRepeaters() {
   renderSimpleRows("sponsors", "#sponsorRows", [
     ["Sponsor name", "name", {}],
   ]);
-  renderSimpleRows("contacts", "#contactRows", [
-    ["Label", "label", {}], ["Value", "value", {}],
-  ]);
+  renderContacts();
   renderSimpleRows("callsToAction", "#actionRows", [
     ["Action", "label", { placeholder: "Register, donate, buy tickets…" }],
     ["Link / amount", "value", {}],
     ["Supporting note", "note", {}],
+  ]);
+}
+
+function renderContacts() {
+  renderSimpleRows("contacts", "#contactRows", [
+    ["Label", "label", {}], ["Value", "value", {}],
   ]);
 }
 
@@ -351,9 +396,10 @@ function renderSchedule() {
     row.className = "preset-row schedule-row";
     row.append(
       createInput("Activity", item.title, (value) => updateRow("schedule", index, "title", value)),
-      createInput("Date", item.date, (value) => updateRow("schedule", index, "date", value), { type: "date" }),
+      createInput(state.flyerType === "multi-day" ? "Special date" : "Date", item.date, (value) => updateRow("schedule", index, "date", value), { type: "date" }),
       createInput("Starts", item.startTime, (value) => updateRow("schedule", index, "startTime", value), { type: "time" }),
       createInput("Ends", item.endTime, (value) => updateRow("schedule", index, "endTime", value), { type: "time" }),
+      createInput("Devotion / deity", item.devotion, (value) => updateRow("schedule", index, "devotion", value), { maxLength: 100 }),
       createInput("Details", item.description, (value) => updateRow("schedule", index, "description", value), { maxLength: 180 }),
       removeButton(
         "Remove program item",
@@ -366,7 +412,9 @@ function renderSchedule() {
   if (!state.content.schedule.length) {
     const empty = document.createElement("p");
     empty.className = "catalog-help";
-    empty.textContent = "No program is needed for this flyer type. Add an item if details become available.";
+    empty.textContent = state.flyerType === "multi-day"
+      ? "This date-range announcement has no ceremonies yet. Add an undated item for an everyday ceremony or choose a date for a special ceremony."
+      : "No program is needed for this flyer type. Add an item if details become available.";
     container.append(empty);
   }
 }
@@ -392,10 +440,10 @@ function updateRow(key, index, fieldName, value) {
 
 function addRow(key) {
   const defaults = {
-    schedule: { date: "", startTime: "", endTime: "", title: "New program item", description: "" },
+    schedule: { date: "", startTime: "", endTime: "", title: "New program item", devotion: "", description: "" },
     highlights: { label: "Highlight", value: "" },
     sponsors: { name: "" },
-    contacts: { type: "Phone", label: "Contact", value: "" },
+    contacts: { type: "Other", label: "Contact", value: "" },
     callsToAction: { label: "Register", value: "", note: "" },
   };
   const limits = { schedule: 20, highlights: 8, sponsors: 12, contacts: 8, callsToAction: 6 };
@@ -821,11 +869,25 @@ function setLoading(value) {
   showImage();
 }
 
+function filenamePart(value, fallback) {
+  const part = String(value || "")
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-+|-+$/g, "");
+  return part || fallback;
+}
+
 function downloadFlyer() {
   if (!state.imageUrl) return;
   const link = document.createElement("a");
   link.href = state.imageUrl;
-  link.download = `flyer-${shortHash(state.promptHash)}.png`;
+  const eventDate = filenamePart(state.content.occurrence.startDate, "undated");
+  const eventName = filenamePart(state.content.event.title, "flyer");
+  const palette = filenamePart(state.palette, "palette");
+  const layout = filenamePart(state.layout, "layout");
+  link.download = `${eventDate}-${eventName}-${palette}-${layout}.png`;
   link.click();
 }
 
@@ -843,6 +905,31 @@ function resetFlyer() {
   activateTab("content");
   showImage();
   compilePrompt();
+}
+
+function clearSavedEdits() {
+  if (!window.confirm("Clear browser-saved edits and reload the selected preset? Generated flyers will remain cached.")) return;
+  const selectedPresetId = state.presetId;
+  clearGallery();
+  localStorage.removeItem(STORAGE_KEY);
+  state = clone(defaultState);
+  if (catalog) {
+    state.content.organizers = clone(catalog.organization.organizers);
+    state.content.venue = clone(catalog.organization.venue);
+    state.catalogVersion = catalog.version;
+    const selectedPreset = catalog.presets.find((preset) => preset.id === selectedPresetId);
+    applyPreset(selectedPreset?.id || catalog.defaultPresetId);
+  } else {
+    syncContentControls();
+    buildPaletteChoices();
+    buildLayoutChoices();
+    buildOutputSizeChoices();
+    updateSelectionSummary();
+    compilePrompt();
+  }
+  activateTab("content");
+  showImage();
+  $("#saveStatus").textContent = "Saved edits cleared";
 }
 
 function fitPreview() {

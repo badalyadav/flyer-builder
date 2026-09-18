@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import re
 from dataclasses import dataclass
 from datetime import date, time
 from io import BytesIO
@@ -87,6 +88,11 @@ TEMPLATE_BACKGROUNDS = {
 FLYER_TYPE_DIRECTIONS = {
     "event": "This is a calendar-backed event or festival flyer. Give the event and date clear visual hierarchy; show a program only when one is supplied.",
     "recurring": "This is a recurring-program flyer. Emphasize the recurrence and the repeatable program.",
+    "multi-day": (
+        "This is a multi-day program announcement. Give the complete date range clear visual hierarchy, "
+        "distinguish ceremonies repeated every day from special dated ceremonies, and associate each "
+        "ceremony with its supplied devotion or deity when present."
+    ),
 }
 
 
@@ -105,7 +111,7 @@ class FlyerRequest:
     include_logo: bool
 
 
-def _text(value: Any, name: str, maximum: int, *, required: bool = False) -> str:
+def _text(value: Any, name: str, maximum: int | None, *, required: bool = False) -> str:
     if value is None:
         value = ""
     if not isinstance(value, str):
@@ -113,7 +119,7 @@ def _text(value: Any, name: str, maximum: int, *, required: bool = False) -> str
     cleaned = " ".join(value.split())
     if required and not cleaned:
         raise ValidationError(f"{name} is required.")
-    if len(cleaned) > maximum:
+    if maximum is not None and len(cleaned) > maximum:
         raise ValidationError(f"{name} must be {maximum} characters or fewer.")
     return cleaned
 
@@ -184,6 +190,7 @@ def _validate_schedule(value: Any, *, required: bool) -> list[dict[str, str]]:
                 "startTime": _time(item.get("startTime"), "Schedule start time"),
                 "endTime": _time(item.get("endTime"), "Schedule end time"),
                 "title": _text(item.get("title"), "Schedule title", 100, required=True),
+                "devotion": _text(item.get("devotion"), "Schedule devotion or deity", 100),
                 "description": _text(item.get("description"), "Schedule description", 180),
             }
         )
@@ -200,7 +207,7 @@ def _validate_simple_rows(value: Any, name: str, maximum: int, fields: dict[str,
     return rows
 
 
-def _validate_content(value: Any, *, schedule_required: bool) -> dict[str, Any]:
+def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
     content = _object(value, "Content")
     event = _object(content.get("event"), "Event")
     occurrence = _object(content.get("occurrence"), "Date and time")
@@ -209,6 +216,19 @@ def _validate_content(value: Any, *, schedule_required: bool) -> dict[str, Any]:
     sponsorship_mode = _text(sponsorship.get("mode"), "Sponsorship mode", 10) or "none"
     if sponsorship_mode not in {"none", "open", "named"}:
         raise ValidationError("The sponsorship mode is not supported.")
+    start_date = _date(occurrence.get("startDate"), "Start date")
+    end_date = _date(occurrence.get("endDate"), "End date")
+    schedule = _validate_schedule(content.get("schedule", []), required=flyer_type == "recurring")
+    if flyer_type == "multi-day":
+        if not start_date or not end_date:
+            raise ValidationError("Multi-day flyers require both a start date and an end date.")
+        first_day = date.fromisoformat(start_date)
+        last_day = date.fromisoformat(end_date)
+        if last_day < first_day:
+            raise ValidationError("The multi-day end date must be on or after the start date.")
+        for item in schedule:
+            if item["date"] and not first_day <= date.fromisoformat(item["date"]) <= last_day:
+                raise ValidationError("Special ceremony dates must fall within the multi-day date range.")
     return {
         "organizers": _validate_organizers(content.get("organizers")),
         "event": {
@@ -219,8 +239,8 @@ def _validate_content(value: Any, *, schedule_required: bool) -> dict[str, Any]:
         },
         "occurrence": {
             "dayLabel": _text(occurrence.get("dayLabel"), "Day label", 40),
-            "startDate": _date(occurrence.get("startDate"), "Start date"),
-            "endDate": _date(occurrence.get("endDate"), "End date"),
+            "startDate": start_date,
+            "endDate": end_date,
             "startTime": _time(occurrence.get("startTime"), "Start time"),
             "endTime": _time(occurrence.get("endTime"), "End time"),
             "recurrence": _text(occurrence.get("recurrence"), "Recurrence", 80),
@@ -231,7 +251,7 @@ def _validate_content(value: Any, *, schedule_required: bool) -> dict[str, Any]:
             "room": _text(venue.get("room"), "Venue room", 80),
             "accessibility": _text(venue.get("accessibility"), "Accessibility note", 180),
         },
-        "schedule": _validate_schedule(content.get("schedule", []), required=schedule_required),
+        "schedule": schedule,
         "highlights": _validate_simple_rows(content.get("highlights", []), "Highlights", 8, {"label": 60, "value": 180}),
         "sponsorship": {
             "mode": sponsorship_mode,
@@ -267,9 +287,9 @@ def validate_request(payload: Any) -> FlyerRequest:
     if output_size not in OUTPUT_SIZES:
         raise ValidationError("The selected output size is not supported.")
     return FlyerRequest(
-        content=_validate_content(payload.get("content"), schedule_required=flyer_type == "recurring"),
+        content=_validate_content(payload.get("content"), flyer_type=flyer_type),
         flyer_type=flyer_type,
-        visual_subject=_text(payload.get("visualSubject"), "Visual subject", 240, required=True),
+        visual_subject=_text(payload.get("visualSubject"), "Visual subject", None, required=True),
         palette=palette,
         layout=layout,
         output_size=output_size,
@@ -291,7 +311,16 @@ def _section(label: str, lines: list[str]) -> str | None:
     return f"[{label}]\n" + "\n".join(visible) if visible else None
 
 
-def _format_content(content: dict[str, Any]) -> str:
+def _is_phone_contact(row: dict[str, str], sponsorship_phone: str) -> bool:
+    descriptor = f"{row['type']} {row['label']}".casefold()
+    contact_digits = re.sub(r"\D", "", row["value"])
+    sponsorship_digits = re.sub(r"\D", "", sponsorship_phone)
+    return "phone" in descriptor or bool(
+        contact_digits and sponsorship_digits and contact_digits == sponsorship_digits
+    )
+
+
+def _format_content(content: dict[str, Any], flyer_type: str) -> str:
     sections: list[str | None] = []
     sections.append(
         _section(
@@ -348,8 +377,13 @@ def _format_content(content: dict[str, Any]) -> str:
         timing = _format_time(item["startTime"]) if item["startTime"] else ""
         if item["endTime"]:
             timing += f" – {_format_time(item['endTime'])}"
-        prefix = f"{_format_date(item['date'])} | " if item["date"] else ""
+        if item["date"]:
+            prefix = f"Special on {_format_date(item['date'])} | " if flyer_type == "multi-day" else f"{_format_date(item['date'])} | "
+        else:
+            prefix = "Every day | " if flyer_type == "multi-day" else ""
         line = f"{prefix}{timing} — {item['title']}" if timing else f"{prefix}{item['title']}"
+        if item["devotion"]:
+            line += f" | Devotion: {item['devotion']}"
         if item["description"]:
             line += f" ({item['description']})"
         schedule_lines.append(line)
@@ -387,6 +421,10 @@ def _format_content(content: dict[str, Any]) -> str:
                 f"{row['label'] or row['type']}: {row['value']}"
                 for row in content["contacts"]
                 if row["label"] or row["type"] or row["value"]
+                if not (
+                    sponsorship["mode"] == "open"
+                    and _is_phone_contact(row, sponsorship["phone"])
+                )
             ],
         )
     )
@@ -431,7 +469,7 @@ def build_prompt(request: FlyerRequest) -> str:
         "Render only the text below; bracketed group names are layout instructions, not visible copy. "
         "Preserve the wording and do not add or repeat text.\n\n"
         "VISIBLE COPY:\n"
-        f"{_format_content(request.content)}\n\n"
+        f"{_format_content(request.content, request.flyer_type)}\n\n"
         f"STYLE:\nPalette: {PALETTE_DIRECTIONS[request.palette]}.{category_direction}\n"
         f"Flyer intent: {FLYER_TYPE_DIRECTIONS[request.flyer_type]}\n"
         f"Subject: {request.visual_subject}.\n{LAYOUT_DIRECTIONS[request.layout]} "

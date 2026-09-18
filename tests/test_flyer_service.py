@@ -136,6 +136,15 @@ class FlyerServiceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, "At least one organizer"):
             validate_request(invalid)
 
+    def test_visual_subject_accepts_a_rich_brief(self):
+        payload = valid_payload()
+        payload["visualSubject"] = "Detailed devotional scene. " * 100
+
+        request = validate_request(payload)
+
+        self.assertGreater(len(request.visual_subject), 240)
+        self.assertIn(request.visual_subject, compile_prompt(payload)["prompt"])
+
     def test_rejects_invalid_dates_and_times(self):
         invalid = valid_payload()
         invalid["content"]["occurrence"]["startDate"] = "2026-99-99"
@@ -165,6 +174,56 @@ class FlyerServiceTests(unittest.TestCase):
         payload["flyerType"] = "recurring"
         payload["content"]["schedule"] = []
         with self.assertRaisesRegex(ValidationError, "At least one schedule item"):
+            validate_request(payload)
+
+    def test_multi_day_flyer_formats_everyday_and_special_ceremonies(self):
+        payload = valid_payload()
+        payload["flyerType"] = "multi-day"
+        payload["content"]["occurrence"]["startDate"] = "2026-10-11"
+        payload["content"]["occurrence"]["endDate"] = "2026-10-19"
+        payload["content"]["schedule"] = [
+            {
+                "date": "",
+                "startTime": "18:00",
+                "endTime": "",
+                "title": "Puja",
+                "devotion": "Maa Durga",
+                "description": "",
+            },
+            {
+                "date": "2026-10-18",
+                "startTime": "19:00",
+                "endTime": "",
+                "title": "Kanya Pujan",
+                "devotion": "Kanya Kumari",
+                "description": "",
+            },
+        ]
+
+        prompt = compile_prompt(payload)["prompt"]
+
+        self.assertIn("Sunday, October 11, 2026 through Monday, October 19, 2026", prompt)
+        self.assertIn("Every day | 6:00 PM — Puja | Devotion: Maa Durga", prompt)
+        self.assertIn(
+            "Special on Sunday, October 18, 2026 | 7:00 PM — Kanya Pujan | Devotion: Kanya Kumari",
+            prompt,
+        )
+        self.assertIn("multi-day program announcement", prompt)
+
+    def test_multi_day_flyer_validates_date_range_and_special_dates(self):
+        payload = valid_payload()
+        payload["flyerType"] = "multi-day"
+        payload["content"]["occurrence"]["endDate"] = ""
+        with self.assertRaisesRegex(ValidationError, "both a start date and an end date"):
+            validate_request(payload)
+
+        payload["content"]["occurrence"]["endDate"] = "2026-09-10"
+        with self.assertRaisesRegex(ValidationError, "on or after the start date"):
+            validate_request(payload)
+
+        payload["content"]["occurrence"]["endDate"] = "2026-09-30"
+        payload["content"]["schedule"][0]["date"] = "2026-10-01"
+        with self.assertRaisesRegex(ValidationError, "within the multi-day date range"):
             validate_request(payload)
 
     def test_rejects_deferred_flyer_types(self):
@@ -260,9 +319,15 @@ class FlyerServiceTests(unittest.TestCase):
     def test_sponsorship_modes_control_copy_and_qr_input(self):
         open_payload = valid_payload()
         open_payload["content"]["sponsorship"]["mode"] = "open"
+        open_payload["content"]["contacts"] = [
+            {"type": "Phone", "label": "Phone", "value": "425-766-3352"},
+            {"type": "Website", "label": "Website", "value": "www.example.org"},
+        ]
         open_prompt = compile_prompt(open_payload)["prompt"]
         self.assertIn("[Sponsorship]", open_prompt)
         self.assertIn("Call +1 (425) 766-3352", open_prompt)
+        self.assertNotIn("Phone: 425-766-3352", open_prompt)
+        self.assertIn("Website: www.example.org", open_prompt)
         self.assertIn("visually integrated call-for-sponsors section", open_prompt)
         self.assertIn("Do not draw, replace, duplicate, or write over the protected QR code", open_prompt)
         self.assertNotIn("Sharma Family", open_prompt)

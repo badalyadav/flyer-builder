@@ -1,0 +1,25 @@
+{
+  "id": "shrad-pitra-paksha",
+  "name": "Shrad Pitra Paksha",
+  "description": "A multi-day Shrad Pitra Paksha announcement from September 26 through October 10.",
+  "flyerType": "multi-day",
+  "event": {
+    "title": "Shrad Pitra Paksha",
+    "subtitle": "Shrad Program",
+    "category": "Multi-day devotional observance",
+    "description": "Join us during Pitra Paksha for remembrance, prayer, and devotion honoring our ancestors."
+  },
+  "occurrence": {
+    "dayLabel": "September 26 - October 10",
+    "startDate": "2026-09-26",
+    "endDate": "2026-10-10",
+    "startTime": "",
+    "endTime": "",
+    "recurrence": ""
+  },
+  "schedule": [],
+  "footer": "In sacred remembrance of our ancestors",
+  "visualSubject": "A serene Pitra Paksha remembrance setting with traditional offerings, kusha grass, black sesame, flowers, a sacred water vessel, and softly glowing diyas in a respectful devotional composition",
+  "palette": "sandalwood",
+  "layout": "centered"
+}

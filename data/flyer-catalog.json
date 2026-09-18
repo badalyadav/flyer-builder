@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 5,
   "defaultPresetId": "ganesh-utsav",
   "organization": {
     "organizers": [
@@ -26,7 +26,7 @@
       }
     ],
     "sponsorship": {
-      "mode": "none",
+      "mode": "open",
       "heading": "Sponsored by",
       "phone": "+1 (425) 766-3352",
       "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"

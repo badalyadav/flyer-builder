@@ -38,12 +38,17 @@ with quality fixed to `high`.
 1. Choose a ready-made flyer preset from one dropdown. Included examples are
    **Ganesh Utsav**, **Ganpati Visarjan**, **Navratri & Dandiya Night**,
    **Diwali Mahotsav**, **Maha Shivaratri**, **Holi Celebration**,
-   **Radha Ashtami Mahotsava**, and **Weekly Sundarkand Paath**.
+   **Radha Ashtami Mahotsava**, **Weekly Sundarkand Paath**,
+   **Sat-Narayan Katha**, and **Sundarkand Path**, plus multi-day
+   **Shrad Pitra Paksha** and **Nav-ratri Pujan** programs.
    Each preset supplies the event copy, date or recurrence, schedule, artwork
-   direction, palette, layout, and footer.
+   direction, palette, layout, and footer. Dated presets are listed
+   chronologically with an ISO date or date range before the preset name.
 2. Edit the organizer, event, date and time, venue, and program schedule. Expand
    **Optional rich details** for highlights,
    sponsors, contacts, calls to action, and footer copy.
+   For multi-day programs, schedule rows without a date repeat every day. Set a
+   date for a special ceremony, and optionally identify its devotion or deity.
 3. Keep the defaults or choose from eight role-balanced palettes, then adjust the
    **Layout**, 4:5 canvas size, and **Assets** tabs. Each palette assigns dominant,
    supporting, text, and accent colors rather than supplying an unordered color
@@ -55,7 +60,10 @@ with quality fixed to `high`.
    balanced randomized combinations. Gallery generation runs two requests at a
    time.
 6. Select a gallery sample to make it the active flyer, then download its PNG or
-   start again.
+   start again. Downloads use the event date, event, palette, and layout in the
+   filename, such as
+   `2026-09-14-ganesh-chaturthi-maroon-gold-balanced.png`, including when using
+   the browser's **Save image as** action. Flyers without a date use `undated`.
 
 Each preset is a standalone JSON file in `data/presets/`. Add another JSON file
 there to make a new option appear in the dropdown. Shared organization, venue,
@@ -68,6 +76,9 @@ available for schedule items, highlights, sponsors, contacts, and actions.
 Sponsorship is optional and supports two workflows: a call for sponsors using the
 default donation QR and phone number, or a list of confirmed sponsors displayed as
 repeatable sponsor-name lines under an editable heading such as “Sponsored by.”
+New presets use **Call for sponsors** by default unless they explicitly select a
+different sponsorship mode. When the sponsorship call is shown, its phone number
+is omitted from contact details to avoid repeating it on the flyer.
 The QR reference is generated directly from its verified Clover destination at
 492×492 with integer-width modules and a four-module quiet zone. For calls for
 sponsors, the server places the exact QR into a full-size input template and protects
@@ -91,7 +102,9 @@ logo overlay is applied.
 The first generation for a prompt makes a paid OpenAI request. The server caches the
 result by prompt fingerprint, so repeating identical inputs returns the identical
 saved flyer without another image-generation request. Draft text autosaves in the
-current browser; generated images remain server-side in `.generated_cache/`.
+current browser; use **Clear saved edits** to discard those browser modifications
+and reload the selected preset. Generated images remain server-side in
+`.generated_cache/` and are not removed by that button.
 
 ## Tests
 

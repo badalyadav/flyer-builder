@@ -1,0 +1,46 @@
+{
+  "id": "sat-narayan-katha-september-26",
+  "name": "Sat-Narayan Katha",
+  "description": "A dated Sat-Narayan Katha program with aarti and Maha-Prasadam.",
+  "flyerType": "event",
+  "event": {
+    "title": "Sat-Narayan Katha",
+    "subtitle": "Sat-Narayan Katha, Aarti & Maha-Prasadam",
+    "category": "Devotional program",
+    "description": "Join us for Sat-Narayan Katha, followed by Aarti and Maha-Prasadam."
+  },
+  "occurrence": {
+    "dayLabel": "Saturday",
+    "startDate": "2026-09-26",
+    "endDate": "",
+    "startTime": "10:30",
+    "endTime": "",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "10:30",
+      "endTime": "",
+      "title": "Sat-Narayan Katha",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "12:00",
+      "endTime": "",
+      "title": "Aarti & Maha-Prasadam",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "open",
+    "heading": "Sponsored by",
+    "phone": "+1 (425) 766-3352",
+    "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"
+  },
+  "footer": "Om Namo Bhagavate Vasudevaya",
+  "visualSubject": "A traditional Sat-Narayan Katha puja with Lord Vishnu, a decorated kalash, banana leaves, flowers, fruits, prasad, incense, and glowing diyas",
+  "palette": "saffron-sunrise",
+  "layout": "schedule-first"
+}

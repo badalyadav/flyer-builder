@@ -1,0 +1,66 @@
+{
+  "id": "nav-ratri-pujan",
+  "name": "Nav-ratri Pujan",
+  "description": "A multi-day Nav-ratri Pujan program with everyday ceremonies and special Kanya Pujan dates.",
+  "flyerType": "multi-day",
+  "event": {
+    "title": "Nav-ratri Pujan",
+    "subtitle": "Nine Nights of Puja, Devotion & Celebration",
+    "category": "Multi-day devotional celebration",
+    "description": "Join us for nine sacred days of Nav-ratri Pujan, Mata ki Chawki, Aarti, and Mahaprasad."
+  },
+  "occurrence": {
+    "dayLabel": "October 11 - 19",
+    "startDate": "2026-10-11",
+    "endDate": "2026-10-19",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": "Every day"
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "devotion": "Maa Durga",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "devotion": "Maa Durga",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "devotion": "Maa Durga",
+      "description": ""
+    },
+    {
+      "date": "2026-10-18",
+      "startTime": "19:00",
+      "endTime": "",
+      "title": "Kanya Pujan",
+      "devotion": "Kanya Kumari",
+      "description": ""
+    },
+    {
+      "date": "2026-10-19",
+      "startTime": "19:00",
+      "endTime": "",
+      "title": "Kanya Pujan",
+      "devotion": "Kanya Kumari",
+      "description": ""
+    }
+  ],
+  "footer": "Jai Mata Di",
+  "visualSubject": "Maa Durga in a radiant devotional setting with the nine forms of Navdurga suggested through symbolic lotus motifs, marigolds, temple lamps, red chunari, and sacred festival ornament",
+  "palette": "kumkum-marigold",
+  "layout": "schedule-first"
+}

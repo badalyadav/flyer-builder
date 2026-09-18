@@ -40,7 +40,21 @@
       "description": ""
     }
   ],
-  "footer": "Ganpati Bappa Morya!",
+  "sponsorship": {
+    "mode": "open",
+    "heading": "Sponsored by",
+    "phone": "+1(425) 766-3352",
+    "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"
+  },
+  "contacts": [
+    {
+      "type": "Website",
+      "label": "Website",
+      "value": "www.rhtcc.org"
+    }
+  ],
+  "callsToAction": [],
+  "footer": "Ganpati Bappa Morya! [Write it in Hindi Script]",
   "visualSubject": "Lord Ganesha during Ganpati Visarjan puja and rituals, with a flower-adorned Ganesha murti, devotees performing aarti, marigold garlands, modaks, kalash, coconuts, incense, glowing diyas, and ceremonial Visarjan procession symbolism",
   "palette": "saffron-sunrise",
   "layout": "schedule-first"

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=13">
-  <script defer src="{{ url_for('static', filename='app.js') }}?v=26"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=33"></script>
 </head>
 <body>
   <header class="topbar">
@@ -21,6 +21,7 @@
     </a>
     <div class="top-actions">
       <span id="saveStatus">Ready</span>
+      <button id="clearSavedEditsButton" class="text-button" type="button">Clear saved edits</button>
       <button id="newButton" class="button secondary" type="button">Start new</button>
       <button id="downloadButton" class="button primary" type="button" disabled>Download flyer</button>
     </div>
@@ -107,7 +108,7 @@
 
           <div class="preset-section required-section">
             <div class="preset-heading">
-              <div><h2>Schedule</h2></div>
+              <div><h2>Schedule</h2><small>For multi-day flyers, leave the date blank for an everyday ceremony or select a date for a special ceremony.</small></div>
               <button class="text-button" type="button" data-add-row="schedule">+ Add program item</button>
             </div>
             <div id="scheduleRows" class="preset-rows"></div>
@@ -199,15 +200,15 @@
         <section class="tab-panel" data-panel="assets">
           <div class="intro">
             <p class="kicker">Artwork subject</p>
-            <h1>Describe the central image.</h1>
-            <p>Describe the primary artwork and choose whether to include the official organizer logo.</p>
+            <h1>Describe the visual story.</h1>
+            <p>Use as much detail as needed for the artwork, composition, mood, and sacred symbolism.</p>
           </div>
           <div class="form-section open">
             <div class="section-title">
               <span>SHOW</span>
-              <div><h2>Primary visual subject</h2><p>Use one clear sentence.</p></div>
+              <div><h2>Artwork direction</h2><p>A short subject or a rich creative brief both work.</p></div>
             </div>
-            <label>Show<textarea data-field="visualSubject" rows="4" maxlength="240" required></textarea></label>
+            <label>Show<textarea data-field="visualSubject" rows="10" required></textarea></label>
             <label class="toggle-field">
               <input data-field="includeLogo" type="checkbox">
               <span><strong>Include official organizer logo</strong><small>Disable this temporarily for a logo-free flyer.</small></span>

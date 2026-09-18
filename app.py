@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -18,6 +19,33 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
 CACHE_DIR = Path(__file__).resolve().parent / ".generated_cache"
 PROMPT_HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
+DOWNLOAD_NAME_PATTERN = re.compile(r"[\w-]{1,180}")
+
+
+def _filename_part(value: object, fallback: str) -> str:
+    if not isinstance(value, str):
+        return fallback
+    normalized = unicodedata.normalize("NFKD", value)
+    without_marks = "".join(character for character in normalized if not unicodedata.combining(character))
+    return re.sub(r"[\W_]+", "-", without_marks.casefold()).strip("-") or fallback
+
+
+def _flyer_download_name(payload: object) -> str:
+    content = payload.get("content") if isinstance(payload, dict) else None
+    event = content.get("event") if isinstance(content, dict) else None
+    occurrence = content.get("occurrence") if isinstance(content, dict) else None
+    title = event.get("title") if isinstance(event, dict) else None
+    start_date = occurrence.get("startDate") if isinstance(occurrence, dict) else None
+    palette = payload.get("palette") if isinstance(payload, dict) else None
+    layout = payload.get("layout") if isinstance(payload, dict) else None
+    return "-".join(
+        (
+            _filename_part(start_date, "undated"),
+            _filename_part(title, "flyer"),
+            _filename_part(palette, "palette"),
+            _filename_part(layout, "layout"),
+        )
+    )
 
 
 @app.get("/")
@@ -47,11 +75,18 @@ def flyer_catalog():
         return jsonify(error=str(error)), 500
 
 
-@app.get("/generated-flyers/<prompt_hash>.png")
-def generated_flyer(prompt_hash: str):
+@app.get("/generated-flyers/<prompt_hash>.png", defaults={"download_name": None})
+@app.get("/generated-flyers/<prompt_hash>/<download_name>.png")
+def generated_flyer(prompt_hash: str, download_name: str | None):
     if not PROMPT_HASH_PATTERN.fullmatch(prompt_hash):
         abort(404)
-    return send_from_directory(CACHE_DIR, f"{prompt_hash}.png")
+    if download_name is not None and not DOWNLOAD_NAME_PATTERN.fullmatch(download_name):
+        abort(404)
+    return send_from_directory(
+        CACHE_DIR,
+        f"{prompt_hash}.png",
+        download_name=f"{download_name or prompt_hash}.png",
+    )
 
 
 @app.post("/api/build-prompt")
@@ -69,7 +104,11 @@ def generate():
     try:
         payload = request.get_json(silent=False)
         result = generate_flyer(payload, OpenAI(), CACHE_DIR)
-        result["imageUrl"] = url_for("generated_flyer", prompt_hash=result["promptHash"])
+        result["imageUrl"] = url_for(
+            "generated_flyer",
+            prompt_hash=result["promptHash"],
+            download_name=_flyer_download_name(payload),
+        )
         return jsonify(result)
     except ValidationError as error:
         return jsonify(error=str(error)), 400

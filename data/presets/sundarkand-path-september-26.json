@@ -1,0 +1,50 @@
+{
+  "id": "sundarkand-path-september-26",
+  "name": "Sundarkand Path",
+  "description": "A dated Sundarkand Path program with aarti and Maha-Prasadam.",
+  "flyerType": "event",
+  "event": {
+    "title": "Shri SundarKand Path",
+    "subtitle": "राम काज कीन्हें बिनु मोहि कहाँ विश्राम॥",
+    "category": "Devotional program",
+    "description": "Join us for Sundarkand Path, followed by Aarti and Maha-Prasadam."
+  },
+  "occurrence": {
+    "dayLabel": "Saturday",
+    "startDate": "2026-09-26",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Sundarkand Path",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:45",
+      "endTime": "",
+      "title": "Aarti",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Maha-Prasadam",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "none"
+  },
+  "footer": "प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥",
+  "visualSubject": "Create one harmonious premium vertical composition inspired by traditional Indian devotional painting, Ramayana miniature art, temple murals, and refined contemporary Hindu festival posters. Keep Shri Hanuman Ji as the radiant central focus: powerful yet deeply devotional, expressing courage, wisdom, humility, seva, and complete surrender to Shri Ram. Weave Sundarkand into one continuous illustrated landscape rather than a collage. Begin in the upper background with Hanuman Ji's great leap across a vast ocean toward Lanka amid mountains, clouds, waves, and divine golden light; subtly include golden Mainaka Parvat offering rest, followed by elegant, non-frightening suggestions of the Surasa and Simhika trials, showing wisdom and strength. Let the journey transition into a moonlit golden Lanka. Give emotional importance to Ashok Vatika, where Mata Sita sits beneath a tree in a peaceful yet sorrowful atmosphere and Hanuman Ji humbly presents Shri Ram's ring, conveying hope after despair and divine reassurance. Connect Hanuman Ji, Mata Sita, and a subtle distant presence of Shri Ram and Lakshman with a soft golden beam symbolizing Ram's message and grace. Add a smaller secondary vignette of Hanuman Ji calm, fearless, and spiritually radiant in Ravana's court, with Ravana and the court kept secondary. Toward the lower background, show Lanka Dahan as sacred, dramatic firelight: Hanuman Ji soaring over golden rooftops with his flaming tail, devotional rather than violent. Conclude the visual journey with Hanuman Ji returning triumphantly across the ocean carrying Mata Sita's message and Chudamani to Shri Ram, expressing hope, seva, dharma, and successful completion of the divine mission. The emotional progression is bhakti, courage, divine mission, trials, hope, seva, victory, and Shri Ram; never portray Hanuman Ji as angry merely for drama. Blend scenes through sacred clouds, ocean waves, foliage, golden architecture, firelight, and temple ornamentation. Subtly incorporate a glowing राम, Hanuman Ji's gada, Shri Ram's ring, Mata Sita's Chudamani, lotus motifs, diyas, temple bells, golden rays, delicate Indian floral ornament, and Ramcharitmanas manuscript textures. Use deep saffron, vermilion, warm and antique gold, crimson, maroon, sunset orange, soft cream, and restrained celestial blue, with luminous gold around divine figures and no neon colors. Use majestic, highly legible Devanagari title styling with subtle gold embossing. Maintain strong hierarchy and generous negative space behind all event text, keeping details clean and readable on a phone. The result should feel like one emotionally rich Sundarkand story poster in which Hanuman Ji's entire journey is sensed at a glance.",
+  "palette": "maroon-gold",
+  "layout": "schedule-first"
+}
