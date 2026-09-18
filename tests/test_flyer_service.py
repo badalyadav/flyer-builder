@@ -251,7 +251,7 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertEqual(images.arguments["quality"], QUALITY)
         self.assertEqual(images.arguments["size"], "1088x1360")
         self.assertNotIn("input_fidelity", images.arguments)
-        self.assertEqual([Path(image.name).name for image in images.arguments["image"]], ["logo.png"])
+        self.assertEqual([Path(image.name).name for image in images.arguments["image"]], ["orig-rhtcc-logo.jpg"])
 
         encoded = first["imageDataUrl"].partition(",")[2]
         with Image.open(BytesIO(base64.b64decode(encoded))) as result:
@@ -272,7 +272,7 @@ class FlyerServiceTests(unittest.TestCase):
             result = generate_flyer(open_payload, SimpleNamespace(images=images), Path(directory))
         self.assertEqual(
             [Path(image.name).name for image in images.arguments["image"]],
-            ["sponsorship-template.png", "logo.png"],
+            ["sponsorship-template.png", "orig-rhtcc-logo.jpg"],
         )
         self.assertEqual(Path(images.arguments["mask"].name).name, "sponsorship-mask.png")
         encoded = result["imageDataUrl"].partition(",")[2]

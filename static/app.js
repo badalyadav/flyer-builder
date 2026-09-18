@@ -333,7 +333,7 @@ function renderOrganizers() {
   const logo = document.createElement("label");
   logo.className = "organizer-logo";
   const preview = document.createElement("img");
-  preview.src = "/static/assets/logo.png";
+  preview.src = "/static/assets/orig-rhtcc-logo.jpg";
   preview.alt = "Redmond Hindu Temple & Culture Center logo";
   logo.append(preview);
   row.append(

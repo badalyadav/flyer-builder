@@ -19,7 +19,7 @@ OUTPUT_SIZES = {
 }
 SIZE = "1088x1360"
 PROMPT_VERSION = "flyer-intent-catalog-v4"
-LOGO_PATH = Path(__file__).resolve().parent / "static" / "assets" / "logo.png"
+LOGO_PATH = Path(__file__).resolve().parent / "static" / "assets" / "orig-rhtcc-logo.jpg"
 SPONSORSHIP_QR_PATH = Path(__file__).resolve().parent / "static" / "assets" / "sponsorship-qr.png"
 
 PALETTE_DIRECTIONS = {
