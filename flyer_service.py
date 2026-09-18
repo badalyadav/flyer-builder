@@ -19,7 +19,7 @@ OUTPUT_SIZES = {
     "large": (2112, 2640),
 }
 SIZE = "1088x1360"
-PROMPT_VERSION = "flyer-intent-catalog-v4"
+PROMPT_VERSION = "flyer-intent-catalog-v5"
 LOGO_PATH = Path(__file__).resolve().parent / "static" / "assets" / "orig-rhtcc-logo.jpg"
 SPONSORSHIP_QR_PATH = Path(__file__).resolve().parent / "static" / "assets" / "sponsorship-qr.png"
 
@@ -286,6 +286,11 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
             {"label": 80, "value": 180, "note": 180},
         ),
         "footer": _text(content.get("footer"), "Footer", 240),
+        "includeDetailsInFooter": _boolean(
+            content.get("includeDetailsInFooter"),
+            "Place details in footer",
+            default=False,
+        ),
     }
 
 
@@ -433,65 +438,63 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
         )
     )
     sponsorship = content["sponsorship"]
+    sponsorship_lines: list[str] = []
     if sponsorship["mode"] == "open":
-        sections.append(
-            _section(
-                "Sponsorship",
-                ["Become a sponsor", "Scan to donate", f"Call {sponsorship['phone']}"],
-            )
-        )
+        sponsorship_lines = ["Become a sponsor", "Scan to donate", f"Call {sponsorship['phone']}"]
     elif sponsorship["mode"] == "named":
+        sponsorship_lines = [sponsorship["heading"]] + [
+            row["name"]
+            for row in content["sponsors"]
+            if row["name"]
+        ]
+    contact_lines = [
+        f"{row['label'] or row['type']}: {row['value']}"
+        for row in content["contacts"]
+        if row["label"] or row["type"] or row["value"]
+        if not (
+            sponsorship["mode"] == "open"
+            and _is_phone_contact(row, sponsorship["phone"])
+        )
+    ]
+    action_lines = [
+        " | ".join(part for part in (row["label"], row["value"], row["note"]) if part)
+        for row in content["callsToAction"]
+        if row["label"] or row["value"] or row["note"]
+    ]
+    if content["includeDetailsInFooter"]:
         sections.append(
             _section(
-                "Sponsors",
-                [sponsorship["heading"]]
-                + [
-                    row["name"]
-                    for row in content["sponsors"]
-                    if row["name"]
-                ],
+                "Footer",
+                [content["footer"], *sponsorship_lines, *contact_lines, *action_lines],
             )
         )
-    sections.append(
-        _section(
-            "Contact",
-            [
-                f"{row['label'] or row['type']}: {row['value']}"
-                for row in content["contacts"]
-                if row["label"] or row["type"] or row["value"]
-                if not (
-                    sponsorship["mode"] == "open"
-                    and _is_phone_contact(row, sponsorship["phone"])
-                )
-            ],
-        )
-    )
-    sections.append(
-        _section(
-            "Action",
-            [
-                " | ".join(part for part in (row["label"], row["value"], row["note"]) if part)
-                for row in content["callsToAction"]
-                if row["label"] or row["value"] or row["note"]
-            ],
-        )
-    )
-    sections.append(_section("Footer", [content["footer"]]))
+    else:
+        sections.append(_section("Sponsorship" if sponsorship["mode"] == "open" else "Sponsors", sponsorship_lines))
+        sections.append(_section("Contact", contact_lines))
+        sections.append(_section("Action", action_lines))
+        sections.append(_section("Footer", [content["footer"]]))
     return "\n\n".join(section for section in sections if section)
 
 
 def build_prompt(request: FlyerRequest) -> str:
     category = request.content["event"]["category"]
     category_direction = f"\nTone: {category}." if category else ""
-    sponsorship_direction = (
-        "An exact QR code is already protected near the lower-right of the supplied canvas. "
-        "Build one visually integrated call-for-sponsors section around it, placing 'Become a sponsor', "
-        "'Scan to donate', and the supplied phone number immediately to its left. Blend this section into the "
-        "flyer's composition, ornamentation, and spacing; do not make it look like a detached footer bar. "
-        "Do not draw, replace, duplicate, or write over the protected QR code. "
-        if request.content["sponsorship"]["mode"] == "open"
-        else ""
-    )
+    sponsorship_direction = ""
+    if request.content["sponsorship"]["mode"] == "open":
+        sponsorship_placement = (
+            "Build a visually integrated footer around it with the sponsorship, contact, and action details "
+            "supplied in the Footer section. "
+            if request.content["includeDetailsInFooter"]
+            else
+            "Build one visually integrated call-for-sponsors section around it, placing 'Become a sponsor', "
+            "'Scan to donate', and the supplied phone number immediately to its left. Blend this section into the "
+            "flyer's composition, ornamentation, and spacing; do not make it look like a detached footer bar. "
+        )
+        sponsorship_direction = (
+            "An exact QR code is already protected near the lower-right of the supplied canvas. "
+            f"{sponsorship_placement}"
+            "Do not draw, replace, duplicate, or write over the protected QR code. "
+        )
     logo_direction = (
         "Use the supplied official logo exactly once as an unchanged, high-fidelity visual asset. "
         "Keep the logo exactly as supplied: preserve its original proportions, geometry, colors, gradients, "

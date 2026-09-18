@@ -60,6 +60,7 @@ def valid_payload():
             "contacts": [{"type": "Website", "label": "Website", "value": "www.example.org"}],
             "callsToAction": [{"label": "Register", "value": "example.org/register", "note": "Registration required"}],
             "footer": "With blessings from the temple family",
+            "includeDetailsInFooter": False,
         },
         "visualSubject": "Lord Ganesha surrounded by marigolds and glowing diyas",
         "flyerType": "event",
@@ -163,6 +164,24 @@ class FlyerServiceTests(unittest.TestCase):
         payload["content"]["highlights"] = [{"label": "", "value": ""}]
         prompt = compile_prompt(payload)["prompt"]
         self.assertNotIn("[Highlights]", prompt)
+
+    def test_can_place_sponsorship_contact_and_actions_in_footer(self):
+        payload = valid_payload()
+        payload["content"]["sponsorship"]["mode"] = "open"
+        payload["content"]["includeDetailsInFooter"] = True
+
+        prompt = compile_prompt(payload)["prompt"]
+
+        self.assertNotIn("[Sponsorship]", prompt)
+        self.assertNotIn("[Contact]", prompt)
+        self.assertNotIn("[Action]", prompt)
+        self.assertIn(
+            "[Footer]\nWith blessings from the temple family\nBecome a sponsor\n"
+            "Scan to donate\nCall +1 (425) 766-3352\nWebsite: www.example.org\n"
+            "Register | example.org/register | Registration required",
+            prompt,
+        )
+        self.assertIn("visually integrated footer", prompt)
 
     def test_calendar_event_flyer_does_not_require_a_program(self):
         payload = valid_payload()

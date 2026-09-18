@@ -1,0 +1,61 @@
+{
+  "id": "rudrak-abhishekam",
+  "name": "Weekly Rudrak Abhishekam",
+  "description": "A reusable weekly devotional flyer for Rudrak Abhishekam every Monday.",
+  "flyerType": "recurring",
+  "event": {
+    "title": "Rudrak Abhishekam",
+    "subtitle": "हर हर महादेव",
+    "category": "Recurring devotional program",
+    "description": "Join us every Monday for Rudrak Abhishekam and the blessings of Lord Shiva."
+  },
+  "occurrence": {
+    "dayLabel": "Every Monday",
+    "startDate": "",
+    "endDate": "",
+    "startTime": "18:30",
+    "endTime": "19:45",
+    "recurrence": "Every Monday"
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Rudrak Abhishekam",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:30",
+      "endTime": "",
+      "title": "Aarti",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:45",
+      "endTime": "",
+      "title": "Maha Prasad",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "open",
+    "heading": "Call for Sponsors",
+    "phone": "+1 (425) 766-3352",
+    "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"
+  },
+  "contacts": [
+    {
+      "type": "Website",
+      "label": "Website",
+      "value": "www.rhtcc.org"
+    }
+  ],
+  "footer": "",
+  "includeDetailsInFooter": true,
+  "visualSubject": "A serene and reverent Lord Shiva lingam receiving a traditional Rudrak Abhishekam with a gentle stream of sacred water, surrounded by bilva leaves, white flowers, rudraksha beads, a copper kalash, glowing diyas, incense, and subtle temple architecture in cool Himalayan blue and warm golden light",
+  "palette": "evening-aarti",
+  "layout": "schedule-first"
+}

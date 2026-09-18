@@ -1,13 +1,13 @@
 {
   "id": "sundarkand-paath",
-  "name": "Weekly Sundarkand Paath",
-  "description": "A reusable weekly devotional flyer for Sundarkand Paath, aarti, and prasad.",
+  "name": "Weekly Sundarkand Path",
+  "description": "A reusable weekly Sundarkand Path flyer centered on Hanuman Ji's journey of bhakti, courage, wisdom, and seva.",
   "flyerType": "recurring",
   "event": {
-    "title": "Sundarkand Paath",
-    "subtitle": "Weekly Sundarkand Paath, Aarti & Maha Prasad",
+    "title": "Shri SundarKand Path",
+    "subtitle": "राम काज कीन्हें बिनु मोहि कहाँ विश्राम॥",
     "category": "Recurring devotional program",
-    "description": "Join us for Sundarkand Paath, Aarti, and Maha Prasad."
+    "description": "Join us every Tuesday for Shri SundarKand Path, followed by Aarti and Maha Prasad."
   },
   "occurrence": {
     "dayLabel": "Every Tuesday",
@@ -22,7 +22,7 @@
       "date": "",
       "startTime": "18:00",
       "endTime": "",
-      "title": "Sundarkand Paath",
+      "title": "Shri SundarKand Path",
       "description": ""
     },
     {
@@ -40,8 +40,21 @@
       "description": ""
     }
   ],
-  "footer": "Jai Shri Ram",
-  "visualSubject": "Lord Hanuman seated with an open Ramayana, surrounded by marigolds, temple lamps, and warm devotional light",
+  "sponsorship": {
+    "mode": "open",
+    "heading": "Call for Sponsors",
+    "phone": "+1 (425) 766-3352",
+    "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"
+  },
+  "contacts": [
+    {
+      "type": "Website",
+      "label": "Website",
+      "value": "www.rhtcc.org"
+    }
+  ],
+  "footer": "प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥",
+  "visualSubject": "Create a premium vertical devotional artwork rooted in the actual Sundarkand story and its spiritual meaning. Keep Shri Hanuman Ji as the central presence, radiant and powerful yet humble, expressing unwavering bhakti to Shri Ram, courage guided by wisdom, selfless seva, hope, and the triumph of dharma. Tell the journey in clear chronological flow: Hanuman Ji takes the great leap across the ocean toward Lanka and overcomes the trials of Mainaka, Surasa, and Simhika; he enters moonlit Lanka; in Ashok Vatika he finds Mata Sita beneath the tree and respectfully presents Shri Ram's ring, bringing reassurance and hope; he then stands calm and fearless in Ravana's court; Lanka Dahan follows as sacred dramatic firelight rather than violence; finally he returns across the ocean carrying Mata Sita's message and Chudamani to Shri Ram. The artwork may vary from generation to generation: use a flowing temple-mural landscape, an illuminated Ramcharitmanas manuscript aesthetic, or one cinematic devotional panorama, and vary the viewpoint, scene emphasis, ornamentation, and balance of warm and cool light. Do not use a rigid grid or disconnected collage, and do not omit or reorder the central story arc. Connect scenes naturally through ocean waves, clouds, foliage, golden Lanka architecture, sacred firelight, and rays of divine grace. Subtly include Hanuman Ji's gada, Shri Ram's ring, Mata Sita's Chudamani, a glowing राम, lotus motifs, diyas, temple bells, and manuscript textures. Use deep saffron, vermilion, antique gold, maroon, soft cream, and restrained celestial blue without neon colors. Preserve generous high-contrast space for the Hindi verse, Every Tuesday, the three-item program, sponsorship call, website, and footer verse. Keep all divine figures respectful, emotionally expressive, and consistent with traditional Hindu iconography.",
   "palette": "maroon-gold",
   "layout": "schedule-first"
 }

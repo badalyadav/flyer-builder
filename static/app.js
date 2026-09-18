@@ -68,6 +68,7 @@ const defaultState = {
     ],
     callsToAction: [],
     footer: "",
+    includeDetailsInFooter: false,
   },
   visualSubject: "Lord Ganesha surrounded by marigolds and glowing diyas",
   palette: "maroon-gold",
@@ -185,7 +186,12 @@ function buildCatalogChoices() {
     const rightDate = right.occurrence.startDate || "9999-12-31";
     return leftDate.localeCompare(rightDate) || left.name.localeCompare(right.name);
   });
-  presetSelect.replaceChildren(...sortedPresets.map((item) => option(item.id, presetLabel(item))));
+  const datedPresets = sortedPresets.filter((item) => item.flyerType !== "recurring");
+  const recurringPresets = sortedPresets.filter((item) => item.flyerType === "recurring");
+  presetSelect.replaceChildren(
+    presetGroup("Events & Festivals", datedPresets),
+    presetGroup("Recurring Programs", recurringPresets),
+  );
   presetSelect.onchange = () => applyPreset(presetSelect.value);
   const needsInitialization = applyCatalogOrganization();
   const selectedPreset = catalog.presets.find((item) => item.id === state.presetId);
@@ -215,6 +221,13 @@ function option(value, label) {
   element.value = value;
   element.textContent = label;
   return element;
+}
+
+function presetGroup(label, presets) {
+  const group = document.createElement("optgroup");
+  group.label = label;
+  group.append(...presets.map((item) => option(item.id, presetLabel(item))));
+  return group;
 }
 
 function presetLabel(preset) {
@@ -255,6 +268,7 @@ function applyPreset(id) {
   state.content.contacts = clone(preset.contacts || catalog.organization.contacts);
   state.content.callsToAction = clone(preset.callsToAction || []);
   state.content.footer = preset.footer || "";
+  state.content.includeDetailsInFooter = Boolean(preset.includeDetailsInFooter);
   const presetSponsorship = clone(preset.sponsorship || {});
   state.content.sponsorship = {
     ...clone(catalog.organization.sponsorship),
@@ -943,7 +957,11 @@ function downloadFlyer() {
   if (!state.imageUrl) return;
   const link = document.createElement("a");
   link.href = state.imageUrl;
-  const eventDate = filenamePart(state.content.occurrence.startDate, "undated");
+  const occurrence = state.content.occurrence;
+  const eventDate = filenamePart(
+    occurrence.startDate || occurrence.recurrence || occurrence.dayLabel,
+    "undated",
+  );
   const eventName = filenamePart(state.content.event.title, "flyer");
   const palette = filenamePart(state.palette, "palette");
   const layout = filenamePart(state.layout, "layout");

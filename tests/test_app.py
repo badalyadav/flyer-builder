@@ -53,11 +53,11 @@ class AppTests(unittest.TestCase):
     def test_flyer_catalog_loads_json_presets(self):
         response = self.client.get("/api/flyer-catalog")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json["version"], 12)
+        self.assertEqual(response.json["version"], 18)
         self.assertEqual(response.json["defaultPresetId"], "ganesh-utsav")
         self.assertEqual(response.json["organization"]["sponsorship"]["mode"], "open")
         presets = {item["id"]: item for item in response.json["presets"]}
-        self.assertEqual(len(presets), 14)
+        self.assertEqual(len(presets), 16)
         self.assertEqual(presets["ganesh-utsav"]["event"]["title"], "Ganesh Utsav")
         visarjan = presets["ganpati-visarjan"]
         self.assertEqual(visarjan["occurrence"]["startDate"], "2026-09-25")
@@ -91,7 +91,114 @@ class AppTests(unittest.TestCase):
         )
         self.assertEqual(presets["radha-ashtami-mahotsava"]["occurrence"]["startDate"], "2026-09-18")
         self.assertEqual(len(presets["radha-ashtami-mahotsava"]["schedule"]), 3)
-        self.assertEqual(presets["sundarkand-paath"]["flyerType"], "recurring")
+        recurring = {
+            preset_id: preset
+            for preset_id, preset in presets.items()
+            if preset["flyerType"] == "recurring"
+        }
+        self.assertEqual(
+            set(recurring),
+            {"rudrak-abhishekam", "satnarayan-katha", "sundarkand-paath"},
+        )
+        self.assertEqual(
+            recurring["rudrak-abhishekam"]["occurrence"],
+            {
+                "dayLabel": "Every Monday",
+                "startDate": "",
+                "endDate": "",
+                "startTime": "18:30",
+                "endTime": "19:45",
+                "recurrence": "Every Monday",
+            },
+        )
+        self.assertEqual(
+            recurring["rudrak-abhishekam"]["event"]["subtitle"],
+            "हर हर महादेव",
+        )
+        self.assertTrue(recurring["rudrak-abhishekam"]["includeDetailsInFooter"])
+        self.assertEqual(
+            recurring["sundarkand-paath"]["occurrence"]["recurrence"],
+            "Every Tuesday",
+        )
+        self.assertEqual(
+            recurring["sundarkand-paath"]["event"]["title"],
+            "Shri SundarKand Path",
+        )
+        self.assertEqual(
+            recurring["sundarkand-paath"]["event"]["subtitle"],
+            "राम काज कीन्हें बिनु मोहि कहाँ विश्राम॥",
+        )
+        self.assertEqual(
+            [
+                (item["startTime"], item["title"])
+                for item in recurring["sundarkand-paath"]["schedule"]
+            ],
+            [
+                ("18:00", "Shri SundarKand Path"),
+                ("19:30", "Aarti"),
+                ("19:45", "Maha Prasad"),
+            ],
+        )
+        self.assertEqual(
+            recurring["sundarkand-paath"]["footer"],
+            "प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥",
+        )
+        for story_element in (
+            "Mainaka",
+            "Surasa",
+            "Simhika",
+            "Ashok Vatika",
+            "Shri Ram's ring",
+            "Ravana's court",
+            "Lanka Dahan",
+            "Chudamani",
+        ):
+            self.assertIn(story_element, recurring["sundarkand-paath"]["visualSubject"])
+        self.assertIn(
+            "vary from generation to generation",
+            recurring["sundarkand-paath"]["visualSubject"],
+        )
+        self.assertEqual(
+            [
+                (item["startTime"], item["title"])
+                for item in recurring["rudrak-abhishekam"]["schedule"]
+            ],
+            [
+                ("18:30", "Rudrak Abhishekam"),
+                ("19:30", "Aarti"),
+                ("19:45", "Maha Prasad"),
+            ],
+        )
+        self.assertEqual(
+            recurring["satnarayan-katha"]["occurrence"]["dayLabel"],
+            "Available daily upon request",
+        )
+        self.assertEqual(
+            recurring["satnarayan-katha"]["callsToAction"][0]["label"],
+            "Schedule a Katha",
+        )
+        self.assertEqual(
+            recurring["satnarayan-katha"]["footer"],
+            "All are welcome · Om Namo Bhagavate Vasudevaya",
+        )
+        self.assertTrue(recurring["satnarayan-katha"]["includeDetailsInFooter"])
+        self.assertEqual(
+            [
+                (item["startTime"], item["title"])
+                for item in recurring["satnarayan-katha"]["schedule"]
+            ],
+            [
+                ("", "Satnarayan Katha"),
+                ("", "Aarti"),
+                ("", "Mahaprasadam"),
+            ],
+        )
+        for preset in recurring.values():
+            self.assertEqual(preset["sponsorship"]["mode"], "open")
+            self.assertEqual(preset["sponsorship"]["heading"], "Call for Sponsors")
+            self.assertFalse(
+                any(contact["type"] == "Phone" for contact in preset["contacts"])
+            )
         sat_narayan = presets["sat-narayan-katha-september-26"]
         self.assertEqual(sat_narayan["occurrence"]["startDate"], "2026-09-26")
         self.assertEqual(
@@ -275,6 +382,38 @@ class AppTests(unittest.TestCase):
             f"/generated-flyers/{prompt_hash}/2026-09-14-ganesh-chaturthi-maroon-gold-hero-top.png",
         )
         self.assertNotIn("test-secret", response.get_data(as_text=True))
+
+    @patch("app.generate_flyer")
+    def test_recurring_flyer_download_uses_recurrence_in_filename(self, generate_artwork):
+        prompt_hash = "c" * 64
+        generate_artwork.return_value = {
+            "imageDataUrl": "data:image/png;base64,aW1hZ2U=",
+            "promptHash": prompt_hash,
+            "model": "test-model",
+            "quality": "high",
+        }
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-secret"}):
+            response = self.client.post(
+                "/api/generate-flyer",
+                json={
+                    "content": {
+                        "event": {"title": "Satnarayan Katha"},
+                        "occurrence": {
+                            "startDate": "",
+                            "recurrence": "Upon request",
+                            "dayLabel": "Available daily upon request",
+                        },
+                    },
+                    "palette": "saffron-sunrise",
+                    "layout": "schedule-first",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json["imageUrl"],
+            f"/generated-flyers/{prompt_hash}/upon-request-satnarayan-katha-saffron-sunrise-schedule-first.png",
+        )
 
     def test_generated_flyer_is_served_from_cache(self):
         prompt_hash = "b" * 64

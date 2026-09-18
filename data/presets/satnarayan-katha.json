@@ -1,0 +1,68 @@
+{
+  "id": "satnarayan-katha",
+  "name": "Satnarayan Katha Upon Request",
+  "description": "A reusable devotional flyer for Satnarayan Katha, available daily upon request.",
+  "flyerType": "recurring",
+  "event": {
+    "title": "Satnarayan Katha",
+    "subtitle": "Katha, Aarti & Mahaprasadam",
+    "category": "On-request devotional program",
+    "description": "Schedule a Satnarayan Katha for your family, followed by Aarti and Mahaprasadam."
+  },
+  "occurrence": {
+    "dayLabel": "Available daily upon request",
+    "startDate": "",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "recurrence": "Upon request"
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "",
+      "endTime": "",
+      "title": "Satnarayan Katha",
+      "description": "Date and time arranged upon request"
+    },
+    {
+      "date": "",
+      "startTime": "",
+      "endTime": "",
+      "title": "Aarti",
+      "description": "Following the Katha"
+    },
+    {
+      "date": "",
+      "startTime": "",
+      "endTime": "",
+      "title": "Mahaprasadam",
+      "description": "Following Aarti"
+    }
+  ],
+  "sponsorship": {
+    "mode": "open",
+    "heading": "Call for Sponsors",
+    "phone": "+1 (425) 766-3352",
+    "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"
+  },
+  "contacts": [
+    {
+      "type": "Website",
+      "label": "Website",
+      "value": "www.rhtcc.org"
+    }
+  ],
+  "callsToAction": [
+    {
+      "label": "Schedule a Katha",
+      "value": "Contact the temple",
+      "note": "Available upon request"
+    }
+  ],
+  "footer": "All are welcome · Om Namo Bhagavate Vasudevaya",
+  "includeDetailsInFooter": true,
+  "visualSubject": "A traditional Satnarayan Katha puja centered on a serene image of Lord Vishnu, with a decorated kalash, banana leaves, flowers, fruits, panjiri prasad, incense, sacred scripture, and glowing diyas in an inviting temple setting",
+  "palette": "saffron-sunrise",
+  "layout": "schedule-first"
+}

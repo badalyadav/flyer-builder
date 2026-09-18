@@ -36,11 +36,13 @@ def _flyer_download_name(payload: object) -> str:
     occurrence = content.get("occurrence") if isinstance(content, dict) else None
     title = event.get("title") if isinstance(event, dict) else None
     start_date = occurrence.get("startDate") if isinstance(occurrence, dict) else None
+    recurrence = occurrence.get("recurrence") if isinstance(occurrence, dict) else None
+    day_label = occurrence.get("dayLabel") if isinstance(occurrence, dict) else None
     palette = payload.get("palette") if isinstance(payload, dict) else None
     layout = payload.get("layout") if isinstance(payload, dict) else None
     return "-".join(
         (
-            _filename_part(start_date, "undated"),
+            _filename_part(start_date or recurrence or day_label, "undated"),
             _filename_part(title, "flyer"),
             _filename_part(palette, "palette"),
             _filename_part(layout, "layout"),
