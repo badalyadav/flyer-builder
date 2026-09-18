@@ -1,13 +1,13 @@
 {
   "id": "nav-ratri-pujan",
-  "name": "Nav-ratri Pujan",
-  "description": "A multi-day Nav-ratri Pujan program with everyday ceremonies and special Kanya Pujan dates.",
+  "name": "Shri Chaitra Navratri Mahotsav",
+  "description": "A nine-day Chaitra Navratri celebration with Navdurga forms, daily significance, observances, and Kanya Pujan.",
   "flyerType": "multi-day",
   "event": {
-    "title": "Nav-ratri Pujan",
-    "subtitle": "Nine Nights of Puja, Devotion & Celebration",
+    "title": "Shri Chaitra Navratri Mahotsav",
+    "subtitle": "श्री चैत्र नवरात्रि महोत्सव",
     "category": "Multi-day devotional celebration",
-    "description": "Join us for nine sacred days of Nav-ratri Pujan, Mata ki Chawki, Aarti, and Mahaprasad."
+    "description": "Celebrate nine divine nights of devotion, spiritual renewal, and the worship of Maa Durga."
   },
   "occurrence": {
     "dayLabel": "October 11 - 19",
@@ -23,7 +23,8 @@
       "startTime": "18:00",
       "endTime": "",
       "title": "Puja",
-      "devotion": "Maa Durga",
+      "section": "Daily Program",
+      "devotion": "",
       "description": ""
     },
     {
@@ -31,7 +32,8 @@
       "startTime": "18:30",
       "endTime": "",
       "title": "Mata ki Chawki",
-      "devotion": "Maa Durga",
+      "section": "Daily Program",
+      "devotion": "",
       "description": ""
     },
     {
@@ -39,28 +41,32 @@
       "startTime": "20:00",
       "endTime": "",
       "title": "Aarti & Mahaprasad",
-      "devotion": "Maa Durga",
+      "section": "Daily Program",
+      "devotion": "",
       "description": ""
     },
     {
       "date": "2026-10-18",
       "startTime": "19:00",
       "endTime": "",
-      "title": "Kanya Pujan",
-      "devotion": "Kanya Kumari",
+      "title": "Kanjak Puja",
+      "section": "Kanjak Puja",
+      "devotion": "",
       "description": ""
     },
     {
       "date": "2026-10-19",
       "startTime": "19:00",
       "endTime": "",
-      "title": "Kanya Pujan",
-      "devotion": "Kanya Kumari",
+      "title": "Kanjak Puja",
+      "section": "Kanjak Puja",
+      "devotion": "",
       "description": ""
     }
   ],
-  "footer": "Jai Mata Di",
-  "visualSubject": "Maa Durga in a radiant devotional setting with the nine forms of Navdurga suggested through symbolic lotus motifs, marigolds, temple lamps, red chunari, and sacred festival ornament",
+  "dayDetails": [],
+  "footer": "",
+  "visualSubject": "Create an elegant Chaitra Navratri devotional composition that depicts all nine forms of Navdurga as nine graceful, reverent miniature portraits arranged in a balanced 3-by-3 sacred temple-arch or lotus-petal framework. Give every form a distinct divine presence while keeping the overall artwork harmonious rather than collage-like. Integrate one concise caption beneath each portrait using exactly these name-and-significance pairs: Maa Shailaputri — Strength, stability and auspicious beginnings; Maa Brahmacharini — Devotion, discipline and spiritual growth; Maa Chandraghanta — Courage, protection and inner peace; Maa Kushmanda — Divine energy, health and creation; Maa Skandamata — Motherly compassion and protection; Maa Katyayani — Courage and victory over injustice; Maa Kalaratri — Removal of fear and negative forces; Maa Mahagauri — Purity, peace and divine grace; Maa Siddhidatri — Wisdom, fulfillment and spiritual blessings. Treat these captions as an integrated part of the devotional artwork, not as a third program section or a day-by-day observance table. Evoke the sacred Chaitra month and the arrival of spring through fresh mango leaves and blossoms, blooming palash flowers, tender green foliage, a clear luminous spring sky, marigold garlands, a traditional kalash with coconut, and a glowing akhand jyot. Use warm ivory, kumkum red, marigold orange, fresh leaf green, and restrained antique gold. Preserve generous negative space and two clean, high-contrast text panels titled Daily Program and Kanjak Puja so all event information remains readable on a phone.",
   "palette": "kumkum-marigold",
   "layout": "schedule-first"
 }

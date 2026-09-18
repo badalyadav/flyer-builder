@@ -1,0 +1,40 @@
+{
+  "id": "vijayadashami-dussehra",
+  "name": "Vijayadashami / Dussehra",
+  "description": "A bilingual Vijayadashami and Dussehra celebration featuring Ravan Dahan and Maha Prasad.",
+  "flyerType": "event",
+  "event": {
+    "title": "Vijayadashami / Dussehra",
+    "subtitle": "विजयादशमी / दशहरा",
+    "category": "Indian festival and community celebration",
+    "description": "Celebrate the victory of dharma over adharma and good over evil with our community."
+  },
+  "occurrence": {
+    "dayLabel": "Tuesday",
+    "startDate": "2026-10-20",
+    "endDate": "",
+    "startTime": "19:30",
+    "endTime": "",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "19:30",
+      "endTime": "",
+      "title": "Ravan Dahan / रावण दहन",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:30",
+      "endTime": "",
+      "title": "Maha Prasad / महाप्रसाद",
+      "description": ""
+    }
+  ],
+  "footer": "विजयादशमी एवं दशहरा की हार्दिक शुभकामनाएँ",
+  "visualSubject": "Create a majestic, celebratory Vijayadashami and Dussehra scene rooted in the visual language of an Indian festival. Show Shri Ram in a reverent heroic pose with a drawn bow and glowing arrow, facing a traditional ten-headed Ravan effigy during the ceremonial Ravan Dahan. Depict the effigy illuminated by festive flames and golden sparks as symbolic festival pageantry, without graphic violence. Add a distant Ayodhya-inspired temple silhouette, fluttering saffron dhwaja flags, marigold garlands, mango-leaf torans, glowing diyas, subtle rangoli patterns, and a joyful community gathering in traditional Indian attire. Use deep evening indigo, rich vermilion, warm saffron, flame gold, and lamp-lit ivory. Keep the divine figures and Ravan Dahan artwork elegant and culturally respectful, and preserve generous high-contrast space for the bilingual title, October 20 date, and two-item program.",
+  "palette": "evening-aarti",
+  "layout": "schedule-first"
+}

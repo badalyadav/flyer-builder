@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=13">
-  <script defer src="{{ url_for('static', filename='app.js') }}?v=33"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=34"></script>
 </head>
 <body>
   <header class="topbar">
@@ -112,6 +112,14 @@
               <button class="text-button" type="button" data-add-row="schedule">+ Add program item</button>
             </div>
             <div id="scheduleRows" class="preset-rows"></div>
+          </div>
+
+          <div id="dayDetailsSection" class="preset-section" hidden>
+            <div class="preset-heading">
+              <div><h2>Day-by-day observances</h2><small>Optional details for each day of a multi-day festival, including its divine form and significance.</small></div>
+              <button class="text-button" type="button" data-add-row="dayDetails">+ Add day</button>
+            </div>
+            <div id="dayDetailRows" class="preset-rows"></div>
           </div>
 
           <details class="preset-section optional-section">

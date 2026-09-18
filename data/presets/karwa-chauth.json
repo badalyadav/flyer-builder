@@ -1,0 +1,62 @@
+{
+  "id": "karwa-chauth",
+  "name": "Karwa Chauth Vrat & Samuhik Puja",
+  "description": "A reusable bilingual Karwa Chauth flyer centered on Vrat, Samuhik Puja, and the traditional thali-rotation ceremony.",
+  "flyerType": "event",
+  "event": {
+    "title": "Karwa Chauth Vrat & Samuhik Puja",
+    "subtitle": "करवा चौथ व्रत एवं सामूहिक पूजा",
+    "category": "Traditional festival and devotional celebration",
+    "description": "An evening of devotion, prayer and blessings for a happy and prosperous married life."
+  },
+  "occurrence": {
+    "dayLabel": "Thursday",
+    "startDate": "2026-10-29",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "",
+      "endTime": "",
+      "title": "Samuhik Karwa Chauth Puja & Katha / सामूहिक करवा चौथ पूजा एवं कथा",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "",
+      "endTime": "",
+      "title": "Chandra Darshan & Arghya / चंद्र दर्शन एवं अर्घ्य",
+      "description": "At moonrise"
+    }
+  ],
+  "sponsorship": {
+    "mode": "none"
+  },
+  "contacts": [
+    {
+      "type": "Phone",
+      "label": "Phone",
+      "value": "425-766-3352"
+    },
+    {
+      "type": "Website",
+      "label": "Website",
+      "value": "www.rhtcc.org"
+    }
+  ],
+  "callsToAction": [
+    {
+      "label": "Registration",
+      "value": "Opening soon",
+      "note": ""
+    }
+  ],
+  "footer": "करवा चौथ की हार्दिक शुभकामनाएँ",
+  "visualSubject": "Create an elegant, culturally respectful Karwa Chauth Samuhik Puja scene as the main artwork. Show a diverse group of Indian married women seated in a clear circle, actively passing or rotating decorated puja thalis. Every woman must look like a distinct individual: vary ages, skin tones, facial features, body types, hairstyles, jewelry, colors, textile patterns, and sari or lehenga draping styles to reflect the breadth of India. Include attire influences from different Indian regions naturally and respectfully, without caricature or tokenism. Do not duplicate faces, poses, outfits, or ornaments. Make the circular formation and thali rotation immediately recognizable through natural hand gestures, repeated thali positions, and a balanced overhead or gently elevated perspective; do not portray the women as merely posing. Place a shared ceremonial arrangement at the center with Maa Parvati and Bhagwan Shiva, Shri Ganesh, decorated earthen karwa pots, diyas, roli, rice, sweets, flowers, a small lota, and sacred puja items. Add a luminous full moon, marigold garlands, mango-leaf torans, delicate mehndi-inspired patterns, subtle rangoli, temple bells, and warm diya light. Use rich bridal red, deep evening indigo, warm ivory, restrained magenta, and antique gold. Keep the atmosphere devotional, communal, graceful, and celebratory. Preserve generous high-contrast space for the bilingual title, short description, Thursday, October 29, 2026, editable event times, and the two-item program.",
+  "palette": "evening-aarti",
+  "layout": "hero-top"
+}

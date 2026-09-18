@@ -40,7 +40,7 @@ with quality fixed to `high`.
    **Diwali Mahotsav**, **Maha Shivaratri**, **Holi Celebration**,
    **Radha Ashtami Mahotsava**, **Weekly Sundarkand Paath**,
    **Sat-Narayan Katha**, and **Sundarkand Path**, plus multi-day
-   **Shrad Pitra Paksha** and **Nav-ratri Pujan** programs.
+   **Shraddha Pitru Paksha** and **Nav-ratri Pujan** programs.
    Each preset supplies the event copy, date or recurrence, schedule, artwork
    direction, palette, layout, and footer. Dated presets are listed
    chronologically with an ISO date or date range before the preset name.
@@ -49,6 +49,9 @@ with quality fixed to `high`.
    sponsors, contacts, calls to action, and footer copy.
    For multi-day programs, schedule rows without a date repeat every day. Set a
    date for a special ceremony, and optionally identify its devotion or deity.
+   Multi-day presets can also include day-by-day rows for a divine form,
+   spiritual significance, and important observance without affecting other
+   flyer types.
 3. Keep the defaults or choose from eight role-balanced palettes, then adjust the
    **Layout**, 4:5 canvas size, and **Assets** tabs. Each palette assigns dominant,
    supporting, text, and accent colors rather than supplying an unordered color

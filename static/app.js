@@ -1,6 +1,7 @@
-const STORAGE_KEY = "flyer-studio-presets-v11";
+const STORAGE_KEY = "flyer-studio-presets-v12";
 const GALLERY_SAMPLE_COUNT = 6;
-const GALLERY_CONCURRENCY = 2;
+const GALLERY_CONCURRENCY = 1;
+const RATE_LIMIT_RETRIES = 1;
 
 const palettes = [
   { id: "maroon-gold", name: "Temple Maroon", note: "Default", colors: ["#2E1118", "#561824", "#C99435", "#F7E7C3"] },
@@ -49,10 +50,11 @@ const defaultState = {
       accessibility: "",
     },
     schedule: [
-      { date: "", startTime: "18:00", endTime: "", title: "Sri Ganesha Puja", devotion: "", description: "" },
-      { date: "", startTime: "19:00", endTime: "", title: "Rudra Abhishek", devotion: "", description: "" },
-      { date: "", startTime: "19:30", endTime: "", title: "Aarti & Maha Prasad", devotion: "", description: "" },
+      { date: "", startTime: "18:00", endTime: "", title: "Sri Ganesha Puja", section: "", devotion: "", description: "" },
+      { date: "", startTime: "19:00", endTime: "", title: "Rudra Abhishek", section: "", devotion: "", description: "" },
+      { date: "", startTime: "19:30", endTime: "", title: "Aarti & Maha Prasad", section: "", devotion: "", description: "" },
     ],
+    dayDetails: [],
     highlights: [],
     sponsorship: {
       mode: "open",
@@ -248,6 +250,7 @@ function applyPreset(id) {
   state.content.event = clone(preset.event);
   state.content.occurrence = clone(preset.occurrence);
   state.content.schedule = clone(preset.schedule);
+  state.content.dayDetails = clone(preset.dayDetails || []);
   state.content.highlights = clone(preset.highlights || []);
   state.content.contacts = clone(preset.contacts || catalog.organization.contacts);
   state.content.callsToAction = clone(preset.callsToAction || []);
@@ -341,6 +344,7 @@ function removeButton(label, onClick, disabled = false) {
 function renderRepeaters() {
   renderOrganizers();
   renderSchedule();
+  renderDayDetails();
   renderSponsorship();
   renderSimpleRows("highlights", "#highlightRows", [
     ["Label", "label", {}], ["Value", "value", { multiline: true, maxLength: 180 }],
@@ -354,6 +358,32 @@ function renderRepeaters() {
     ["Link / amount", "value", {}],
     ["Supporting note", "note", {}],
   ]);
+}
+
+function renderDayDetails() {
+  const section = $("#dayDetailsSection");
+  const container = $("#dayDetailRows");
+  section.hidden = state.flyerType !== "multi-day";
+  container.replaceChildren();
+  state.content.dayDetails ||= [];
+  state.content.dayDetails.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "preset-row day-detail-row";
+    row.append(
+      createInput("Day", item.day, (value) => updateRow("dayDetails", index, "day", value), { maxLength: 40 }),
+      createInput("Divine form", item.divineForm, (value) => updateRow("dayDetails", index, "divineForm", value), { maxLength: 100 }),
+      createInput("Spiritual significance", item.significance, (value) => updateRow("dayDetails", index, "significance", value), { multiline: true, maxLength: 180 }),
+      createInput("Important observance", item.observance, (value) => updateRow("dayDetails", index, "observance", value), { multiline: true, maxLength: 180 }),
+      removeButton("Remove day detail", () => removeRow("dayDetails", index)),
+    );
+    container.append(row);
+  });
+  if (!state.content.dayDetails.length) {
+    const empty = document.createElement("p");
+    empty.className = "catalog-help";
+    empty.textContent = "Add optional rows for each day's divine form, significance, or special observance.";
+    container.append(empty);
+  }
 }
 
 function renderContacts() {
@@ -396,6 +426,7 @@ function renderSchedule() {
     row.className = "preset-row schedule-row";
     row.append(
       createInput("Activity", item.title, (value) => updateRow("schedule", index, "title", value)),
+      createInput("Program section", item.section, (value) => updateRow("schedule", index, "section", value), { maxLength: 80, placeholder: "Daily Program" }),
       createInput(state.flyerType === "multi-day" ? "Special date" : "Date", item.date, (value) => updateRow("schedule", index, "date", value), { type: "date" }),
       createInput("Starts", item.startTime, (value) => updateRow("schedule", index, "startTime", value), { type: "time" }),
       createInput("Ends", item.endTime, (value) => updateRow("schedule", index, "endTime", value), { type: "time" }),
@@ -440,13 +471,14 @@ function updateRow(key, index, fieldName, value) {
 
 function addRow(key) {
   const defaults = {
-    schedule: { date: "", startTime: "", endTime: "", title: "New program item", devotion: "", description: "" },
+    schedule: { date: "", startTime: "", endTime: "", title: "New program item", section: "", devotion: "", description: "" },
+    dayDetails: { day: "Day 1", divineForm: "", significance: "", observance: "" },
     highlights: { label: "Highlight", value: "" },
     sponsors: { name: "" },
     contacts: { type: "Other", label: "Contact", value: "" },
     callsToAction: { label: "Register", value: "", note: "" },
   };
-  const limits = { schedule: 20, highlights: 8, sponsors: 12, contacts: 8, callsToAction: 6 };
+  const limits = { schedule: 20, dayDetails: 12, highlights: 8, sponsors: 12, contacts: 8, callsToAction: 6 };
   if (state.content[key].length >= limits[key]) return;
   state.content[key].push(clone(defaults[key]));
   renderRepeaters();
@@ -632,7 +664,9 @@ async function generateFlyer() {
   setLoading(true);
   setGenerationStatus("Creating a high-quality flyer. A new prompt makes one paid request.", "");
   try {
-    const result = await requestFlyer(payload());
+    const result = await requestFlyer(payload(), undefined, (retryAfterSeconds) => {
+      setGenerationStatus(`Image service is busy. Retrying in ${retryAfterSeconds} seconds…`, "");
+    });
     state.compiledPrompt = result.prompt;
     state.promptHash = result.promptHash;
     state.generatedPromptHash = result.promptHash;
@@ -675,16 +709,39 @@ function createGalleryCombinations() {
   }));
 }
 
-async function requestFlyer(requestPayload, signal) {
-  const response = await fetch("/api/generate-flyer", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(requestPayload),
-    signal,
+function waitForRetry(milliseconds, signal) {
+  return new Promise((resolve, reject) => {
+    const timer = window.setTimeout(resolve, milliseconds);
+    signal?.addEventListener("abort", () => {
+      window.clearTimeout(timer);
+      reject(new DOMException("Generation cancelled.", "AbortError"));
+    }, { once: true });
   });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "The flyer could not be generated.");
-  return result;
+}
+
+async function requestFlyer(requestPayload, signal, onRateLimit) {
+  for (let attempt = 0; attempt <= RATE_LIMIT_RETRIES; attempt += 1) {
+    const response = await fetch("/api/generate-flyer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(requestPayload),
+      signal,
+    });
+    const result = await response.json();
+    if (response.ok) return result;
+    if (response.status === 429 && attempt < RATE_LIMIT_RETRIES) {
+      const retryAfterSeconds = Math.min(Math.max(Number(result.retryAfterSeconds) || 60, 1), 120);
+      onRateLimit?.(retryAfterSeconds);
+      await waitForRetry(retryAfterSeconds * 1000, signal);
+      continue;
+    }
+    throw new Error(
+      response.status === 429
+        ? `${result.error || "The image service is busy"} Try again shortly.`
+        : result.error || "The flyer could not be generated.",
+    );
+  }
+  throw new Error("The flyer could not be generated.");
 }
 
 async function generateGallery() {
@@ -716,6 +773,9 @@ async function generateGallery() {
         sample.result = await requestFlyer(
           payload({ palette: sample.palette, layout: sample.layout }),
           controller.signal,
+          (retryAfterSeconds) => {
+            setGenerationStatus(`Image service is busy. Gallery generation will resume in ${retryAfterSeconds} seconds…`, "");
+          },
         );
         sample.status = "success";
       } catch (error) {

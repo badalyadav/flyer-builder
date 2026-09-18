@@ -115,9 +115,19 @@ def generate():
     except BadRequestError as error:
         app.logger.exception("OpenAI rejected the image request")
         return jsonify(error=f"OpenAI rejected the image request: {error.message}"), 400
-    except RateLimitError:
+    except RateLimitError as error:
         app.logger.exception("OpenAI image rate limit reached")
-        return jsonify(error="OpenAI's image rate limit was reached. Wait a minute and try again."), 429
+        retry_after = 60
+        if error.response is not None:
+            raw_retry_after = error.response.headers.get("retry-after")
+            if raw_retry_after and raw_retry_after.isdigit():
+                retry_after = min(max(int(raw_retry_after), 1), 120)
+        response = jsonify(
+            error="OpenAI's image rate limit was reached.",
+            retryAfterSeconds=retry_after,
+        )
+        response.headers["Retry-After"] = str(retry_after)
+        return response, 429
     except APIConnectionError:
         app.logger.exception("Could not connect to OpenAI")
         return jsonify(error="Could not reach OpenAI. Check your internet connection and try again."), 503

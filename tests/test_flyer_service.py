@@ -50,9 +50,10 @@ def valid_payload():
                 "accessibility": "Free parking",
             },
             "schedule": [
-                {"date": "", "startTime": "18:00", "endTime": "", "title": "Sri Ganesha Puja", "description": ""},
-                {"date": "", "startTime": "19:30", "endTime": "", "title": "Aarti", "description": ""},
+                {"date": "", "startTime": "18:00", "endTime": "", "title": "Sri Ganesha Puja", "section": "", "description": ""},
+                {"date": "", "startTime": "19:30", "endTime": "", "title": "Aarti", "section": "", "description": ""},
             ],
+            "dayDetails": [],
             "highlights": [{"label": "Admission", "value": "All are welcome"}],
             "sponsorship": {"mode": "named", "heading": "Brought to you by", "phone": "+1 (425) 766-3352", "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"},
             "sponsors": [{"name": "Sharma Family"}],
@@ -122,6 +123,7 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertNotIn("Day: Monday", prompt)
         self.assertNotIn("Phone (Phone)", prompt)
         self.assertNotIn("Category:", prompt)
+        self.assertIn("exact artwork captions explicitly requested in the Subject", prompt)
         self.assertEqual(result, compile_prompt(valid_payload()))
 
     def test_validates_required_presets(self):
@@ -199,6 +201,20 @@ class FlyerServiceTests(unittest.TestCase):
                 "description": "",
             },
         ]
+        payload["content"]["dayDetails"] = [
+            {
+                "day": "Day 1",
+                "divineForm": "Maa Shailaputri",
+                "significance": "Strength, stability and auspicious beginnings",
+                "observance": "Kalash Sthapana and Ghatasthapana",
+            },
+            {
+                "day": "Day 8",
+                "divineForm": "Maa Mahagauri",
+                "significance": "Purity, peace and divine grace",
+                "observance": "Durga Ashtami and Kanya Pujan",
+            },
+        ]
 
         prompt = compile_prompt(payload)["prompt"]
 
@@ -208,7 +224,37 @@ class FlyerServiceTests(unittest.TestCase):
             "Special on Sunday, October 18, 2026 | 7:00 PM — Kanya Pujan | Devotion: Kanya Kumari",
             prompt,
         )
+        self.assertIn("[Day-by-day observances]", prompt)
+        self.assertIn(
+            "Day 1 | Divine form: Maa Shailaputri | Significance: Strength, stability and auspicious beginnings "
+            "| Observance: Kalash Sthapana and Ghatasthapana",
+            prompt,
+        )
         self.assertIn("multi-day program announcement", prompt)
+
+    def test_day_details_are_omitted_from_single_day_flyers(self):
+        payload = valid_payload()
+        payload["content"]["dayDetails"] = [
+            {
+                "day": "Day 1",
+                "divineForm": "Maa Shailaputri",
+                "significance": "Auspicious beginnings",
+                "observance": "",
+            }
+        ]
+
+        self.assertNotIn("[Day-by-day observances]", compile_prompt(payload)["prompt"])
+
+    def test_schedule_items_can_be_grouped_into_named_sections(self):
+        payload = valid_payload()
+        payload["content"]["schedule"][0]["section"] = "Daily Program"
+        payload["content"]["schedule"][1]["section"] = "Kanjak Puja"
+
+        prompt = compile_prompt(payload)["prompt"]
+
+        self.assertIn("[Daily Program]\n6:00 PM — Sri Ganesha Puja", prompt)
+        self.assertIn("[Kanjak Puja]\n7:30 PM — Aarti", prompt)
+        self.assertNotIn("[Program]", prompt)
 
     def test_multi_day_flyer_validates_date_range_and_special_dates(self):
         payload = valid_payload()

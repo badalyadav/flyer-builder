@@ -91,7 +91,8 @@ FLYER_TYPE_DIRECTIONS = {
     "multi-day": (
         "This is a multi-day program announcement. Give the complete date range clear visual hierarchy, "
         "distinguish ceremonies repeated every day from special dated ceremonies, and associate each "
-        "ceremony with its supplied devotion or deity when present."
+        "ceremony with its supplied devotion or deity when present. When day-by-day details are supplied, "
+        "present them as a compact, highly legible sequence or table without crowding the daily program."
     ),
 }
 
@@ -190,6 +191,7 @@ def _validate_schedule(value: Any, *, required: bool) -> list[dict[str, str]]:
                 "startTime": _time(item.get("startTime"), "Schedule start time"),
                 "endTime": _time(item.get("endTime"), "Schedule end time"),
                 "title": _text(item.get("title"), "Schedule title", 100, required=True),
+                "section": _text(item.get("section"), "Schedule section", 80),
                 "devotion": _text(item.get("devotion"), "Schedule devotion or deity", 100),
                 "description": _text(item.get("description"), "Schedule description", 180),
             }
@@ -197,6 +199,21 @@ def _validate_schedule(value: Any, *, required: bool) -> list[dict[str, str]]:
     if required and not schedule:
         raise ValidationError("At least one schedule item is required.")
     return schedule
+
+
+def _validate_day_details(value: Any) -> list[dict[str, str]]:
+    rows = []
+    for index, item in enumerate(_list(value, "Day-by-day details", 12), 1):
+        item = _object(item, f"Day-by-day detail {index}")
+        rows.append(
+            {
+                "day": _text(item.get("day"), "Day label", 40, required=True),
+                "divineForm": _text(item.get("divineForm"), "Divine form", 100),
+                "significance": _text(item.get("significance"), "Spiritual significance", 180),
+                "observance": _text(item.get("observance"), "Important observance", 180),
+            }
+        )
+    return rows
 
 
 def _validate_simple_rows(value: Any, name: str, maximum: int, fields: dict[str, int]) -> list[dict[str, str]]:
@@ -252,6 +269,7 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
             "accessibility": _text(venue.get("accessibility"), "Accessibility note", 180),
         },
         "schedule": schedule,
+        "dayDetails": _validate_day_details(content.get("dayDetails", [])),
         "highlights": _validate_simple_rows(content.get("highlights", []), "Highlights", 8, {"label": 60, "value": 180}),
         "sponsorship": {
             "mode": sponsorship_mode,
@@ -372,7 +390,7 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
             ],
         )
     )
-    schedule_lines = []
+    schedule_groups: dict[str, list[str]] = {}
     for item in content["schedule"]:
         timing = _format_time(item["startTime"]) if item["startTime"] else ""
         if item["endTime"]:
@@ -386,8 +404,28 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
             line += f" | Devotion: {item['devotion']}"
         if item["description"]:
             line += f" ({item['description']})"
-        schedule_lines.append(line)
-    sections.append(_section("Program", schedule_lines))
+        schedule_groups.setdefault(item["section"] or "Program", []).append(line)
+    for heading, lines in schedule_groups.items():
+        sections.append(_section(heading, lines))
+    if flyer_type == "multi-day":
+        sections.append(
+            _section(
+                "Day-by-day observances",
+                [
+                    " | ".join(
+                        part
+                        for part in (
+                            row["day"],
+                            f"Divine form: {row['divineForm']}" if row["divineForm"] else "",
+                            f"Significance: {row['significance']}" if row["significance"] else "",
+                            f"Observance: {row['observance']}" if row["observance"] else "",
+                        )
+                        if part
+                    )
+                    for row in content["dayDetails"]
+                ],
+            )
+        )
     sections.append(
         _section(
             "Highlights",
@@ -466,7 +504,8 @@ def build_prompt(request: FlyerRequest) -> str:
     )
     return (
         "Create a clean portrait Indian cultural event flyer.\n"
-        "Render only the text below; bracketed group names are layout instructions, not visible copy. "
+        "Render only the event text below and any exact artwork captions explicitly requested in the Subject; "
+        "bracketed group names are layout instructions, not visible copy. "
         "Preserve the wording and do not add or repeat text.\n\n"
         "VISIBLE COPY:\n"
         f"{_format_content(request.content, request.flyer_type)}\n\n"

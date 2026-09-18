@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import httpx2
-from openai import APIConnectionError
+from openai import APIConnectionError, RateLimitError
 
 from app import app
 
@@ -53,11 +53,11 @@ class AppTests(unittest.TestCase):
     def test_flyer_catalog_loads_json_presets(self):
         response = self.client.get("/api/flyer-catalog")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json["version"], 5)
+        self.assertEqual(response.json["version"], 12)
         self.assertEqual(response.json["defaultPresetId"], "ganesh-utsav")
         self.assertEqual(response.json["organization"]["sponsorship"]["mode"], "open")
         presets = {item["id"]: item for item in response.json["presets"]}
-        self.assertEqual(len(presets), 12)
+        self.assertEqual(len(presets), 14)
         self.assertEqual(presets["ganesh-utsav"]["event"]["title"], "Ganesh Utsav")
         visarjan = presets["ganpati-visarjan"]
         self.assertEqual(visarjan["occurrence"]["startDate"], "2026-09-25")
@@ -120,15 +120,40 @@ class AppTests(unittest.TestCase):
         self.assertGreater(len(dated_sundarkand["visualSubject"]), 240)
         shrad = presets["shrad-pitra-paksha"]
         self.assertEqual(shrad["flyerType"], "multi-day")
-        self.assertNotIn("sponsorship", shrad)
+        self.assertEqual(shrad["event"]["title"], "Shraddha Pitru Paksha")
+        self.assertEqual(shrad["event"]["subtitle"], "श्राद्ध पितृ पक्ष")
+        self.assertEqual(shrad["sponsorship"]["mode"], "none")
         self.assertEqual(
             (shrad["occurrence"]["startDate"], shrad["occurrence"]["endDate"]),
             ("2026-09-26", "2026-10-10"),
         )
-        self.assertEqual(shrad["schedule"], [])
+        self.assertEqual(
+            [(item["date"], item["title"]) for item in shrad["schedule"]],
+            [
+                ("", "Tarpan & Shraddha Puja"),
+                ("2026-10-10", "Sarva Pitru Amavasya Tarpan"),
+            ],
+        )
+        self.assertEqual(len(shrad["highlights"]), 3)
+        self.assertEqual(
+            shrad["callsToAction"],
+            [
+                {
+                    "label": "Schedule Tarpan Puja",
+                    "value": "Call 425-766-3352",
+                    "note": "Advance appointment requested",
+                }
+            ],
+        )
+        self.assertIn("copper lota", shrad["visualSubject"])
+        self.assertIn("black sesame seeds", shrad["visualSubject"])
+        self.assertIn("Do not depict", shrad["visualSubject"])
+        self.assertEqual(shrad["layout"], "schedule-first")
         navratri = presets["nav-ratri-pujan"]
         self.assertEqual(navratri["flyerType"], "multi-day")
         self.assertNotIn("sponsorship", navratri)
+        self.assertEqual(navratri["event"]["title"], "Shri Chaitra Navratri Mahotsav")
+        self.assertEqual(navratri["event"]["subtitle"], "श्री चैत्र नवरात्रि महोत्सव")
         self.assertEqual(
             (navratri["occurrence"]["startDate"], navratri["occurrence"]["endDate"]),
             ("2026-10-11", "2026-10-19"),
@@ -139,10 +164,81 @@ class AppTests(unittest.TestCase):
                 ("", "18:00", "Puja"),
                 ("", "18:30", "Mata ki Chawki"),
                 ("", "20:00", "Aarti & Mahaprasad"),
-                ("2026-10-18", "19:00", "Kanya Pujan"),
-                ("2026-10-19", "19:00", "Kanya Pujan"),
+                ("2026-10-18", "19:00", "Kanjak Puja"),
+                ("2026-10-19", "19:00", "Kanjak Puja"),
             ],
         )
+        self.assertEqual(navratri["dayDetails"], [])
+        self.assertEqual(
+            [item["section"] for item in navratri["schedule"]],
+            ["Daily Program", "Daily Program", "Daily Program", "Kanjak Puja", "Kanjak Puja"],
+        )
+        self.assertEqual(navratri["footer"], "")
+        self.assertIn("Chaitra month", navratri["visualSubject"])
+        for divine_form in (
+            "Maa Shailaputri",
+            "Maa Brahmacharini",
+            "Maa Chandraghanta",
+            "Maa Kushmanda",
+            "Maa Skandamata",
+            "Maa Katyayani",
+            "Maa Kalaratri",
+            "Maa Mahagauri",
+            "Maa Siddhidatri",
+        ):
+            self.assertIn(divine_form, navratri["visualSubject"])
+        self.assertIn("not as a third program section", navratri["visualSubject"])
+        dussehra = presets["vijayadashami-dussehra"]
+        self.assertEqual(dussehra["event"]["title"], "Vijayadashami / Dussehra")
+        self.assertEqual(dussehra["event"]["subtitle"], "विजयादशमी / दशहरा")
+        self.assertEqual(dussehra["occurrence"]["startDate"], "2026-10-20")
+        self.assertEqual(
+            [(item["startTime"], item["title"]) for item in dussehra["schedule"]],
+            [
+                ("19:30", "Ravan Dahan / रावण दहन"),
+                ("20:30", "Maha Prasad / महाप्रसाद"),
+            ],
+        )
+        self.assertIn("Shri Ram", dussehra["visualSubject"])
+        self.assertIn("ten-headed Ravan effigy", dussehra["visualSubject"])
+        self.assertIn("Indian festival", dussehra["visualSubject"])
+        self.assertEqual(dussehra["layout"], "schedule-first")
+        karwa_chauth = presets["karwa-chauth"]
+        self.assertEqual(karwa_chauth["event"]["title"], "Karwa Chauth Vrat & Samuhik Puja")
+        self.assertEqual(karwa_chauth["event"]["subtitle"], "करवा चौथ व्रत एवं सामूहिक पूजा")
+        self.assertEqual(
+            karwa_chauth["event"]["description"],
+            "An evening of devotion, prayer and blessings for a happy and prosperous married life.",
+        )
+        self.assertEqual(
+            (karwa_chauth["occurrence"]["dayLabel"], karwa_chauth["occurrence"]["startDate"]),
+            ("Thursday", "2026-10-29"),
+        )
+        self.assertEqual(
+            [item["title"] for item in karwa_chauth["schedule"]],
+            [
+                "Samuhik Karwa Chauth Puja & Katha / सामूहिक करवा चौथ पूजा एवं कथा",
+                "Chandra Darshan & Arghya / चंद्र दर्शन एवं अर्घ्य",
+            ],
+        )
+        self.assertEqual(karwa_chauth["sponsorship"]["mode"], "none")
+        self.assertEqual(
+            karwa_chauth["contacts"],
+            [
+                {"type": "Phone", "label": "Phone", "value": "425-766-3352"},
+                {"type": "Website", "label": "Website", "value": "www.rhtcc.org"},
+            ],
+        )
+        self.assertEqual(
+            karwa_chauth["callsToAction"],
+            [{"label": "Registration", "value": "Opening soon", "note": ""}],
+        )
+        self.assertIn("seated in a clear circle", karwa_chauth["visualSubject"])
+        self.assertIn("passing or rotating", karwa_chauth["visualSubject"])
+        self.assertIn("vary ages, skin tones, facial features, body types", karwa_chauth["visualSubject"])
+        self.assertIn("Do not duplicate faces, poses, outfits, or ornaments", karwa_chauth["visualSubject"])
+        self.assertIn("decorated earthen karwa pot", karwa_chauth["visualSubject"])
+        self.assertEqual(karwa_chauth["layout"], "hero-top")
         self.assertIn("diwali-mahotsav", presets)
         self.assertIn("navratri-dandiya", presets)
 
@@ -220,6 +316,24 @@ class AppTests(unittest.TestCase):
             response = self.client.post("/api/generate-flyer", json={})
         self.assertEqual(response.status_code, 503)
         self.assertIn("internet connection", response.json["error"])
+
+    @patch("app.generate_flyer")
+    def test_generate_reports_retry_delay_for_rate_limit(self, generate_artwork):
+        request = httpx2.Request("POST", "https://api.openai.com/v1/images/edits")
+        response = httpx2.Response(429, request=request, headers={"retry-after": "45"})
+        generate_artwork.side_effect = RateLimitError(
+            "Rate limit reached",
+            response=response,
+            body={"error": {"message": "Rate limit reached"}},
+        )
+
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-secret"}):
+            result = self.client.post("/api/generate-flyer", json={})
+
+        self.assertEqual(result.status_code, 429)
+        self.assertEqual(result.headers["Retry-After"], "45")
+        self.assertEqual(result.json["retryAfterSeconds"], 45)
+        self.assertEqual(result.json["error"], "OpenAI's image rate limit was reached.")
 
 
 if __name__ == "__main__":
