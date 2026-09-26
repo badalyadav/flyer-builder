@@ -1,4 +1,4 @@
-const STORAGE_KEY = "flyer-studio-presets-v12";
+const STORAGE_KEY = "flyer-studio-presets-v14";
 const GALLERY_SAMPLE_COUNT = 6;
 const GALLERY_CONCURRENCY = 1;
 const RATE_LIMIT_RETRIES = 1;
@@ -55,6 +55,21 @@ const defaultState = {
       { date: "", startTime: "19:30", endTime: "", title: "Aarti & Maha Prasad", section: "", devotion: "", description: "" },
     ],
     dayDetails: [],
+    eventFeatures: [],
+    registration: {
+      enabled: false,
+      heading: "Attendee registration",
+      url: "",
+      details: "",
+    },
+    registrationFees: [],
+    vendorRegistration: {
+      enabled: false,
+      heading: "Diwali Bazaar vendors",
+      url: "",
+      details: "",
+    },
+    activities: [],
     highlights: [],
     sponsorship: {
       mode: "open",
@@ -181,13 +196,8 @@ async function loadCatalog() {
 
 function buildCatalogChoices() {
   const presetSelect = $("#flyerPreset");
-  const sortedPresets = [...catalog.presets].sort((left, right) => {
-    const leftDate = left.occurrence.startDate || "9999-12-31";
-    const rightDate = right.occurrence.startDate || "9999-12-31";
-    return leftDate.localeCompare(rightDate) || left.name.localeCompare(right.name);
-  });
-  const datedPresets = sortedPresets.filter((item) => item.flyerType !== "recurring");
-  const recurringPresets = sortedPresets.filter((item) => item.flyerType === "recurring");
+  const datedPresets = catalog.presets.filter((item) => item.flyerType !== "recurring");
+  const recurringPresets = catalog.presets.filter((item) => item.flyerType === "recurring");
   presetSelect.replaceChildren(
     presetGroup("Events & Festivals", datedPresets),
     presetGroup("Recurring Programs", recurringPresets),
@@ -264,7 +274,13 @@ function applyPreset(id) {
   state.content.occurrence = clone(preset.occurrence);
   state.content.schedule = clone(preset.schedule);
   state.content.dayDetails = clone(preset.dayDetails || []);
+  state.content.eventFeatures = clone(preset.eventFeatures || []);
+  state.content.registration = clone(preset.registration || defaultState.content.registration);
+  state.content.registrationFees = clone(preset.registrationFees || []);
+  state.content.vendorRegistration = clone(preset.vendorRegistration || defaultState.content.vendorRegistration);
+  state.content.activities = clone(preset.activities || []);
   state.content.highlights = clone(preset.highlights || []);
+  state.content.venue = clone(preset.venue || catalog.organization.venue);
   state.content.contacts = clone(preset.contacts || catalog.organization.contacts);
   state.content.callsToAction = clone(preset.callsToAction || []);
   state.content.footer = preset.footer || "";
@@ -313,6 +329,21 @@ function bindStaticFields() {
         renderSponsorship();
         renderContacts();
       }
+      if (control.dataset.field === "content.sponsorship.qrUrl") {
+        updateQrPreview("sponsorshipQr", control.value, state.content.sponsorship.mode === "open");
+      }
+      if (control.dataset.field === "content.registration.url") {
+        updateQrPreview("attendeeRegistrationQr", control.value, state.content.registration.enabled);
+      }
+      if (control.dataset.field === "content.vendorRegistration.url") {
+        updateQrPreview("vendorRegistrationQr", control.value, state.content.vendorRegistration.enabled);
+      }
+      if (
+        control.dataset.field === "content.registration.enabled"
+        || control.dataset.field === "content.vendorRegistration.enabled"
+      ) {
+        renderRegistration();
+      }
       promptInputChanged();
     });
   });
@@ -359,6 +390,21 @@ function renderRepeaters() {
   renderOrganizers();
   renderSchedule();
   renderDayDetails();
+  renderSimpleRows("eventFeatures", "#eventFeatureRows", [
+    ["Group", "section", { placeholder: "Ticket pricing, Prizes, Bazaar…" }],
+    ["Feature", "title", {}],
+    ["Details", "details", { multiline: true, maxLength: 180 }],
+  ]);
+  renderSimpleRows("registrationFees", "#registrationFeeRows", [
+    ["Fee or attendee", "name", { placeholder: "Adult early bird" }],
+    ["Price", "price", { placeholder: "$11" }],
+    ["Eligibility or note", "details", { maxLength: 140 }],
+  ]);
+  renderSimpleRows("activities", "#activityRows", [
+    ["Activity", "title", { placeholder: "Photo booth" }],
+    ["Publicity copy", "details", { multiline: true, maxLength: 180 }],
+  ]);
+  renderRegistration();
   renderSponsorship();
   renderSimpleRows("highlights", "#highlightRows", [
     ["Label", "label", {}], ["Value", "value", { multiline: true, maxLength: 180 }],
@@ -410,6 +456,31 @@ function renderSponsorship() {
   const mode = state.content.sponsorship.mode;
   $("#openSponsorship").hidden = mode !== "open";
   $("#namedSponsorship").hidden = mode !== "named";
+  updateQrPreview("sponsorshipQr", state.content.sponsorship.qrUrl, mode === "open");
+}
+
+function updateQrPreview(id, url, enabled = true) {
+  const preview = $(`#${id}`);
+  const valid = enabled && /^https:\/\/[^/]+/i.test(url || "");
+  preview.hidden = !valid;
+  if (valid) preview.src = `/api/qr-code?url=${encodeURIComponent(url)}`;
+}
+
+function renderRegistration() {
+  state.content.registration ||= clone(defaultState.content.registration);
+  state.content.registrationFees ||= [];
+  state.content.vendorRegistration ||= clone(defaultState.content.vendorRegistration);
+  state.content.activities ||= [];
+  updateQrPreview(
+    "attendeeRegistrationQr",
+    state.content.registration.url,
+    state.content.registration.enabled,
+  );
+  updateQrPreview(
+    "vendorRegistrationQr",
+    state.content.vendorRegistration.url,
+    state.content.vendorRegistration.enabled,
+  );
 }
 
 function renderOrganizers() {
@@ -487,12 +558,25 @@ function addRow(key) {
   const defaults = {
     schedule: { date: "", startTime: "", endTime: "", title: "New program item", section: "", devotion: "", description: "" },
     dayDetails: { day: "Day 1", divineForm: "", significance: "", observance: "" },
+    eventFeatures: { section: "Event attractions", title: "Feature", details: "" },
+    registrationFees: { name: "Adult", price: "", details: "" },
+    activities: { title: "Activity", details: "" },
     highlights: { label: "Highlight", value: "" },
     sponsors: { name: "" },
     contacts: { type: "Other", label: "Contact", value: "" },
     callsToAction: { label: "Register", value: "", note: "" },
   };
-  const limits = { schedule: 20, dayDetails: 12, highlights: 8, sponsors: 12, contacts: 8, callsToAction: 6 };
+  const limits = {
+    schedule: 20,
+    dayDetails: 12,
+    eventFeatures: 24,
+    registrationFees: 12,
+    activities: 16,
+    highlights: 8,
+    sponsors: 12,
+    contacts: 8,
+    callsToAction: 6,
+  };
   if (state.content[key].length >= limits[key]) return;
   state.content[key].push(clone(defaults[key]));
   renderRepeaters();

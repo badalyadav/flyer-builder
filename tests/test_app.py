@@ -24,6 +24,14 @@ class AppTests(unittest.TestCase):
         self.assertTrue(response.json["localOnly"])
         self.assertEqual(response.json["quality"], "high")
 
+        qr = self.client.get(
+            "/api/qr-code",
+            query_string={"url": "https://redmondhindutempleandculturalcenter.org/register-attendee/"},
+        )
+        self.assertEqual(qr.status_code, 200)
+        self.assertEqual(qr.mimetype, "image/png")
+        self.assertEqual(self.client.get("/api/qr-code", query_string={"url": "http://example.org"}).status_code, 400)
+
     def test_build_prompt_does_not_require_api_key(self):
         payload = {
             "content": {
@@ -53,11 +61,13 @@ class AppTests(unittest.TestCase):
     def test_flyer_catalog_loads_json_presets(self):
         response = self.client.get("/api/flyer-catalog")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json["version"], 18)
+        self.assertEqual(response.json["version"], 21)
         self.assertEqual(response.json["defaultPresetId"], "ganesh-utsav")
         self.assertEqual(response.json["organization"]["sponsorship"]["mode"], "open")
+        ordered_preset_ids = [item["id"] for item in response.json["presets"]]
         presets = {item["id"]: item for item in response.json["presets"]}
         self.assertEqual(len(presets), 16)
+        self.assertNotIn("navratri-dandiya", presets)
         self.assertEqual(presets["ganesh-utsav"]["event"]["title"], "Ganesh Utsav")
         visarjan = presets["ganpati-visarjan"]
         self.assertEqual(visarjan["occurrence"]["startDate"], "2026-09-25")
@@ -91,6 +101,40 @@ class AppTests(unittest.TestCase):
         )
         self.assertEqual(presets["radha-ashtami-mahotsava"]["occurrence"]["startDate"], "2026-09-18")
         self.assertEqual(len(presets["radha-ashtami-mahotsava"]["schedule"]), 3)
+        garba = presets["raas-garba-dandiya-night"]
+        self.assertEqual(garba["occurrence"]["startDate"], "2026-10-24")
+        self.assertEqual(garba["venue"]["name"], "Lake Washington High School")
+        self.assertEqual(
+            [(item["name"], item["price"]) for item in garba["registrationFees"]],
+            [
+                ("Adult Early Bird", "$11"),
+                ("Group", "$10"),
+                ("Onsite", "$15"),
+                ("Children under 10", "Free"),
+                ("Seniors above 65", "Free"),
+            ],
+        )
+        self.assertEqual(
+            garba["registration"]["url"],
+            "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+        )
+        self.assertEqual(
+            garba["vendorRegistration"]["url"],
+            "https://redmondhindutempleandculturalcenter.org/register-vendor/",
+        )
+        self.assertEqual(
+            [item["title"] for item in garba["activities"]],
+            [
+                "Delicious vegetarian food",
+                "Diwali Bazaar",
+                "Photo booth",
+                "Games with prizes",
+                "Dandiya sticks available",
+            ],
+        )
+        self.assertIn("Best Dress", garba["activities"][3]["details"])
+        self.assertEqual(garba["eventFeatures"], [])
+        self.assertEqual(garba["callsToAction"], [])
         recurring = {
             preset_id: preset
             for preset_id, preset in presets.items()
@@ -226,6 +270,14 @@ class AppTests(unittest.TestCase):
         self.assertIn("Lanka Dahan", dated_sundarkand["visualSubject"])
         self.assertGreater(len(dated_sundarkand["visualSubject"]), 240)
         shrad = presets["shrad-pitra-paksha"]
+        self.assertLess(
+            ordered_preset_ids.index("sundarkand-path-september-26"),
+            ordered_preset_ids.index("shrad-pitra-paksha"),
+        )
+        self.assertLess(
+            ordered_preset_ids.index("sat-narayan-katha-september-26"),
+            ordered_preset_ids.index("shrad-pitra-paksha"),
+        )
         self.assertEqual(shrad["flyerType"], "multi-day")
         self.assertEqual(shrad["event"]["title"], "Shraddha Pitru Paksha")
         self.assertEqual(shrad["event"]["subtitle"], "श्राद्ध पितृ पक्ष")
@@ -347,7 +399,6 @@ class AppTests(unittest.TestCase):
         self.assertIn("decorated earthen karwa pot", karwa_chauth["visualSubject"])
         self.assertEqual(karwa_chauth["layout"], "hero-top")
         self.assertIn("diwali-mahotsav", presets)
-        self.assertIn("navratri-dandiya", presets)
 
     def test_generate_requires_api_key(self):
         with patch.dict(os.environ, {"OPENAI_API_KEY": ""}):

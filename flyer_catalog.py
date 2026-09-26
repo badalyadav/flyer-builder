@@ -56,7 +56,14 @@ def _load_presets() -> list[dict[str, Any]]:
         presets.append(preset)
     if not presets:
         raise CatalogError("No flyer preset JSON files were found.")
-    return sorted(presets, key=lambda preset: preset["name"])
+    return sorted(
+        presets,
+        key=lambda preset: (
+            preset["occurrence"].get("startDate") or "9999-12-31",
+            preset["flyerType"] == "multi-day",
+            preset["name"],
+        ),
+    )
 
 
 def load_flyer_catalog() -> dict[str, Any]:

@@ -36,7 +36,8 @@ with quality fixed to `high`.
 ## Current workflow
 
 1. Choose a ready-made flyer preset from one dropdown. Included examples are
-   **Ganesh Utsav**, **Ganpati Visarjan**, **Navratri & Dandiya Night**,
+   **Ganesh Utsav**, **Ganpati Visarjan**,
+   **Raas Garba & Dandiya Night with DJ**,
    **Diwali Mahotsav**, **Maha Shivaratri**, **Holi Celebration**,
    **Radha Ashtami Mahotsava**, **Weekly Sundarkand Paath**,
    **Sat-Narayan Katha**, and **Sundarkand Path**, plus multi-day
@@ -44,7 +45,12 @@ with quality fixed to `high`.
    Each preset supplies the event copy, date or recurrence, schedule, artwork
    direction, palette, layout, and footer. Dated presets are listed
    chronologically with an ISO date or date range before the preset name.
-2. Edit the organizer, event, date and time, venue, and program schedule. Expand
+2. Edit the organizer, event, date and time, venue, and program schedule. Attendee
+   registration has its own details, fee structure, destination, and exact QR code.
+   Vendor registration is a separate call-to-action with its own destination and
+   exact QR code, while activities and attractions have dedicated repeatable rows.
+   Other grouped details remain available for information that does not belong to
+   registration, vendors, or activities. Expand
    **Optional rich details** for highlights,
    sponsors, contacts, calls to action, and footer copy.
    For multi-day programs, schedule rows without a date repeat every day. Set a
@@ -76,18 +82,39 @@ The sections are predefined to keep setup practical. The organizer starts with t
 Redmond Hindu Temple & Culture Center name and website logo. Additional rows are
 available for schedule items, highlights, sponsors, contacts, and actions.
 
+Registration QR codes are generated from the HTTPS destinations entered in the
+attendee and vendor sections. Before artwork generation, the server embeds each
+pure-white QR slot into a full-canvas template and marks those rectangles as
+protected in the image-edit mask. The model sees blank slots—not QR patterns—and
+composes matching attendee, vendor, or sponsorship calls-to-action around them.
+The template supports one through four QR categories and does not depend on
+generated transparency metadata or model-drawn QR pixels.
+
+After generation, the server re-pastes every exact QR at its protected template
+slot's detected output coordinates. It finds bright, solid, near-square connected
+regions of the expected QR scale in the lower half of the returned artwork, rejects
+output without enough valid slots, and assigns valid slots left-to-right to the
+configured categories. Multiple detected slots are normalized around their detected
+centers to the same largest square size, so every QR box is identical. It then
+decodes every final crop and requires an exact match to its configured HTTPS
+destination. An invalid or unverifiable flyer is never cached or returned.
+Destinations are included in the prompt fingerprint, so changing either URL cannot
+reuse a flyer cached for an older code.
+
 Sponsorship is optional and supports two workflows: a call for sponsors using the
-default donation QR and phone number, or a list of confirmed sponsors displayed as
-repeatable sponsor-name lines under an editable heading such as “Sponsored by.”
+configured donation destination and phone number, or a list of confirmed sponsors
+displayed as repeatable sponsor-name lines under an editable heading such as
+“Sponsored by.”
 New presets use **Call for sponsors** by default unless they explicitly select a
 different sponsorship mode. When the sponsorship call is shown, its phone number
 is omitted from contact details to avoid repeating it on the flyer.
-The QR reference is generated directly from its verified Clover destination at
-492×492 with integer-width modules and a four-module quiet zone. For calls for
-sponsors, the server places the exact QR into a full-size input template and protects
-only that QR island with a same-size edit mask. OpenAI composes the sponsorship copy
-and ornamentation around the fixed QR as an integrated part of the flyer. No
-placeholder detection, post-generation overlay, cropping, or resizing is used.
+QR references use nearest-neighbor module scaling to fill each detected slot
+without adding canvas padding, while retaining the standard four-module quiet zone.
+The server
+asks OpenAI to preserve each protected blank slot and compose around it without drawing
+duplicates or QR-like RGB content. Protected blank-slot placement, deterministic
+server-side QR compositing, and decode checks make the cached and returned PNG
+authoritative.
 
 The official organizer logo is enabled by default and can be disabled from the
 **Assets** tab. It is always requested at high fidelity as a compact supporting

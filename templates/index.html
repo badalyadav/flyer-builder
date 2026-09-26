@@ -122,6 +122,56 @@
             <div id="dayDetailRows" class="preset-rows"></div>
           </div>
 
+          <div class="preset-section">
+            <div class="preset-heading">
+              <div><h2>Attendee registration & tickets</h2><small>Keep public registration, fee structure, and its QR code together.</small></div>
+              <button class="text-button" type="button" data-add-row="registrationFees">+ Add fee</button>
+            </div>
+            <div class="registration-controls">
+              <img id="attendeeRegistrationQr" alt="Attendee registration QR code" hidden>
+              <label class="toggle-field">
+                <input type="checkbox" data-field="content.registration.enabled">
+                <span><strong>Show attendee registration</strong><small>Include registration details and an exact QR code.</small></span>
+              </label>
+              <label>Heading<input data-field="content.registration.heading" maxlength="80"></label>
+              <label class="span-2">Registration URL<input data-field="content.registration.url" type="url" maxlength="300"></label>
+              <label class="span-2">Registration details<textarea data-field="content.registration.details" rows="2" maxlength="240"></textarea></label>
+            </div>
+            <div id="registrationFeeRows" class="preset-rows"></div>
+          </div>
+
+          <div class="preset-section">
+            <div class="preset-heading">
+              <div><h2>Vendor registration</h2><small>Publicize the Diwali Bazaar and give prospective stall vendors their own QR code.</small></div>
+            </div>
+            <div class="registration-controls">
+              <img id="vendorRegistrationQr" alt="Vendor registration QR code" hidden>
+              <label class="toggle-field">
+                <input type="checkbox" data-field="content.vendorRegistration.enabled">
+                <span><strong>Call for vendors</strong><small>Include the bazaar invitation and an exact vendor QR code.</small></span>
+              </label>
+              <label>Heading<input data-field="content.vendorRegistration.heading" maxlength="80"></label>
+              <label class="span-2">Vendor registration URL<input data-field="content.vendorRegistration.url" type="url" maxlength="300"></label>
+              <label class="span-2">Vendor invitation<textarea data-field="content.vendorRegistration.details" rows="2" maxlength="240"></textarea></label>
+            </div>
+          </div>
+
+          <div class="preset-section">
+            <div class="preset-heading">
+              <div><h2>Activities & attractions</h2><small>Food, shopping, photo opportunities, games, prizes, supplies, and other things to enjoy.</small></div>
+              <button class="text-button" type="button" data-add-row="activities">+ Add activity</button>
+            </div>
+            <div id="activityRows" class="preset-rows"></div>
+          </div>
+
+          <div class="preset-section">
+            <div class="preset-heading">
+              <div><h2>Other grouped details</h2><small>Optional information that does not belong to registration, vendors, or activities.</small></div>
+              <button class="text-button" type="button" data-add-row="eventFeatures">+ Add feature</button>
+            </div>
+            <div id="eventFeatureRows" class="preset-rows"></div>
+          </div>
+
           <details class="preset-section optional-section">
             <summary><span>More details</span><small>Optional</small></summary>
             <div class="optional-content">
@@ -138,7 +188,7 @@
                   </select>
                 </label>
                 <div id="openSponsorship" class="sponsorship-open" hidden>
-                  <img src="{{ url_for('static', filename='assets/sponsorship-qr.png') }}?v=1" alt="Default sponsorship QR code">
+                  <img id="sponsorshipQr" src="{{ url_for('static', filename='assets/sponsorship-qr.png') }}?v=1" alt="Sponsorship QR code">
                   <label>Contact number<input data-field="content.sponsorship.phone" maxlength="40"></label>
                   <label>QR destination<input data-field="content.sponsorship.qrUrl" maxlength="240"></label>
                 </div>

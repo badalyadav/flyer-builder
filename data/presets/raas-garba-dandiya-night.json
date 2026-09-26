@@ -1,0 +1,120 @@
+{
+  "id": "raas-garba-dandiya-night",
+  "name": "Raas Garba & Dandiya Night with DJ",
+  "description": "A community Garba night with attendee registration, ticket tiers, a Diwali Bazaar vendor call, food, photo booth, games and prizes, and dandiya sticks.",
+  "flyerType": "event",
+  "event": {
+    "title": "Raas Garba & Dandiya Night",
+    "subtitle": "with DJ",
+    "category": "Large festival and community cultural event",
+    "description": "Join us for an evening of Raas, Garba, Dandiya, music, dance, Diwali shopping, delicious vegetarian food, games, prizes, and festive fun."
+  },
+  "occurrence": {
+    "dayLabel": "Saturday",
+    "startDate": "2026-10-24",
+    "endDate": "",
+    "startTime": "17:30",
+    "endTime": "21:00",
+    "recurrence": ""
+  },
+  "venue": {
+    "name": "Lake Washington High School",
+    "room": "",
+    "address": "12033 NE 80th St, Kirkland, WA 98033",
+    "accessibility": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "17:30",
+      "endTime": "21:00",
+      "title": "Raas, Garba, Dandiya & DJ",
+      "section": "Dance floor",
+      "devotion": "",
+      "description": "Music, dancing, and festive community fun throughout the evening."
+    }
+  ],
+  "registration": {
+    "enabled": true,
+    "heading": "Entry tickets & attendee registration",
+    "url": "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+    "details": "Registration is open. Scan to register attendees and purchase entry tickets."
+  },
+  "registrationFees": [
+    {
+      "name": "Adult Early Bird",
+      "price": "$11",
+      "details": ""
+    },
+    {
+      "name": "Group",
+      "price": "$10",
+      "details": ""
+    },
+    {
+      "name": "Onsite",
+      "price": "$15",
+      "details": ""
+    },
+    {
+      "name": "Children under 10",
+      "price": "Free",
+      "details": ""
+    },
+    {
+      "name": "Seniors above 65",
+      "price": "Free",
+      "details": ""
+    }
+  ],
+  "vendorRegistration": {
+    "enabled": true,
+    "heading": "Call for Diwali Bazaar vendors",
+    "url": "https://redmondhindutempleandculturalcenter.org/register-vendor/",
+    "details": "Showcase your products and services at our lively Diwali Bazaar. Reserve a stall and be part of the celebration."
+  },
+  "activities": [
+    {
+      "title": "Delicious vegetarian food",
+      "details": "Enjoy a festive selection of delicious vegetarian favorites."
+    },
+    {
+      "title": "Diwali Bazaar",
+      "details": "Explore festive stalls, unique finds, gifts, clothing, jewelry, decor, and more."
+    },
+    {
+      "title": "Photo booth",
+      "details": "Capture colorful memories with family and friends."
+    },
+    {
+      "title": "Games with prizes",
+      "details": "Prizes for Best Dress, Best Couple, Best Kid, and Best Dance."
+    },
+    {
+      "title": "Dandiya sticks available",
+      "details": "Pick up sticks at the event and join the dance floor."
+    }
+  ],
+  "eventFeatures": [],
+  "highlights": [],
+  "sponsorship": {
+    "mode": "none"
+  },
+  "contacts": [
+    {
+      "type": "Phone",
+      "label": "Phone",
+      "value": "425-766-3352"
+    },
+    {
+      "type": "Email",
+      "label": "Email",
+      "value": "rhtccinfo@gmail.com"
+    }
+  ],
+  "callsToAction": [],
+  "footer": "Join us for an evening of Raas, Garba, Dandiya, music, dance, and festive fun!",
+  "visualSubject": "Create a richly detailed, joyful Community Garba and Dandiya Night scene filled with people dancing together. Celebrate the cultural diversity of India through a broad mix of festive regional attire from across the country: varied saree drapes, lehengas and chaniya cholis, salwar suits, kurtas, kediyus, dhotis, veshtis, turbans, dupattas, jewelry, embroidery, woven textiles, colors, and patterns. Show a diverse community of distinct individuals and groups performing lively, interesting Garba and Dandiya steps: turning circles, coordinated claps, crossed sticks, sweeping arm movements, spinning fabric, expressive silhouettes, and layered group formations. Fill the background and middle distance with many more participants joining the dance, watching, celebrating, and creating a strong sense of shared community energy. Avoid duplicated faces, outfits, bodies, or mirrored poses. The figures do not need to be photorealistic; use an artistic, expressive festival-illustration style with graceful stylization, rhythmic shapes, decorative motion, and vivid movement while keeping people warm, joyful, and recognizable. Include a tasteful DJ setup and warm dance-floor lights in the background. Publicize the Diwali Bazaar as a lively non-food shopping experience with attractive vendor stalls, festive gifts, clothing, jewelry, decor, and community activity. Add inviting visual cues for delicious vegetarian food, a festive photo booth, games and prizes, and dandiya sticks available. Frame the scene with marigold garlands, hanging brass bells, mango leaves, rangoli, diyas, and Indian textile patterns. Use warm ivory, deep kumkum red, temple jade, marigold orange, and antique gold. Preserve generous high-contrast space for the title, date and time, school venue, attendee registration and fee structure, the separate vendor call, both QR codes, and activities; keep the attendee and vendor registration panels unmistakably distinct.",
+  "palette": "kumkum-marigold",
+  "layout": "schedule-first"
+}

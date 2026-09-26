@@ -5,7 +5,10 @@ from io import BytesIO
 from pathlib import Path
 from types import SimpleNamespace
 
-from PIL import Image, ImageChops
+import cv2
+import numpy as np
+from PIL import Image, ImageChops, ImageDraw
+import qrcode
 
 from flyer_service import (
     MODEL,
@@ -13,9 +16,12 @@ from flyer_service import (
     QUALITY,
     TEMPLATE_BACKGROUNDS,
     ValidationError,
-    _build_sponsorship_template,
-    _sponsorship_geometry,
+    _build_qr_template,
+    _detect_qr_slot_regions,
+    _normalize_qr_slot_regions,
+    _qr_template_regions,
     compile_prompt,
+    create_qr_image,
     generate_flyer,
     validate_request,
 )
@@ -54,6 +60,24 @@ def valid_payload():
                 {"date": "", "startTime": "19:30", "endTime": "", "title": "Aarti", "section": "", "description": ""},
             ],
             "dayDetails": [],
+            "eventFeatures": [
+                {"section": "Ticket Pricing", "title": "Early Bird", "details": "$11"},
+                {"section": "Prizes", "title": "Best Dance", "details": ""},
+            ],
+            "registration": {
+                "enabled": False,
+                "heading": "Attendee registration",
+                "url": "",
+                "details": "",
+            },
+            "registrationFees": [],
+            "vendorRegistration": {
+                "enabled": False,
+                "heading": "Diwali Bazaar vendors",
+                "url": "",
+                "details": "",
+            },
+            "activities": [],
             "highlights": [{"label": "Admission", "value": "All are welcome"}],
             "sponsorship": {"mode": "named", "heading": "Brought to you by", "phone": "+1 (425) 766-3352", "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"},
             "sponsors": [{"name": "Sharma Family"}],
@@ -78,29 +102,26 @@ class FakeImages:
     def edit(self, **arguments):
         self.arguments = arguments
         self.calls += 1
+        dimensions = tuple(int(value) for value in arguments["size"].split("x"))
+        image = Image.new("RGB", dimensions, "#6f1d2c")
         if "mask" in arguments:
             template = arguments["image"][0]
             mask = arguments["mask"]
             template.seek(0)
             mask.seek(0)
-            with Image.open(template) as source:
-                protected = source.convert("RGBA").copy()
-            with Image.open(mask) as source_mask:
-                alpha = source_mask.getchannel("A")
+            with Image.open(template) as template_image:
+                protected = template_image.convert("RGB")
+            with Image.open(mask) as mask_image:
+                protected_mask = mask_image.getchannel("A")
+            image = Image.composite(protected, image, protected_mask)
             template.seek(0)
             mask.seek(0)
-            generated = Image.new("RGBA", protected.size, "#6f1d2c")
-            image = Image.composite(protected, generated, alpha)
-        else:
-            dimensions = tuple(int(value) for value in arguments["size"].split("x"))
-            image = Image.new("RGBA", dimensions, "#6f1d2c")
         output = BytesIO()
         image.save(output, format="PNG")
         return SimpleNamespace(data=[SimpleNamespace(b64_json=base64.b64encode(output.getvalue()).decode("ascii"))])
 
     def generate(self, **arguments):
         return self.edit(**arguments)
-
 
 class FlyerServiceTests(unittest.TestCase):
     def test_compiles_all_rich_preset_sections(self):
@@ -112,6 +133,8 @@ class FlyerServiceTests(unittest.TestCase):
             "[When]",
             "[Where]",
             "[Program]",
+            "[Event features: Ticket Pricing]",
+            "[Event features: Prizes]",
             "[Highlights]",
             "[Sponsors]",
             "[Contact]",
@@ -121,6 +144,8 @@ class FlyerServiceTests(unittest.TestCase):
             self.assertIn(heading, prompt)
         self.assertIn("Monday, September 14, 2026", prompt)
         self.assertIn("6:00 PM — Sri Ganesha Puja", prompt)
+        self.assertIn("Early Bird — $11", prompt)
+        self.assertIn("concurrent attractions", prompt)
         self.assertNotIn("Day: Monday", prompt)
         self.assertNotIn("Phone (Phone)", prompt)
         self.assertNotIn("Category:", prompt)
@@ -133,6 +158,7 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertEqual(request.output_size, "standard")
         self.assertTrue(request.include_logo)
         self.assertEqual(len(request.content["schedule"]), 2)
+        self.assertEqual(len(request.content["eventFeatures"]), 2)
 
         invalid = valid_payload()
         invalid["content"]["organizers"] = []
@@ -164,6 +190,56 @@ class FlyerServiceTests(unittest.TestCase):
         payload["content"]["highlights"] = [{"label": "", "value": ""}]
         prompt = compile_prompt(payload)["prompt"]
         self.assertNotIn("[Highlights]", prompt)
+
+    def test_registration_vendor_and_activity_sections_are_independent(self):
+        payload = valid_payload()
+        payload["content"]["registration"] = {
+            "enabled": True,
+            "heading": "Entry tickets & attendee registration",
+            "url": "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+            "details": "Register before arriving.",
+        }
+        payload["content"]["registrationFees"] = [
+            {"name": "Adult early bird", "price": "$11", "details": ""},
+            {"name": "Children under 10", "price": "Free", "details": ""},
+        ]
+        payload["content"]["vendorRegistration"] = {
+            "enabled": True,
+            "heading": "Call for Diwali Bazaar vendors",
+            "url": "https://redmondhindutempleandculturalcenter.org/register-vendor/",
+            "details": "Reserve a stall for festive goods.",
+        }
+        payload["content"]["activities"] = [
+            {"title": "Delicious vegetarian food", "details": "Festive favorites"},
+            {"title": "Games with prizes", "details": "Best Dress and Best Dance"},
+        ]
+
+        prompt = compile_prompt(payload)["prompt"]
+
+        self.assertIn("[Entry tickets & attendee registration]", prompt)
+        self.assertIn("Adult early bird — $11", prompt)
+        self.assertIn("[Call for Diwali Bazaar vendors]", prompt)
+        self.assertIn("[Activities]", prompt)
+        self.assertIn("Delicious vegetarian food — Festive favorites", prompt)
+        self.assertIn("Pure-white square QR slots are already embedded and protected", prompt)
+        self.assertIn("server will replace each white slot with an exact QR code", prompt)
+        self.assertIn("1: attendee registration; 2: vendor registration", prompt)
+        self.assertNotIn("ALPHA-CHANNEL QR PLACEMENT PROTOCOL", prompt)
+        self.assertNotIn("Scan the attendee registration QR code", prompt)
+        self.assertNotIn("Scan the vendor registration QR code", prompt)
+
+        changed = valid_payload()
+        changed["content"]["registration"] = payload["content"]["registration"]
+        original_hash = compile_prompt(changed)["promptHash"]
+        changed["content"]["registration"]["url"] = "https://example.org/different-registration/"
+        self.assertNotEqual(original_hash, compile_prompt(changed)["promptHash"])
+
+    def test_enabled_registration_requires_https_destination(self):
+        payload = valid_payload()
+        payload["content"]["registration"]["enabled"] = True
+        payload["content"]["registration"]["url"] = "http://example.org/register"
+        with self.assertRaisesRegex(ValidationError, "valid HTTPS URL"):
+            validate_request(payload)
 
     def test_can_place_sponsorship_contact_and_actions_in_footer(self):
         payload = valid_payload()
@@ -381,7 +457,7 @@ class FlyerServiceTests(unittest.TestCase):
         with Image.open(BytesIO(base64.b64decode(encoded))) as result:
             self.assertEqual(result.size, (1088, 1360))
 
-    def test_sponsorship_modes_control_copy_and_qr_input(self):
+    def test_sponsorship_modes_control_copy_and_protected_qr(self):
         open_payload = valid_payload()
         open_payload["content"]["sponsorship"]["mode"] = "open"
         open_payload["content"]["contacts"] = [
@@ -394,7 +470,7 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertNotIn("Phone: 425-766-3352", open_prompt)
         self.assertIn("Website: www.example.org", open_prompt)
         self.assertIn("visually integrated call-for-sponsors section", open_prompt)
-        self.assertIn("Do not draw, replace, duplicate, or write over the protected QR code", open_prompt)
+        self.assertIn("Pure-white square QR slots are already embedded and protected", open_prompt)
         self.assertNotIn("Sharma Family", open_prompt)
 
         images = FakeImages()
@@ -402,35 +478,137 @@ class FlyerServiceTests(unittest.TestCase):
             result = generate_flyer(open_payload, SimpleNamespace(images=images), Path(directory))
         self.assertEqual(
             [Path(image.name).name for image in images.arguments["image"]],
-            ["sponsorship-template.png", "orig-rhtcc-logo.jpg"],
+            ["qr-slot-template.png", "orig-rhtcc-logo.jpg"],
         )
-        self.assertEqual(Path(images.arguments["mask"].name).name, "sponsorship-mask.png")
+        self.assertNotIn("background", images.arguments)
+        self.assertEqual(Path(images.arguments["mask"].name).name, "qr-slot-mask.png")
         encoded = result["imageDataUrl"].partition(",")[2]
         with Image.open(BytesIO(base64.b64decode(encoded))) as result:
             self.assertEqual(result.size, (1088, 1360))
-            qr_box = _sponsorship_geometry(result.size)
-            template = images.arguments["image"][0]
-            template.seek(0)
-            with Image.open(template) as expected:
-                difference = ImageChops.difference(
-                    result.crop(qr_box).convert("RGB"),
-                    expected.crop(qr_box).convert("RGB"),
-                )
+            qr_box = _qr_template_regions(result.size, 1)[0]
+            expected = create_qr_image(
+                open_payload["content"]["sponsorship"]["qrUrl"],
+                qr_box[2] - qr_box[0],
+            )
+            difference = ImageChops.difference(
+                result.crop(qr_box).convert("RGB"),
+                expected,
+            )
             self.assertIsNone(difference.getbbox())
 
-    def test_sponsorship_template_mask_protects_only_the_qr_island(self):
+    def test_protected_template_places_attendee_and_vendor_codes(self):
         payload = valid_payload()
-        payload["content"]["sponsorship"]["mode"] = "open"
+        payload["content"]["registration"] = {
+            "enabled": True,
+            "heading": "Attendee registration",
+            "url": "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+            "details": "",
+        }
+        payload["content"]["vendorRegistration"] = {
+            "enabled": True,
+            "heading": "Vendor registration",
+            "url": "https://redmondhindutempleandculturalcenter.org/register-vendor/",
+            "details": "",
+        }
+        images = FakeImages()
+        with tempfile.TemporaryDirectory() as directory:
+            result = generate_flyer(payload, SimpleNamespace(images=images), Path(directory))
+        self.assertNotIn("background", images.arguments)
+        self.assertEqual(
+            [Path(image.name).name for image in images.arguments["image"]],
+            ["qr-slot-template.png", "orig-rhtcc-logo.jpg"],
+        )
+        self.assertEqual(Path(images.arguments["mask"].name).name, "qr-slot-mask.png")
+        encoded = result["imageDataUrl"].partition(",")[2]
+        with Image.open(BytesIO(base64.b64decode(encoded))) as generated:
+            regions = _qr_template_regions(generated.size, 2)
+            for (_, url), geometry in zip(
+                [
+                    ("attendee", payload["content"]["registration"]["url"]),
+                    ("vendor", payload["content"]["vendorRegistration"]["url"]),
+                ],
+                regions,
+                strict=True,
+            ):
+                expected = create_qr_image(url, geometry[2] - geometry[0])
+                difference = ImageChops.difference(generated.crop(geometry).convert("RGB"), expected)
+                self.assertIsNone(difference.getbbox())
+
+    def test_qr_template_supports_up_to_four_categories(self):
+        for category_count in range(1, 5):
+            regions = _qr_template_regions((1088, 1360), category_count)
+            self.assertEqual(len(regions), category_count)
+            for left, top, right, bottom in regions:
+                self.assertGreater(right - left, 0)
+                self.assertEqual(right - left, bottom - top)
+                self.assertGreater(left, 0)
+                self.assertGreater(top, 0)
+        with self.assertRaisesRegex(RuntimeError, "Between 1 and 4"):
+            _qr_template_regions((1088, 1360), 5)
+
+    def test_qr_template_exposes_only_protected_blank_slots(self):
+        payload = valid_payload()
+        payload["content"]["registration"]["enabled"] = True
+        payload["content"]["registration"]["url"] = "https://example.org/attendee"
+        payload["content"]["vendorRegistration"]["enabled"] = True
+        payload["content"]["vendorRegistration"]["url"] = "https://example.org/vendor"
         request = validate_request(payload)
-        template, mask = _build_sponsorship_template(request)
-        with Image.open(template) as image, Image.open(mask) as mask_image:
-            qr_box = _sponsorship_geometry(image.size)
-            self.assertEqual(image.size, (1088, 1360))
-            self.assertEqual(mask_image.size, image.size)
-            self.assertEqual(mask_image.getpixel((20, image.height - 20))[3], 0)
-            qr_center = ((qr_box[0] + qr_box[2]) // 2, (qr_box[1] + qr_box[3]) // 2)
-            self.assertEqual(mask_image.getpixel(qr_center)[3], 255)
-            self.assertNotEqual(image.getpixel(qr_center)[:3], (91, 21, 32))
+        template, mask = _build_qr_template(request)
+        regions = _qr_template_regions((1088, 1360), 2)
+        with Image.open(template) as template_image, Image.open(mask) as mask_image:
+            for geometry in regions:
+                self.assertIsNone(
+                    ImageChops.difference(
+                        template_image.crop(geometry).convert("RGB"),
+                        Image.new("RGB", (geometry[2] - geometry[0], geometry[3] - geometry[1]), "white"),
+                    ).getbbox()
+                )
+                self.assertEqual(mask_image.getchannel("A").crop(geometry).getextrema(), (255, 255))
+
+    def test_detects_returned_white_slots_instead_of_reusing_template_coordinates(self):
+        image = Image.new("RGB", (1088, 1360), "#0d654c")
+        draw = ImageDraw.Draw(image)
+        moved_regions = [(120, 1080, 265, 1225), (760, 1040, 900, 1180)]
+        for region in moved_regions:
+            draw.rectangle(
+                (region[0], region[1], region[2] - 1, region[3] - 1),
+                fill="white",
+            )
+        draw.rectangle((400, 900, 430, 930), fill="white")
+        draw.rectangle((450, 1000, 700, 1120), fill="white")
+        self.assertEqual(_detect_qr_slot_regions(image, 2), moved_regions)
+
+    def test_normalizes_multiple_detected_slots_to_the_same_largest_size(self):
+        regions = [(120, 1080, 265, 1225), (760, 1040, 900, 1180)]
+        normalized = _normalize_qr_slot_regions((1088, 1360), regions)
+        self.assertEqual(normalized, [(120, 1080, 265, 1225), (758, 1038, 903, 1183)])
+        self.assertEqual(
+            {(right - left, bottom - top) for left, top, right, bottom in normalized},
+            {(145, 145)},
+        )
+
+    def test_qr_fills_slot_without_padding_beyond_quiet_zone(self):
+        url = "https://redmondhindutempleandculturalcenter.org/register-attendee/"
+        size = 141
+        image = create_qr_image(url, size)
+        pixels = np.asarray(image)
+        black_y, black_x = np.where(np.all(pixels == 0, axis=2))
+        code = qrcode.QRCode(
+            version=None,
+            error_correction=qrcode.constants.ERROR_CORRECT_M,
+            box_size=1,
+            border=4,
+        )
+        code.add_data(url)
+        code.make(fit=True)
+        module_count = code.modules_count + code.border * 2
+        maximum_quiet_zone = int(np.ceil((code.border + 1) * size / module_count))
+        self.assertLessEqual(int(black_x.min()), maximum_quiet_zone)
+        self.assertLessEqual(int(black_y.min()), maximum_quiet_zone)
+        decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(
+            cv2.cvtColor(pixels, cv2.COLOR_RGB2BGR)
+        )
+        self.assertEqual(decoded, url)
 
     def test_logo_can_be_disabled_with_or_without_sponsorship(self):
         payload = valid_payload()
@@ -445,8 +623,12 @@ class FlyerServiceTests(unittest.TestCase):
         images = FakeImages()
         with tempfile.TemporaryDirectory() as directory:
             generate_flyer(payload, SimpleNamespace(images=images), Path(directory))
-        self.assertEqual([Path(image.name).name for image in images.arguments["image"]], ["sponsorship-template.png"])
-        self.assertEqual(Path(images.arguments["mask"].name).name, "sponsorship-mask.png")
+        self.assertEqual(
+            [Path(image.name).name for image in images.arguments["image"]],
+            ["qr-slot-template.png"],
+        )
+        self.assertEqual(Path(images.arguments["mask"].name).name, "qr-slot-mask.png")
+        self.assertNotIn("background", images.arguments)
 
         named_payload = valid_payload()
         named_payload["content"]["sponsorship"]["mode"] = "named"

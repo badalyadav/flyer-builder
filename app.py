@@ -3,15 +3,26 @@ from __future__ import annotations
 import os
 import re
 import unicodedata
+from io import BytesIO
 from pathlib import Path
 
 from dotenv import load_dotenv
-from flask import Flask, abort, jsonify, render_template, request, send_from_directory, url_for
+from flask import Flask, abort, jsonify, render_template, request, send_file, send_from_directory, url_for
 from openai import APIConnectionError, BadRequestError, OpenAI, OpenAIError, RateLimitError
 from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMediaType
 
 from flyer_catalog import CatalogError, load_flyer_catalog
-from flyer_service import MODEL, OUTPUT_SIZES, PROMPT_VERSION, QUALITY, SIZE, ValidationError, compile_prompt, generate_flyer
+from flyer_service import (
+    MODEL,
+    OUTPUT_SIZES,
+    PROMPT_VERSION,
+    QUALITY,
+    SIZE,
+    ValidationError,
+    compile_prompt,
+    create_qr_image,
+    generate_flyer,
+)
 
 load_dotenv()
 
@@ -75,6 +86,18 @@ def flyer_catalog():
     except CatalogError as error:
         app.logger.exception("Could not load flyer catalog")
         return jsonify(error=str(error)), 500
+
+
+@app.get("/api/qr-code")
+def qr_code():
+    try:
+        image = create_qr_image(request.args.get("url", ""))
+    except ValidationError as error:
+        return jsonify(error=str(error)), 400
+    stream = BytesIO()
+    image.save(stream, format="PNG")
+    stream.seek(0)
+    return send_file(stream, mimetype="image/png", max_age=3600)
 
 
 @app.get("/generated-flyers/<prompt_hash>.png", defaults={"download_name": None})

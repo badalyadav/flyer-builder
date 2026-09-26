@@ -8,9 +8,13 @@ from datetime import date, time
 from io import BytesIO
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
+import cv2
+import numpy as np
 from openai import OpenAI
 from PIL import Image, ImageDraw
+import qrcode
 
 MODEL = "gpt-image-2.5-sunburst"
 QUALITY = "high"
@@ -19,9 +23,9 @@ OUTPUT_SIZES = {
     "large": (2112, 2640),
 }
 SIZE = "1088x1360"
-PROMPT_VERSION = "flyer-intent-catalog-v5"
+PROMPT_VERSION = "flyer-intent-catalog-v23"
 LOGO_PATH = Path(__file__).resolve().parent / "static" / "assets" / "orig-rhtcc-logo.jpg"
-SPONSORSHIP_QR_PATH = Path(__file__).resolve().parent / "static" / "assets" / "sponsorship-qr.png"
+MAX_QR_CATEGORIES = 4
 
 PALETTE_DIRECTIONS = {
     "maroon-gold": (
@@ -122,6 +126,15 @@ def _text(value: Any, name: str, maximum: int | None, *, required: bool = False)
         raise ValidationError(f"{name} is required.")
     if maximum is not None and len(cleaned) > maximum:
         raise ValidationError(f"{name} must be {maximum} characters or fewer.")
+    return cleaned
+
+
+def _https_url(value: Any, name: str, *, required: bool = False) -> str:
+    cleaned = _text(value, name, 300, required=required)
+    if cleaned:
+        parsed = urlparse(cleaned)
+        if parsed.scheme != "https" or not parsed.netloc:
+            raise ValidationError(f"{name} must be a valid HTTPS URL.")
     return cleaned
 
 
@@ -230,6 +243,14 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
     occurrence = _object(content.get("occurrence"), "Date and time")
     venue = _object(content.get("venue"), "Venue")
     sponsorship = _object(content.get("sponsorship", {"mode": "none"}), "Sponsorship")
+    registration = _object(content.get("registration", {}), "Attendee registration")
+    registration_enabled = _boolean(registration.get("enabled"), "Show attendee registration", default=False)
+    vendor_registration = _object(content.get("vendorRegistration", {}), "Vendor registration")
+    vendor_registration_enabled = _boolean(
+        vendor_registration.get("enabled"),
+        "Show vendor registration",
+        default=False,
+    )
     sponsorship_mode = _text(sponsorship.get("mode"), "Sponsorship mode", 10) or "none"
     if sponsorship_mode not in {"none", "open", "named"}:
         raise ValidationError("The sponsorship mode is not supported.")
@@ -270,6 +291,46 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
         },
         "schedule": schedule,
         "dayDetails": _validate_day_details(content.get("dayDetails", [])),
+        "eventFeatures": _validate_simple_rows(
+            content.get("eventFeatures", []),
+            "Event features",
+            24,
+            {"section": 80, "title": 100, "details": 180},
+        ),
+        "registration": {
+            "enabled": registration_enabled,
+            "heading": _text(registration.get("heading"), "Registration heading", 80)
+            or "Attendee registration",
+            "url": _https_url(
+                registration.get("url"),
+                "Attendee registration URL",
+                required=registration_enabled,
+            ),
+            "details": _text(registration.get("details"), "Registration details", 240),
+        },
+        "registrationFees": _validate_simple_rows(
+            content.get("registrationFees", []),
+            "Registration fees",
+            12,
+            {"name": 100, "price": 40, "details": 140},
+        ),
+        "vendorRegistration": {
+            "enabled": vendor_registration_enabled,
+            "heading": _text(vendor_registration.get("heading"), "Vendor registration heading", 80)
+            or "Diwali Bazaar vendors",
+            "url": _https_url(
+                vendor_registration.get("url"),
+                "Vendor registration URL",
+                required=vendor_registration_enabled,
+            ),
+            "details": _text(vendor_registration.get("details"), "Vendor registration details", 240),
+        },
+        "activities": _validate_simple_rows(
+            content.get("activities", []),
+            "Activities",
+            16,
+            {"title": 100, "details": 180},
+        ),
         "highlights": _validate_simple_rows(content.get("highlights", []), "Highlights", 8, {"label": 60, "value": 180}),
         "sponsorship": {
             "mode": sponsorship_mode,
@@ -412,6 +473,49 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
         schedule_groups.setdefault(item["section"] or "Program", []).append(line)
     for heading, lines in schedule_groups.items():
         sections.append(_section(heading, lines))
+    feature_groups: dict[str, list[str]] = {}
+    for item in content["eventFeatures"]:
+        if not item["section"] and not item["title"] and not item["details"]:
+            continue
+        line = " — ".join(part for part in (item["title"], item["details"]) if part)
+        feature_groups.setdefault(item["section"] or "More to enjoy", []).append(line)
+    for heading, lines in feature_groups.items():
+        sections.append(_section(f"Event features: {heading}", lines))
+    registration = content["registration"]
+    if registration["enabled"]:
+        sections.append(
+            _section(
+                registration["heading"],
+                [
+                    registration["details"],
+                    *[
+                        " — ".join(part for part in (row["name"], row["price"], row["details"]) if part)
+                        for row in content["registrationFees"]
+                        if row["name"] or row["price"] or row["details"]
+                    ],
+                ],
+            )
+        )
+    vendor_registration = content["vendorRegistration"]
+    if vendor_registration["enabled"]:
+        sections.append(
+            _section(
+                vendor_registration["heading"],
+                [
+                    vendor_registration["details"],
+                ],
+            )
+        )
+    sections.append(
+        _section(
+            "Activities",
+            [
+                " — ".join(part for part in (row["title"], row["details"]) if part)
+                for row in content["activities"]
+                if row["title"] or row["details"]
+            ],
+        )
+    )
     if flyer_type == "multi-day":
         sections.append(
             _section(
@@ -480,6 +584,14 @@ def build_prompt(request: FlyerRequest) -> str:
     category = request.content["event"]["category"]
     category_direction = f"\nTone: {category}." if category else ""
     sponsorship_direction = ""
+    registration_direction = ""
+    feature_direction = ""
+    if request.content["eventFeatures"]:
+        feature_direction = (
+            "Treat the supplied Event features as concurrent attractions, offers, or information groups rather "
+            "than a chronological schedule. Give each named feature group a compact, clearly labeled panel and "
+            "preserve every supplied price, eligibility rule, invitation, availability note, and prize category. "
+        )
     if request.content["sponsorship"]["mode"] == "open":
         sponsorship_placement = (
             "Build a visually integrated footer around it with the sponsorship, contact, and action details "
@@ -491,9 +603,23 @@ def build_prompt(request: FlyerRequest) -> str:
             "flyer's composition, ornamentation, and spacing; do not make it look like a detached footer bar. "
         )
         sponsorship_direction = (
-            "An exact QR code is already protected near the lower-right of the supplied canvas. "
             f"{sponsorship_placement}"
-            "Do not draw, replace, duplicate, or write over the protected QR code. "
+        )
+    qr_specs = _qr_specs(request)
+    if qr_specs:
+        protected_codes = "; ".join(
+            f"{index}: {label.replace('-', ' ')}"
+            for index, (label, _) in enumerate(qr_specs, 1)
+        )
+        registration_direction = (
+            "Pure-white square QR slots are already embedded and protected near the bottom of the supplied canvas. "
+            f"From left to right when multiple slots are present, they are {protected_codes}. "
+            "The server will replace each white slot with an exact QR code after artwork generation. Compose a "
+            "visually integrated matching call-to-action around each protected slot, with its supplied "
+            "heading and details close enough that the association is unmistakable. Preserve comfortable white space "
+            "around every slot. Keep each protected slot pure white and unchanged. Do not draw, replace, move, resize, "
+            "cover, duplicate, label, or write inside a protected slot, and do not create any QR code, QR-like pattern, "
+            "finder squares, scan box, or additional placeholder square anywhere in the artwork. "
         )
     logo_direction = (
         "Use the supplied official logo exactly once as an unchanged, high-fidelity visual asset. "
@@ -517,6 +643,8 @@ def build_prompt(request: FlyerRequest) -> str:
         f"Subject: {request.visual_subject}.\n{LAYOUT_DIRECTIONS[request.layout]} "
         f"{logo_direction}"
         f"{sponsorship_direction}"
+        f"{registration_direction}"
+        f"{feature_direction}"
         "Use the entire supplied 4:5 canvas; keep every text line, logo, QR code, and meaningful artwork fully visible. "
         "Show the complete central subject without cutting off its head, hands, body, ornaments, or pedestal. "
         "Keep the decorative border visible on all four sides with a clear inset margin. Do not zoom into or crop "
@@ -525,9 +653,12 @@ def build_prompt(request: FlyerRequest) -> str:
     )
 
 
-def prompt_fingerprint(prompt: str, output_size: str) -> str:
-    asset_hash = hashlib.sha256(LOGO_PATH.read_bytes() + SPONSORSHIP_QR_PATH.read_bytes()).hexdigest()
-    return hashlib.sha256(f"{PROMPT_VERSION}\n{output_size}\n{asset_hash}\n{prompt}".encode("utf-8")).hexdigest()
+def prompt_fingerprint(prompt: str, output_size: str, qr_urls: list[str]) -> str:
+    asset_hash = hashlib.sha256(LOGO_PATH.read_bytes()).hexdigest()
+    qr_destinations = "\n".join(qr_urls)
+    return hashlib.sha256(
+        f"{PROMPT_VERSION}\n{output_size}\n{asset_hash}\n{qr_destinations}\n{prompt}".encode("utf-8")
+    ).hexdigest()
 
 
 def compile_prompt(payload: Any) -> dict[str, str]:
@@ -535,9 +666,40 @@ def compile_prompt(payload: Any) -> dict[str, str]:
     prompt = build_prompt(request)
     return {
         "prompt": prompt,
-        "promptHash": prompt_fingerprint(prompt, request.output_size),
+        "promptHash": prompt_fingerprint(
+            prompt,
+            request.output_size,
+            [url for _, url in _qr_specs(request)],
+        ),
         "promptVersion": PROMPT_VERSION,
     }
+
+
+def _qr_specs(request: FlyerRequest) -> list[tuple[str, str]]:
+    specs: list[tuple[str, str]] = []
+    if request.content["registration"]["enabled"]:
+        specs.append(("attendee-registration", request.content["registration"]["url"]))
+    if request.content["vendorRegistration"]["enabled"]:
+        specs.append(("vendor-registration", request.content["vendorRegistration"]["url"]))
+    if request.content["sponsorship"]["mode"] == "open":
+        specs.append(("sponsorship", request.content["sponsorship"]["qrUrl"]))
+    return specs
+
+
+def create_qr_image(url: str, size: int = 492) -> Image.Image:
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise ValidationError("QR destination must be a valid HTTPS URL.")
+    code = qrcode.QRCode(
+        version=None,
+        error_correction=qrcode.constants.ERROR_CORRECT_M,
+        box_size=1,
+        border=4,
+    )
+    code.add_data(url)
+    code.make(fit=True)
+    rendered = code.make_image(fill_color="black", back_color="white").convert("RGB")
+    return rendered.resize((size, size), Image.Resampling.NEAREST)
 
 
 def _png_stream(image: Image.Image, name: str) -> BytesIO:
@@ -548,37 +710,163 @@ def _png_stream(image: Image.Image, name: str) -> BytesIO:
     return stream
 
 
-def _sponsorship_geometry(size: tuple[int, int]) -> tuple[int, int, int, int]:
-    width, height = size
+def _qr_template_regions(
+    image_size: tuple[int, int],
+    category_count: int,
+) -> list[tuple[int, int, int, int]]:
+    if not 1 <= category_count <= MAX_QR_CATEGORIES:
+        raise RuntimeError(f"Between 1 and {MAX_QR_CATEGORIES} QR categories are required.")
+    width, height = image_size
     qr_size = round(width * 0.13)
-    right_margin = round(width * 0.055)
+    horizontal_margin = round(width * 0.055)
     bottom_margin = round(height * 0.045)
-    return (
-        width - right_margin - qr_size,
-        height - bottom_margin - qr_size,
-        width - right_margin,
-        height - bottom_margin,
+    qr_top = height - bottom_margin - qr_size
+    first_left = horizontal_margin
+    last_left = width - horizontal_margin - qr_size
+    if category_count == 1:
+        left_positions = [last_left]
+    else:
+        left_positions = [
+            round(first_left + index * (last_left - first_left) / (category_count - 1))
+            for index in range(category_count)
+        ]
+    return [
+        (left, qr_top, left + qr_size, qr_top + qr_size)
+        for left in left_positions
+    ]
+
+
+def _build_qr_template(request: FlyerRequest) -> tuple[BytesIO, BytesIO]:
+    specs = _qr_specs(request)
+    size = OUTPUT_SIZES[request.output_size]
+    regions = _qr_template_regions(size, len(specs))
+    image = Image.new("RGBA", size, TEMPLATE_BACKGROUNDS[request.palette])
+    mask = Image.new("RGBA", size, (255, 255, 255, 0))
+    mask_draw = ImageDraw.Draw(mask)
+    image_draw = ImageDraw.Draw(image)
+    for geometry in regions:
+        left, top, right, bottom = geometry
+        image_draw.rectangle((left, top, right - 1, bottom - 1), fill=(255, 255, 255, 255))
+        mask_draw.rectangle((left, top, right - 1, bottom - 1), fill=(255, 255, 255, 255))
+    return _png_stream(image, "qr-slot-template.png"), _png_stream(mask, "qr-slot-mask.png")
+
+
+def _detect_qr_slot_regions(
+    image: Image.Image,
+    expected_count: int,
+) -> list[tuple[int, int, int, int]]:
+    if not 1 <= expected_count <= MAX_QR_CATEGORIES:
+        raise RuntimeError(f"Between 1 and {MAX_QR_CATEGORIES} QR categories are required.")
+    rgb = np.asarray(image.convert("RGB"))
+    target_size = image.width * 0.13
+    minimum_size = round(image.width * 0.09)
+    maximum_size = round(image.width * 0.20)
+    candidates: list[tuple[float, tuple[int, int, int, int]]] = []
+    for white_threshold in (252, 245):
+        white_mask = np.all(rgb >= white_threshold, axis=2).astype(np.uint8)
+        component_count, _, stats, _ = cv2.connectedComponentsWithStats(
+            white_mask,
+            connectivity=8,
+        )
+        candidates.clear()
+        for component_index in range(1, component_count):
+            x, y, width, height, area = stats[component_index]
+            if y < image.height * 0.5:
+                continue
+            if not minimum_size <= width <= maximum_size:
+                continue
+            if not minimum_size <= height <= maximum_size:
+                continue
+            aspect_ratio = width / height
+            fill_ratio = area / (width * height)
+            if not 0.92 <= aspect_ratio <= 1.08 or fill_ratio < 0.96:
+                continue
+            size_error = abs(width - target_size) + abs(height - target_size)
+            score = size_error + (1 - fill_ratio) * target_size
+            candidates.append(
+                (
+                    float(score),
+                    (int(x), int(y), int(x + width), int(y + height)),
+                )
+            )
+        if len(candidates) >= expected_count:
+            break
+    if len(candidates) < expected_count:
+        raise RuntimeError(
+            f"The generated flyer contains {len(candidates)} detectable white QR slots; "
+            f"{expected_count} are required."
+        )
+    selected = sorted(candidates, key=lambda candidate: candidate[0])[:expected_count]
+    return sorted(
+        (geometry for _, geometry in selected),
+        key=lambda geometry: (geometry[0], geometry[1]),
     )
 
 
-def _build_sponsorship_template(request: FlyerRequest) -> tuple[BytesIO, BytesIO]:
-    size = OUTPUT_SIZES[request.output_size]
-    qr_left, qr_top, qr_right, qr_bottom = _sponsorship_geometry(size)
-    qr_size = qr_right - qr_left
-    image = Image.new("RGBA", size, TEMPLATE_BACKGROUNDS[request.palette])
-    with Image.open(SPONSORSHIP_QR_PATH) as source_qr:
-        qr = source_qr.convert("RGB").resize((qr_size, qr_size), Image.Resampling.NEAREST)
-    image.paste(qr, (qr_left, qr_top))
+def _normalize_qr_slot_regions(
+    image_size: tuple[int, int],
+    regions: list[tuple[int, int, int, int]],
+) -> list[tuple[int, int, int, int]]:
+    width, height = image_size
+    common_size = max(
+        max(right - left, bottom - top)
+        for left, top, right, bottom in regions
+    )
+    normalized = []
+    for left, top, right, bottom in regions:
+        center_x = (left + right) / 2
+        center_y = (top + bottom) / 2
+        normalized_left = min(max(round(center_x - common_size / 2), 0), width - common_size)
+        normalized_top = min(max(round(center_y - common_size / 2), 0), height - common_size)
+        normalized.append(
+            (
+                normalized_left,
+                normalized_top,
+                normalized_left + common_size,
+                normalized_top + common_size,
+            )
+        )
+    for previous, current in zip(normalized, normalized[1:]):
+        if previous[2] > current[0] and previous[1] < current[3] and previous[3] > current[1]:
+            raise RuntimeError("The detected QR slots are too close to normalize safely.")
+    return normalized
 
-    mask = Image.new("RGBA", size, (255, 255, 255, 0))
-    ImageDraw.Draw(mask).rectangle((qr_left, qr_top, qr_right, qr_bottom), fill=(255, 255, 255, 255))
-    return _png_stream(image, "sponsorship-template.png"), _png_stream(mask, "sponsorship-mask.png")
+
+def _composite_and_verify_qr_template(image_bytes: bytes, request: FlyerRequest) -> bytes:
+    specs = _qr_specs(request)
+    if not specs:
+        return image_bytes
+    expected_size = OUTPUT_SIZES[request.output_size]
+    with Image.open(BytesIO(image_bytes)) as source:
+        if source.size != expected_size:
+            raise RuntimeError(
+                f"Generated artwork size {source.width}x{source.height} does not match "
+                f"the requested size {expected_size[0]}x{expected_size[1]}."
+            )
+        source.load()
+        image = source.convert("RGB")
+    qr_regions = _normalize_qr_slot_regions(
+        image.size,
+        _detect_qr_slot_regions(image, len(specs)),
+    )
+    for (_, url), geometry in zip(specs, qr_regions, strict=True):
+        left, top, right, _ = geometry
+        image.paste(create_qr_image(url, right - left), (left, top))
+    detector = cv2.QRCodeDetector()
+    for (label, expected_url), geometry in zip(specs, qr_regions, strict=True):
+        crop = np.asarray(image.crop(geometry))
+        decoded_url, _, _ = detector.detectAndDecode(cv2.cvtColor(crop, cv2.COLOR_RGB2BGR))
+        if decoded_url != expected_url:
+            raise RuntimeError(f"The final {label.replace('-', ' ')} QR code could not be verified.")
+    output = BytesIO()
+    image.save(output, format="PNG")
+    return output.getvalue()
 
 
 def generate_flyer(payload: Any, client: OpenAI, cache_dir: Path) -> dict[str, Any]:
     request = validate_request(payload)
     compiled = compile_prompt(payload)
-    sponsorship_mode = request.content["sponsorship"]["mode"]
+    qr_specs = _qr_specs(request)
     requested_size = "x".join(str(value) for value in OUTPUT_SIZES[request.output_size])
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache_path = cache_dir / f"{compiled['promptHash']}.png"
@@ -597,12 +885,12 @@ def generate_flyer(payload: Any, client: OpenAI, cache_dir: Path) -> dict[str, A
                 "output_format": "png",
                 "n": 1,
             }
-            if sponsorship_mode == "open":
-                template, mask = _build_sponsorship_template(request)
+            if qr_specs:
+                template, mask = _build_qr_template(request)
                 arguments["image"] = [template, *references]
                 arguments["mask"] = mask
                 response = client.images.edit(**arguments)
-            elif request.include_logo:
+            elif references:
                 response = client.images.edit(**arguments)
             else:
                 arguments.pop("image")
@@ -611,6 +899,8 @@ def generate_flyer(payload: Any, client: OpenAI, cache_dir: Path) -> dict[str, A
         if not image_data:
             raise RuntimeError("OpenAI returned no image data.")
         image_bytes = base64.b64decode(image_data, validate=True)
+        image_bytes = _composite_and_verify_qr_template(image_bytes, request)
+        image_data = base64.b64encode(image_bytes).decode("ascii")
         temporary_path = cache_path.with_suffix(".tmp")
         temporary_path.write_bytes(image_bytes)
         temporary_path.replace(cache_path)
