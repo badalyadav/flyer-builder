@@ -103,6 +103,14 @@ class AppTests(unittest.TestCase):
         self.assertEqual(len(presets["radha-ashtami-mahotsava"]["schedule"]), 3)
         garba = presets["raas-garba-dandiya-night"]
         self.assertEqual(garba["occurrence"]["startDate"], "2026-10-24")
+        self.assertEqual(
+            (garba["occurrence"]["startTime"], garba["occurrence"]["endTime"]),
+            ("17:00", "21:00"),
+        )
+        self.assertEqual(
+            [(item["startTime"], item["endTime"]) for item in garba["schedule"]],
+            [("17:00", "21:00")],
+        )
         self.assertEqual(garba["venue"]["name"], "Lake Washington High School")
         self.assertEqual(
             [(item["name"], item["price"]) for item in garba["registrationFees"]],
