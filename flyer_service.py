@@ -23,7 +23,7 @@ OUTPUT_SIZES = {
     "large": (2112, 2640),
 }
 SIZE = "1088x1360"
-PROMPT_VERSION = "flyer-intent-catalog-v23"
+PROMPT_VERSION = "flyer-intent-catalog-v24"
 LOGO_PATH = Path(__file__).resolve().parent / "static" / "assets" / "orig-rhtcc-logo.jpg"
 MAX_QR_CATEGORIES = 4
 
@@ -583,6 +583,12 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
 def build_prompt(request: FlyerRequest) -> str:
     category = request.content["event"]["category"]
     category_direction = f"\nTone: {category}." if category else ""
+    flyer_intent = FLYER_TYPE_DIRECTIONS[request.flyer_type]
+    if request.flyer_type == "recurring" and request.content["occurrence"]["startDate"]:
+        flyer_intent += (
+            " This flyer is for one specific occurrence: give its full calendar date clear visual hierarchy "
+            "while also retaining the supplied recurrence so viewers understand the ongoing schedule."
+        )
     sponsorship_direction = ""
     registration_direction = ""
     feature_direction = ""
@@ -639,7 +645,7 @@ def build_prompt(request: FlyerRequest) -> str:
         "VISIBLE COPY:\n"
         f"{_format_content(request.content, request.flyer_type)}\n\n"
         f"STYLE:\nPalette: {PALETTE_DIRECTIONS[request.palette]}.{category_direction}\n"
-        f"Flyer intent: {FLYER_TYPE_DIRECTIONS[request.flyer_type]}\n"
+        f"Flyer intent: {flyer_intent}\n"
         f"Subject: {request.visual_subject}.\n{LAYOUT_DIRECTIONS[request.layout]} "
         f"{logo_direction}"
         f"{sponsorship_direction}"

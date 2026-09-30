@@ -47,6 +47,8 @@ with quality fixed to `high`.
    chronologically with an ISO date or date range before the preset name.
 2. Edit the organizer, event, date and time, venue, and program schedule. Attendee
    registration has its own details, fee structure, destination, and exact QR code.
+   For a recurring program, enable **Generate for a specific occurrence** to add
+   that instance's calendar date while retaining the recurring cadence on the flyer.
    Vendor registration is a separate call-to-action with its own destination and
    exact QR code, while activities and attractions have dedicated repeatable rows.
    Other grouped details remain available for information that does not belong to

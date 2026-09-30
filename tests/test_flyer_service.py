@@ -273,6 +273,23 @@ class FlyerServiceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValidationError, "At least one schedule item"):
             validate_request(payload)
 
+    def test_recurring_flyer_can_target_a_specific_occurrence(self):
+        payload = valid_payload()
+        payload["flyerType"] = "recurring"
+        payload["content"]["occurrence"].update(
+            {
+                "dayLabel": "Every Monday",
+                "startDate": "2026-09-14",
+                "recurrence": "Every Monday",
+            }
+        )
+
+        prompt = compile_prompt(payload)["prompt"]
+
+        self.assertIn("Monday, September 14, 2026", prompt)
+        self.assertIn("Every Monday", prompt)
+        self.assertIn("This flyer is for one specific occurrence", prompt)
+
     def test_multi_day_flyer_formats_everyday_and_special_ceremonies(self):
         payload = valid_payload()
         payload["flyerType"] = "multi-day"

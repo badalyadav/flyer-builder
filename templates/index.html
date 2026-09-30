@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=13">
-  <script defer src="{{ url_for('static', filename='app.js') }}?v=34"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=35"></script>
 </head>
 <body>
   <header class="topbar">
@@ -87,8 +87,12 @@
             <div class="field-grid">
               <label>Day label<input data-field="content.occurrence.dayLabel" maxlength="40" placeholder="Saturday or Every Tuesday"></label>
               <label>Recurrence<input data-field="content.occurrence.recurrence" maxlength="80" placeholder="Every Monday"></label>
-              <label>Start date<input data-field="content.occurrence.startDate" type="date"></label>
-              <label>End date<input data-field="content.occurrence.endDate" type="date"></label>
+              <label id="specificOccurrenceOption" class="toggle-field span-2" hidden>
+                <input id="specificOccurrenceToggle" type="checkbox">
+                <span><strong>Generate for a specific occurrence</strong><small>Show a calendar date while keeping the recurring schedule on the flyer.</small></span>
+              </label>
+              <label id="startDateField"><span id="startDateLabel">Start date</span><input data-field="content.occurrence.startDate" type="date"></label>
+              <label id="endDateField">End date<input data-field="content.occurrence.endDate" type="date"></label>
               <label>Overall start time<input data-field="content.occurrence.startTime" type="time"></label>
               <label>Overall end time<input data-field="content.occurrence.endTime" type="time"></label>
             </div>

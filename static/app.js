@@ -157,6 +157,7 @@ function payload(overrides = {}) {
 function initialize() {
   renderRepeaters();
   bindStaticFields();
+  bindOccurrenceControls();
   buildPaletteChoices();
   buildLayoutChoices();
   buildOutputSizeChoices();
@@ -297,6 +298,7 @@ function applyPreset(id) {
   state.layout = preset.layout;
   $("#flyerPreset").value = state.presetId;
   syncContentControls();
+  renderOccurrenceControls();
   buildPaletteChoices();
   buildLayoutChoices();
   updateSelectionSummary();
@@ -310,6 +312,31 @@ function syncContentControls() {
     if (control.type === "checkbox") control.checked = Boolean(getPath(control.dataset.field));
     else control.value = getPath(control.dataset.field) || "";
   });
+}
+
+function bindOccurrenceControls() {
+  const toggle = $("#specificOccurrenceToggle");
+  toggle.addEventListener("input", () => {
+    if (!toggle.checked) {
+      state.content.occurrence.startDate = "";
+      state.content.occurrence.endDate = "";
+      $('[data-field="content.occurrence.startDate"]').value = "";
+      $('[data-field="content.occurrence.endDate"]').value = "";
+    }
+    renderOccurrenceControls(toggle.checked);
+    if (toggle.checked) $('[data-field="content.occurrence.startDate"]').focus();
+    promptInputChanged();
+  });
+  renderOccurrenceControls();
+}
+
+function renderOccurrenceControls(specificOccurrenceEnabled = Boolean(state.content.occurrence.startDate)) {
+  const isRecurring = state.flyerType === "recurring";
+  $("#specificOccurrenceOption").hidden = !isRecurring;
+  $("#specificOccurrenceToggle").checked = specificOccurrenceEnabled;
+  $("#startDateField").hidden = isRecurring && !specificOccurrenceEnabled;
+  $("#startDateLabel").textContent = isRecurring ? "Occurrence date" : "Start date";
+  $("#endDateField").hidden = isRecurring;
 }
 
 function updateCatalogHelp() {

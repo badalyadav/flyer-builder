@@ -285,6 +285,7 @@ select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(150, 63, 
   padding: 10px 12px;
 }
 .field-grid label { margin-bottom: 4px; }
+.field-grid label[hidden] { display: none; }
 .field-grid .span-2 { grid-column: 1 / -1; }
 .field-grid b { color: var(--accent); }
 .preset-rows { display: grid; gap: 7px; }
