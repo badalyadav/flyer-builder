@@ -1,0 +1,62 @@
+{
+  "id": "navratri-day-5-skandamata",
+  "name": "Navratri Day 5 — Maa Skandamata",
+  "description": "The fifth Shardiya Navratri evening, honoring Maa Skandamata and compassionate protection.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Skandamata",
+    "subtitle": "माँ स्कंदमाता • Shardiya Navratri Day 5",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Honor the mother of Skanda, whose nurturing presence represents motherly compassion, protection and wisdom."
+  },
+  "occurrence": {
+    "dayLabel": "Thursday",
+    "startDate": "2026-10-15",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Skandamata",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored by"
+  },
+  "sponsors": [
+    {
+      "name": "Tarun Punchi • Surbhi Punchi • Lavyaa Punchi • Gunit Punchi"
+    }
+  ],
+  "footer": "Motherly Compassion • Protection • Nurturing Wisdom",
+  "visualSubject": "Create a tender, regal devotional portrait of Maa Skandamata as the central divine figure, seated upon a lion and holding child Skanda securely on her lap. Show her traditional four arms with two lotus flowers, one protective blessing gesture and one arm lovingly supporting Skanda. Place a soft lotus halo behind mother and child, with a peaceful temple garden, blooming lotuses, white jasmine, marigold garlands, mango-leaf torans and glowing diyas. The composition should immediately communicate maternal compassion, protection and nurturing wisdom: intimate and loving, yet divinely strong. Keep both figures dignified and the iconography traditional, elegant and culturally respectful; do not add other goddesses or duplicate figures. Yellow is the recognized 2026 Day 5 Navratri color: make radiant yellow the dominant visual tone in her attire, lotus halo, flowers and major ornamental forms, grounded by deep ochre text with warm ivory and restrained orange-gold accents. Preserve generous high-contrast space for her name, Day 5, Thursday, October 15, 2026 and the three-item evening program. Under Sponsored by, list exactly Tarun Punchi, Surbhi Punchi, Lavyaa Punchi and Gunit Punchi with equal prominence. Do not add a family-name header, household label, honorific, title or relationship.",
+  "palette": "navratri-yellow",
+  "layout": "hero-left"
+}

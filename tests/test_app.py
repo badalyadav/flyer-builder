@@ -61,12 +61,20 @@ class AppTests(unittest.TestCase):
     def test_flyer_catalog_loads_json_presets(self):
         response = self.client.get("/api/flyer-catalog")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json["version"], 21)
+        self.assertEqual(response.json["version"], 34)
         self.assertEqual(response.json["defaultPresetId"], "ganesh-utsav")
         self.assertEqual(response.json["organization"]["sponsorship"]["mode"], "open")
+        self.assertIn(
+            {
+                "type": "Email",
+                "label": "Email",
+                "value": "rhtccinfo@gmail.com",
+            },
+            response.json["organization"]["contacts"],
+        )
         ordered_preset_ids = [item["id"] for item in response.json["presets"]]
         presets = {item["id"]: item for item in response.json["presets"]}
-        self.assertEqual(len(presets), 16)
+        self.assertEqual(len(presets), 26)
         self.assertNotIn("navratri-dandiya", presets)
         self.assertEqual(presets["ganesh-utsav"]["event"]["title"], "Ganesh Utsav")
         visarjan = presets["ganpati-visarjan"]
@@ -92,7 +100,14 @@ class AppTests(unittest.TestCase):
         )
         self.assertEqual(
             visarjan["contacts"],
-            [{"type": "Website", "label": "Website", "value": "www.rhtcc.org"}],
+            [
+                {"type": "Website", "label": "Website", "value": "www.rhtcc.org"},
+                {
+                    "type": "Email",
+                    "label": "Email",
+                    "value": "rhtccinfo@gmail.com",
+                },
+            ],
         )
         self.assertEqual(visarjan["callsToAction"], [])
         self.assertEqual(
@@ -103,6 +118,11 @@ class AppTests(unittest.TestCase):
         self.assertEqual(len(presets["radha-ashtami-mahotsava"]["schedule"]), 3)
         garba = presets["raas-garba-dandiya-night"]
         self.assertEqual(garba["occurrence"]["startDate"], "2026-10-24")
+        self.assertEqual(garba["event"]["subtitle"], "with DJ & Special Laser Lights")
+        self.assertEqual(
+            garba["activities"][0],
+            {"title": "DJ Bhatia", "details": "Special DJ lights."},
+        )
         self.assertEqual(
             (garba["occurrence"]["startTime"], garba["occurrence"]["endTime"]),
             ("17:00", "21:00"),
@@ -133,6 +153,7 @@ class AppTests(unittest.TestCase):
         self.assertEqual(
             [item["title"] for item in garba["activities"]],
             [
+                "DJ Bhatia",
                 "Delicious vegetarian food",
                 "Diwali Bazaar",
                 "Photo booth",
@@ -140,9 +161,57 @@ class AppTests(unittest.TestCase):
                 "Dandiya sticks available",
             ],
         )
-        self.assertIn("Best Dress", garba["activities"][3]["details"])
+        self.assertIn("Best Dress", garba["activities"][4]["details"])
         self.assertEqual(garba["eventFeatures"], [])
         self.assertEqual(garba["callsToAction"], [])
+        self.assertIn("Two protected white QR squares are mandatory", garba["visualSubject"])
+        self.assertIn("continuous deep kumkum red or temple jade gutter", garba["visualSubject"])
+        jagran = presets["mata-ka-jagran"]
+        self.assertEqual(jagran["event"]["title"], "Mata Ka Jagran")
+        self.assertEqual(
+            (jagran["occurrence"]["dayLabel"], jagran["occurrence"]["startDate"]),
+            ("Friday", "2026-10-16"),
+        )
+        self.assertEqual(
+            [(item["startTime"], item["title"]) for item in jagran["schedule"]],
+            [
+                ("19:00", "Pooja (Maata Ki Chowki)"),
+                ("19:30", "Aarti & Mahaprasad"),
+                ("20:00", "Jagran Starts"),
+            ],
+        )
+        self.assertEqual(
+            jagran["sponsors"],
+            [
+                {"name": "Sudha Mahajan • Rahul Gupta"},
+                {
+                    "name": "Vinod Seth • Rohit Seth • Sumi Seth • Shagun Seth • "
+                    "Shubh Seth"
+                },
+                {
+                    "name": "Rohit Raj • Manisha Raj • Ishaani Raj • Ishika Raj"
+                },
+                {
+                    "name": "Deepak Bansal • Sugandha Bansal • Ishan Bansal • "
+                    "Ishita Bansal"
+                },
+                {
+                    "name": "Deepak Bansal • Garima Bansal • Dhruv Bansal • "
+                    "Aryan Bansal"
+                },
+            ],
+        )
+        self.assertEqual(jagran["sponsorship"]["heading"], "Sponsored equally by")
+        self.assertIn(
+            "Do not change, merge or omit these program lines",
+            jagran["visualSubject"],
+        )
+        self.assertEqual(jagran["palette"], "kumkum-marigold")
+        self.assertEqual(jagran["layout"], "schedule-first")
+        self.assertIn(
+            "REDMOND HINDU TEMPLE & CULTURAL CENTER as one prominent",
+            jagran["visualSubject"],
+        )
         recurring = {
             preset_id: preset
             for preset_id, preset in presets.items()
@@ -277,50 +346,58 @@ class AppTests(unittest.TestCase):
         self.assertIn("Ashok Vatika", dated_sundarkand["visualSubject"])
         self.assertIn("Lanka Dahan", dated_sundarkand["visualSubject"])
         self.assertGreater(len(dated_sundarkand["visualSubject"]), 240)
-        shrad = presets["shrad-pitra-paksha"]
+        sarva_pitru = presets["sarva-pitru-amavasya"]
         self.assertLess(
             ordered_preset_ids.index("sundarkand-path-september-26"),
-            ordered_preset_ids.index("shrad-pitra-paksha"),
+            ordered_preset_ids.index("sarva-pitru-amavasya"),
         )
         self.assertLess(
             ordered_preset_ids.index("sat-narayan-katha-september-26"),
-            ordered_preset_ids.index("shrad-pitra-paksha"),
+            ordered_preset_ids.index("sarva-pitru-amavasya"),
         )
-        self.assertEqual(shrad["flyerType"], "multi-day")
-        self.assertEqual(shrad["event"]["title"], "Shraddha Pitru Paksha")
-        self.assertEqual(shrad["event"]["subtitle"], "श्राद्ध पितृ पक्ष")
-        self.assertEqual(shrad["sponsorship"]["mode"], "none")
+        self.assertEqual(sarva_pitru["flyerType"], "event")
+        self.assertEqual(sarva_pitru["event"]["title"], "Sarva Pitru Amavasya")
+        self.assertEqual(sarva_pitru["event"]["subtitle"], "सर्वपितृ अमावस्या")
+        self.assertEqual(sarva_pitru["sponsorship"]["mode"], "none")
         self.assertEqual(
-            (shrad["occurrence"]["startDate"], shrad["occurrence"]["endDate"]),
-            ("2026-09-26", "2026-10-10"),
+            (
+                sarva_pitru["occurrence"]["startDate"],
+                sarva_pitru["occurrence"]["startTime"],
+            ),
+            ("2026-10-10", ""),
         )
         self.assertEqual(
-            [(item["date"], item["title"]) for item in shrad["schedule"]],
             [
-                ("", "Tarpan & Shraddha Puja"),
-                ("2026-10-10", "Sarva Pitru Amavasya Tarpan"),
+                (item["date"], item["startTime"], item["title"])
+                for item in sarva_pitru["schedule"]
+            ],
+            [
+                ("2026-10-10", "08:00", "Sarvajanik Tarpan"),
             ],
         )
-        self.assertEqual(len(shrad["highlights"]), 3)
-        self.assertEqual(
-            shrad["callsToAction"],
-            [
-                {
-                    "label": "Schedule Tarpan Puja",
-                    "value": "Call 425-766-3352",
-                    "note": "Advance appointment requested",
-                }
-            ],
+        self.assertEqual(sarva_pitru["dayDetails"], [])
+        self.assertEqual(sarva_pitru["highlights"], [])
+        self.assertEqual(sarva_pitru["callsToAction"], [])
+        self.assertIn("copper lota", sarva_pitru["visualSubject"])
+        self.assertIn("black sesame seeds", sarva_pitru["visualSubject"])
+        self.assertNotIn("pind", sarva_pitru["visualSubject"].casefold())
+        self.assertIn(
+            "do not include a daily program",
+            sarva_pitru["visualSubject"],
         )
-        self.assertIn("copper lota", shrad["visualSubject"])
-        self.assertIn("black sesame seeds", shrad["visualSubject"])
-        self.assertIn("Do not depict", shrad["visualSubject"])
-        self.assertEqual(shrad["layout"], "schedule-first")
+        self.assertIn("upper two-thirds", sarva_pitru["visualSubject"])
+        self.assertIn(
+            "8:00 AM exactly once on the flyer as the only event time",
+            sarva_pitru["visualSubject"],
+        )
+        self.assertIn("all are welcome", sarva_pitru["visualSubject"])
+        self.assertEqual(sarva_pitru["layout"], "hero-top")
         navratri = presets["nav-ratri-pujan"]
         self.assertEqual(navratri["flyerType"], "multi-day")
         self.assertNotIn("sponsorship", navratri)
-        self.assertEqual(navratri["event"]["title"], "Shri Chaitra Navratri Mahotsav")
-        self.assertEqual(navratri["event"]["subtitle"], "श्री चैत्र नवरात्रि महोत्सव")
+        self.assertEqual(navratri["name"], "Shardiya Navratri Mahotsav")
+        self.assertEqual(navratri["event"]["title"], "Shardiya Navratri Mahotsav")
+        self.assertEqual(navratri["event"]["subtitle"], "शारदीय नवरात्रि महोत्सव")
         self.assertEqual(
             (navratri["occurrence"]["startDate"], navratri["occurrence"]["endDate"]),
             ("2026-10-11", "2026-10-19"),
@@ -331,6 +408,7 @@ class AppTests(unittest.TestCase):
                 ("", "18:00", "Puja"),
                 ("", "18:30", "Mata ki Chawki"),
                 ("", "20:00", "Aarti & Mahaprasad"),
+                ("2026-10-16", "19:00", "Mata Ka Jagran"),
                 ("2026-10-18", "19:00", "Kanjak Puja"),
                 ("2026-10-19", "19:00", "Kanjak Puja"),
             ],
@@ -338,23 +416,237 @@ class AppTests(unittest.TestCase):
         self.assertEqual(navratri["dayDetails"], [])
         self.assertEqual(
             [item["section"] for item in navratri["schedule"]],
-            ["Daily Program", "Daily Program", "Daily Program", "Kanjak Puja", "Kanjak Puja"],
+            [
+                "Daily Program",
+                "Daily Program",
+                "Daily Program",
+                "Friday Jagran",
+                "Kanjak Puja",
+                "Kanjak Puja",
+            ],
         )
         self.assertEqual(navratri["footer"], "")
-        self.assertIn("Chaitra month", navratri["visualSubject"])
-        for divine_form in (
-            "Maa Shailaputri",
-            "Maa Brahmacharini",
-            "Maa Chandraghanta",
-            "Maa Kushmanda",
-            "Maa Skandamata",
-            "Maa Katyayani",
-            "Maa Kalaratri",
-            "Maa Mahagauri",
-            "Maa Siddhidatri",
-        ):
-            self.assertIn(divine_form, navratri["visualSubject"])
-        self.assertIn("not as a third program section", navratri["visualSubject"])
+        self.assertIn("exactly one large, radiant and dignified depiction of Maa Durga", navratri["visualSubject"])
+        self.assertIn("seated gracefully on a majestic, naturally proportioned tiger", navratri["visualSubject"])
+        self.assertIn("Do not depict nine separate Devis", navratri["visualSubject"])
+        self.assertIn("Friday, October 16, 2026 at 7:00 PM", navratri["visualSubject"])
+        self.assertNotIn("Maa Kalaratri", navratri["visualSubject"])
+        self.assertIn("Do not add the word Shri or श्री", navratri["visualSubject"])
+        self.assertIn(
+            "REDMOND HINDU TEMPLE & CULTURAL CENTER as one prominent",
+            navratri["visualSubject"],
+        )
+        self.assertIn("70–80% of the usable flyer width", navratri["visualSubject"])
+        navratri_days = [
+            presets[f"navratri-day-{day}-{deity}"]
+            for day, deity in enumerate(
+                (
+                    "shailaputri",
+                    "brahmacharini",
+                    "chandraghanta",
+                    "kushmanda",
+                    "skandamata",
+                    "katyayani",
+                    "kalaratri",
+                    "mahagauri",
+                    "siddhidatri",
+                ),
+                1,
+            )
+        ]
+        self.assertEqual(
+            [item["occurrence"]["startDate"] for item in navratri_days],
+            [f"2026-10-{day:02d}" for day in range(11, 20)],
+        )
+        self.assertEqual(
+            [item["event"]["title"] for item in navratri_days],
+            [
+                "Maa Shailaputri",
+                "Maa Brahmacharini",
+                "Maa Chandraghanta",
+                "Maa Kushmanda",
+                "Maa Skandamata",
+                "Maa Katyayani",
+                "Maa Kalaratri",
+                "Maa Mahagauri",
+                "Maa Siddhidatri",
+            ],
+        )
+        self.assertEqual(
+            [item["palette"] for item in navratri_days],
+            [
+                "navratri-orange",
+                "navratri-white",
+                "navratri-red",
+                "navratri-royal-blue",
+                "navratri-yellow",
+                "navratri-green",
+                "navratri-grey",
+                "navratri-purple",
+                "navratri-peacock-green",
+            ],
+        )
+        self.assertEqual(
+            navratri_days[0]["sponsors"],
+            [
+                {
+                    "name": "Akhand Pratap Singh • Manu Kanwar • Nyra Singh • "
+                    "Rayansh Singh"
+                },
+            ],
+        )
+        self.assertEqual(
+            navratri_days[0]["sponsorship"]["heading"],
+            "Sponsored by",
+        )
+        self.assertEqual(
+            navratri_days[0]["eventFeatures"],
+            [
+                {
+                    "section": "Featured Performance",
+                    "title": "Live devotional music by Let's Jam2Gether",
+                    "details": "Instagram @LETS_JAM2GETHER",
+                }
+            ],
+        )
+        self.assertIn("must not be presented as sponsorship", navratri_days[0]["visualSubject"])
+        self.assertIn(
+            "Do not add a family-name header",
+            navratri_days[0]["visualSubject"],
+        )
+        self.assertEqual(
+            navratri_days[1]["sponsorship"],
+            {"mode": "open", "heading": "Call for sponsors"},
+        )
+        self.assertNotIn(
+            "navratri-day-1-shailaputri-pratap-singh-family",
+            presets,
+        )
+        self.assertNotIn(
+            "navratri-day-1-shailaputri-lets-jam2gether",
+            presets,
+        )
+        self.assertEqual(
+            navratri_days[2]["sponsors"],
+            [
+                {"name": "Shivam Goel • Nikita Khandelwal • Viaan Goel"},
+            ],
+        )
+        self.assertIn(
+            "Do not invent or add a family name",
+            navratri_days[2]["visualSubject"],
+        )
+        self.assertEqual(
+            navratri_days[3]["sponsors"],
+            [{"name": "Anika & Lalit Jaysingh"}],
+        )
+        self.assertEqual(
+            navratri_days[4]["sponsors"],
+            [
+                {
+                    "name": "Tarun Punchi • Surbhi Punchi • Lavyaa Punchi • "
+                    "Gunit Punchi"
+                },
+            ],
+        )
+        self.assertEqual(
+            navratri_days[5]["sponsorship"]["heading"],
+            "Sponsored equally by",
+        )
+        self.assertEqual(
+            navratri_days[5]["sponsors"],
+            [
+                {"name": "Sudha Mahajan • Rahul Gupta"},
+                {
+                    "name": "Vinod Seth • Rohit Seth • Sumi Seth • Shagun Seth • "
+                    "Shubh Seth"
+                },
+                {
+                    "name": "Rohit Raj • Manisha Raj • Ishaani Raj • Ishika Raj"
+                },
+            ],
+        )
+        self.assertIn(
+            "three visually balanced panels",
+            navratri_days[5]["visualSubject"],
+        )
+        self.assertEqual(
+            navratri_days[6]["sponsors"],
+            [{"name": "Shikha Poddar"}],
+        )
+        self.assertIn(
+            "Maa Durga as the single central divine figure",
+            navratri_days[6]["visualSubject"],
+        )
+        self.assertIn(
+            "do not depict Maa Kalaratri's dark form or donkey mount",
+            navratri_days[6]["visualSubject"],
+        )
+        self.assertEqual(
+            navratri_days[7]["sponsors"],
+            [
+                {"name": "Punam Kalra"},
+                {"name": "Harsha Kalra"},
+            ],
+        )
+        self.assertEqual(
+            navratri_days[8]["sponsorship"]["heading"],
+            "Sponsored equally by",
+        )
+        self.assertEqual(
+            navratri_days[8]["sponsors"],
+            [
+                {"name": "Jay Shah • Sonali Shah • Yuvraj Shah"},
+                {
+                    "name": "Somil Uppal • Shefali Uppal • Aarsi Uppal"
+                },
+            ],
+        )
+        self.assertIn(
+            "two equal-width, visually balanced panels",
+            navratri_days[8]["visualSubject"],
+        )
+        self.assertEqual(
+            [profile["footer"] for profile in navratri_days],
+            [
+                "Strength • Stability • Auspicious Beginnings",
+                "Devotion • Discipline • Spiritual Growth",
+                "Courage • Protection • Inner Peace",
+                "Divine Energy • Health • Creation",
+                "Motherly Compassion • Protection • Nurturing Wisdom",
+                "Courage • Dharma • Victory over Injustice",
+                "Fearlessness • Protection • Removal of Negativity",
+                "Purity • Peace • Divine Grace",
+                "Spiritual Attainment • Fulfillment • Completion",
+            ],
+        )
+        for index, profile in enumerate(navratri_days, 1):
+            self.assertEqual(profile["flyerType"], "event")
+            self.assertEqual(
+                profile["sponsorship"]["mode"],
+                "open" if index == 2 else "named",
+            )
+            self.assertIn("Shardiya Navratri", profile["event"]["subtitle"])
+            self.assertNotIn("Chaitra", str(profile))
+            sponsor_names = " ".join(item["name"] for item in profile["sponsors"])
+            self.assertNotRegex(sponsor_names, r"\b(?:Mr|Mrs|Ms)\.")
+            if index == 2:
+                self.assertEqual(profile["sponsors"], [{"name": ""}])
+            self.assertEqual(
+                [(row["startTime"], row["title"]) for row in profile["schedule"][:2]],
+                [("18:00", "Puja"), ("18:30", "Mata ki Chawki")],
+            )
+            self.assertEqual(profile["schedule"][-1]["title"], "Aarti & Mahaprasad")
+            self.assertEqual(profile["schedule"][-1]["startTime"], "20:00")
+            self.assertIn(profile["event"]["title"], profile["visualSubject"])
+            self.assertIn(f"Day {index}", profile["visualSubject"])
+        for profile in navratri_days[:7]:
+            self.assertNotIn("Kanjak Puja", [row["title"] for row in profile["schedule"]])
+        for profile in navratri_days[7:]:
+            self.assertIn(
+                ("19:00", "Kanjak Puja"),
+                [(row["startTime"], row["title"]) for row in profile["schedule"]],
+            )
         dussehra = presets["vijayadashami-dussehra"]
         self.assertEqual(dussehra["event"]["title"], "Vijayadashami / Dussehra")
         self.assertEqual(dussehra["event"]["subtitle"], "विजयादशमी / दशहरा")
@@ -388,23 +680,36 @@ class AppTests(unittest.TestCase):
                 "Chandra Darshan & Arghya / चंद्र दर्शन एवं अर्घ्य",
             ],
         )
+        self.assertEqual(
+            karwa_chauth["registration"],
+            {
+                "enabled": True,
+                "heading": "Book your spot",
+                "url": "https://forms.gle/L2atxLrQqc2JRT2L9",
+                "details": "Scan the QR code to book your spot for the Samuhik Karwa Chauth Puja.",
+            },
+        )
+        self.assertEqual(karwa_chauth["registrationFees"], [])
         self.assertEqual(karwa_chauth["sponsorship"]["mode"], "none")
         self.assertEqual(
             karwa_chauth["contacts"],
             [
                 {"type": "Phone", "label": "Phone", "value": "425-766-3352"},
                 {"type": "Website", "label": "Website", "value": "www.rhtcc.org"},
+                {
+                    "type": "Email",
+                    "label": "Email",
+                    "value": "rhtccinfo@gmail.com",
+                },
             ],
         )
-        self.assertEqual(
-            karwa_chauth["callsToAction"],
-            [{"label": "Registration", "value": "Opening soon", "note": ""}],
-        )
-        self.assertIn("seated in a clear circle", karwa_chauth["visualSubject"])
-        self.assertIn("passing or rotating", karwa_chauth["visualSubject"])
-        self.assertIn("vary ages, skin tones, facial features, body types", karwa_chauth["visualSubject"])
-        self.assertIn("Do not duplicate faces, poses, outfits, or ornaments", karwa_chauth["visualSubject"])
-        self.assertIn("decorated earthen karwa pot", karwa_chauth["visualSubject"])
+        self.assertEqual(karwa_chauth["callsToAction"], [])
+        self.assertIn("simple, refined Karwa Chauth invitation", karwa_chauth["visualSubject"])
+        self.assertIn("one calm hero illustration only", karwa_chauth["visualSubject"])
+        self.assertIn("Do not show a crowd", karwa_chauth["visualSubject"])
+        self.assertIn("one protected white QR square", karwa_chauth["visualSubject"])
+        self.assertIn("Do not include any sponsorship call", karwa_chauth["visualSubject"])
+        self.assertEqual(karwa_chauth["palette"], "sandalwood")
         self.assertEqual(karwa_chauth["layout"], "hero-top")
         self.assertIn("diwali-mahotsav", presets)
 
@@ -474,6 +779,32 @@ class AppTests(unittest.TestCase):
             f"/generated-flyers/{prompt_hash}/upon-request-satnarayan-katha-saffron-sunrise-schedule-first.png",
         )
 
+    @patch("app.generate_flyer")
+    def test_fresh_generation_bypasses_matching_cache(self, generate_artwork):
+        prompt_hash = "d" * 64
+        generate_artwork.return_value = {
+            "imageDataUrl": "data:image/png;base64,aW1hZ2U=",
+            "promptHash": prompt_hash,
+            "model": "test-model",
+            "quality": "high",
+        }
+
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-secret"}):
+            response = self.client.post(
+                "/api/generate-flyer?fresh=1",
+                json={
+                    "content": {
+                        "event": {"title": "Fresh flyer"},
+                        "occurrence": {"startDate": "2026-10-24"},
+                    },
+                    "palette": "kumkum-marigold",
+                    "layout": "schedule-first",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(generate_artwork.call_args.kwargs["force"])
+
     def test_generated_flyer_is_served_from_cache(self):
         prompt_hash = "b" * 64
         with tempfile.TemporaryDirectory() as directory:
@@ -532,6 +863,31 @@ class AppTests(unittest.TestCase):
         self.assertEqual(result.headers["Retry-After"], "45")
         self.assertEqual(result.json["retryAfterSeconds"], 45)
         self.assertEqual(result.json["error"], "OpenAI's image rate limit was reached.")
+        self.assertEqual(result.json["errorCode"], "rate_limit_exceeded")
+        self.assertTrue(result.json["retryable"])
+
+    @patch("app.generate_flyer")
+    def test_generate_reports_exhausted_api_quota(self, generate_artwork):
+        request = httpx2.Request("POST", "https://api.openai.com/v1/images/edits")
+        response = httpx2.Response(429, request=request)
+        generate_artwork.side_effect = RateLimitError(
+            "Quota exceeded",
+            response=response,
+            body={
+                "error": {
+                    "message": "You exceeded your current quota.",
+                    "code": "insufficient_quota",
+                }
+            },
+        )
+
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-secret"}):
+            result = self.client.post("/api/generate-flyer", json={})
+
+        self.assertEqual(result.status_code, 429)
+        self.assertEqual(result.json["errorCode"], "insufficient_quota")
+        self.assertFalse(result.json["retryable"])
+        self.assertIn("credit balance", result.json["error"])
 
 
 if __name__ == "__main__":

@@ -40,8 +40,12 @@ with quality fixed to `high`.
    **Raas Garba & Dandiya Night with DJ**,
    **Diwali Mahotsav**, **Maha Shivaratri**, **Holi Celebration**,
    **Radha Ashtami Mahotsava**, **Weekly Sundarkand Paath**,
-   **Sat-Narayan Katha**, and **Sundarkand Path**, plus multi-day
-   **Shraddha Pitru Paksha** and **Nav-ratri Pujan** programs.
+   **Sat-Narayan Katha**, **Sundarkand Path**, and a minimal
+   **Sarva Pitru Amavasya** Tarpan invitation, plus the multi-day
+   **Nav-ratri Pujan** program. Nine individual
+   **Shardiya Navratri day** profiles provide the date, Navdurga form, significance,
+   deity-specific artwork direction, daily program, special Kanjak Puja when
+   applicable, and an editable sponsor list.
    Each preset supplies the event copy, date or recurrence, schedule, artwork
    direction, palette, layout, and footer. Dated presets are listed
    chronologically with an ISO date or date range before the preset name.
@@ -60,10 +64,14 @@ with quality fixed to `high`.
    Multi-day presets can also include day-by-day rows for a divine form,
    spiritual significance, and important observance without affecting other
    flyer types.
-3. Keep the defaults or choose from eight role-balanced palettes, then adjust the
-   **Layout**, 4:5 canvas size, and **Assets** tabs. Each palette assigns dominant,
-   supporting, text, and accent colors rather than supplying an unordered color
-   list. Generate directly at 1088×1360 or 2112×2640. These are exact 4:5
+3. Keep the defaults or choose from eight warm, temple-appropriate general palettes:
+   maroon, saffron, orange, yellow, red, lotus rose, kumkum-marigold, and
+   sandalwood. Then adjust the **Layout**, 4:5 canvas size, and **Assets** tabs.
+   Each palette assigns dominant, supporting, text, and accent colors rather than
+   supplying an unordered color list. Preset-only ceremonial colors remain
+   available when required—for example, the fixed 2026 Navratri day colors—but
+   are excluded from normal palette selection and randomized galleries. Generate
+   directly at 1088×1360 or 2112×2640. These are exact 4:5
    dimensions accepted by the image API; generated artwork is never cropped.
 4. Inspect the canonical prompt and its stable fingerprint in the **Prompt** tab.
 5. Use **Generate one** for the current palette and layout, or **Generate 6 samples**
@@ -75,10 +83,18 @@ with quality fixed to `high`.
    filename, such as
    `2026-09-14-ganesh-chaturthi-maroon-gold-balanced.png`, including when using
    the browser's **Save image as** action. Flyers without a date use `undated`.
+7. If the saved result for the exact current prompt is not satisfactory, use
+   **Regenerate fresh**. It bypasses the matching cache entry, makes one new paid
+   image request, and atomically replaces the cached PNG only after generation and
+   QR verification succeed. A failed fresh generation leaves the prior flyer intact.
 
 Each preset is a standalone JSON file in `data/presets/`. Add another JSON file
 there to make a new option appear in the dropdown. Shared organization, venue,
-contact, and sponsorship defaults live in `data/flyer-catalog.json`.
+contact, and sponsorship defaults live in `data/flyer-catalog.json`. The shared
+contact block includes the temple website and `rhtccinfo@gmail.com`. Generated
+flyers render only supplied copy: decorative filler slogans and side text are
+prohibited, while up to two short devotional phrases may be used when explicitly
+provided by the preset.
 
 The sections are predefined to keep setup practical. The organizer starts with the
 Redmond Hindu Temple & Culture Center name and website logo. Additional rows are
@@ -136,7 +152,31 @@ result by prompt fingerprint, so repeating identical inputs returns the identica
 saved flyer without another image-generation request. Draft text autosaves in the
 current browser; use **Clear saved edits** to discard those browser modifications
 and reload the selected preset. Generated images remain server-side in
-`.generated_cache/` and are not removed by that button.
+`.generated_cache/` and are not removed by that button. Use **Regenerate fresh** to
+bypass and safely replace only the generated flyer matching the current prompt.
+
+Generate one flyer for each of the nine dated Navratri day presets sequentially:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\generate_navratri_batch.py
+```
+
+The batch uses each preset's fixed day palette and named sponsors, reuses matching
+cached images, waits and retries temporary image rate limits, and exports completed
+PNGs to `generated-flyers/navratri-2026/`. Rerun the same command to resume without
+regenerating exported days.
+
+Create one family-specific Mata Ka Jagran flyer for each named sponsor group from
+the approved master artwork:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\generate_jagran_family_variants.py
+```
+
+This offline command keeps the approved flyer artwork unchanged and replaces only
+the sponsor panel. It updates the shared-sponsor flyer and exports one PNG per
+sponsor group to
+`generated-flyers/mata-ka-jagran/family-variants/` without calling an image API.
 
 ## Tests
 

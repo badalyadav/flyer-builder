@@ -1,0 +1,62 @@
+{
+  "id": "navratri-day-4-kushmanda",
+  "name": "Navratri Day 4 — Maa Kushmanda",
+  "description": "The fourth Shardiya Navratri evening, honoring Maa Kushmanda as the radiant source of creation.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Kushmanda",
+    "subtitle": "माँ कूष्मांडा • Shardiya Navratri Day 4",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Celebrate the radiant Mother whose divine smile is associated with the birth of the cosmos, vitality and creative energy."
+  },
+  "occurrence": {
+    "dayLabel": "Wednesday",
+    "startDate": "2026-10-14",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Kushmanda",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored by"
+  },
+  "sponsors": [
+    {
+      "name": "Anika & Lalit Jaysingh"
+    }
+  ],
+  "footer": "Divine Energy • Health • Creation",
+  "visualSubject": "Create a radiant devotional portrait of Maa Kushmanda as the single central divine figure, seated regally on a lion and shown with her traditional eight arms bearing sacred attributes including a lotus, kamandalu, bow, arrow, chakra, gada and japamala. Let her gentle smile illuminate a dark cosmic background into a warm golden universe, with a subtle sun mandala, emerging stars and lotus forms symbolizing the awakening of creation. Include marigold garlands, mango leaves, red hibiscus, a sacred kalash and glowing diyas to keep the cosmic imagery grounded in Navratri worship. Her presence should convey life-giving warmth, health, vitality and creative energy. Keep the iconography traditional, elegant and culturally respectful; do not add other goddesses or duplicate divine figures. Royal blue is the recognized 2026 Day 4 Navratri color: make saturated royal blue the dominant visual tone in her attire, cosmic field and major structural forms, illuminated by solar gold and lamp-lit ivory. Preserve generous high-contrast space for her name, Day 4, Wednesday, October 14, 2026, the three-item evening program and a Sponsored by section naming Anika & Lalit Jaysingh.",
+  "palette": "navratri-royal-blue",
+  "layout": "centered"
+}

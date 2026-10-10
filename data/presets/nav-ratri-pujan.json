@@ -1,11 +1,11 @@
 {
   "id": "nav-ratri-pujan",
-  "name": "Shri Chaitra Navratri Mahotsav",
-  "description": "A nine-day Chaitra Navratri celebration with Navdurga forms, daily significance, observances, and Kanya Pujan.",
+  "name": "Shardiya Navratri Mahotsav",
+  "description": "A nine-day Shardiya Navratri celebration with daily worship, Friday Mata Ka Jagran, and Kanjak Puja.",
   "flyerType": "multi-day",
   "event": {
-    "title": "Shri Chaitra Navratri Mahotsav",
-    "subtitle": "श्री चैत्र नवरात्रि महोत्सव",
+    "title": "Shardiya Navratri Mahotsav",
+    "subtitle": "शारदीय नवरात्रि महोत्सव",
     "category": "Multi-day devotional celebration",
     "description": "Celebrate nine divine nights of devotion, spiritual renewal, and the worship of Maa Durga."
   },
@@ -46,6 +46,15 @@
       "description": ""
     },
     {
+      "date": "2026-10-16",
+      "startTime": "19:00",
+      "endTime": "",
+      "title": "Mata Ka Jagran",
+      "section": "Friday Jagran",
+      "devotion": "Maa Durga",
+      "description": "Special Friday devotional Jagran"
+    },
+    {
       "date": "2026-10-18",
       "startTime": "19:00",
       "endTime": "",
@@ -66,7 +75,7 @@
   ],
   "dayDetails": [],
   "footer": "",
-  "visualSubject": "Create an elegant Chaitra Navratri devotional composition that depicts all nine forms of Navdurga as nine graceful, reverent miniature portraits arranged in a balanced 3-by-3 sacred temple-arch or lotus-petal framework. Give every form a distinct divine presence while keeping the overall artwork harmonious rather than collage-like. Integrate one concise caption beneath each portrait using exactly these name-and-significance pairs: Maa Shailaputri — Strength, stability and auspicious beginnings; Maa Brahmacharini — Devotion, discipline and spiritual growth; Maa Chandraghanta — Courage, protection and inner peace; Maa Kushmanda — Divine energy, health and creation; Maa Skandamata — Motherly compassion and protection; Maa Katyayani — Courage and victory over injustice; Maa Kalaratri — Removal of fear and negative forces; Maa Mahagauri — Purity, peace and divine grace; Maa Siddhidatri — Wisdom, fulfillment and spiritual blessings. Treat these captions as an integrated part of the devotional artwork, not as a third program section or a day-by-day observance table. Evoke the sacred Chaitra month and the arrival of spring through fresh mango leaves and blossoms, blooming palash flowers, tender green foliage, a clear luminous spring sky, marigold garlands, a traditional kalash with coconut, and a glowing akhand jyot. Use warm ivory, kumkum red, marigold orange, fresh leaf green, and restrained antique gold. Preserve generous negative space and two clean, high-contrast text panels titled Daily Program and Kanjak Puja so all event information remains readable on a phone.",
+  "visualSubject": "Create an elegant Shardiya Navratri announcement inspired by a refined traditional temple invitation. Feature exactly one large, radiant and dignified depiction of Maa Durga as the sole divine figure. Show her seated gracefully on a majestic, naturally proportioned tiger, wearing richly embroidered deep-red attire and a golden crown, with a compassionate expression, luminous halo and traditional multiple arms holding sacred attributes such as trident, sword, discus, conch, lotus and bow; include blessing and protection gestures. Keep Maa Durga and the tiger as the clear hero artwork in the upper half, similar to a classic devotional greeting card. Do not depict nine separate Devis, a Navdurga grid, miniature deity cards, repeated Goddess figures, a collage, or any other deity. Frame the composition with warm ivory space, a restrained antique-gold border, marigold garlands, mango leaves, red hibiscus, a traditional kalash with coconut, temple bells and glowing diyas. Use deep kumkum red, warm ivory, marigold orange and antique gold with excellent text contrast. Place REDMOND HINDU TEMPLE & CULTURAL CENTER as one prominent, high-contrast organizer header across the top, centered and spanning approximately 70–80% of the usable flyer width. Use large bold display lettering at least half the visual height of the main English event-title lettering; it must be immediately readable on a phone and must not be split into a small sidebar, tucked beside the logo, or treated as minor caption text. Keep the official logo compact and separate so it does not reduce the organizer-name size. Preserve strong hierarchy for Shardiya Navratri Mahotsav as the primary event headline, the Hindi subtitle शारदीय नवरात्रि महोत्सव, October 11–19, 2026, and the temple venue. Do not add the word Shri or श्री before either title. In the lower half, create three distinct, compact, high-contrast program panels: Daily Program with 6:00 PM Puja, 6:30 PM Mata ki Chawki, and 8:00 PM Aarti & Mahaprasad; Friday Mata Ka Jagran with Friday, October 16, 2026 at 7:00 PM; and Kanjak Puja with Sunday, October 18 and Monday, October 19 at 7:00 PM. Keep the Friday Jagran separate from the daily schedule and do not omit either Kanjak Puja date. Retain a compact sponsor call and protected QR area without competing with Maa Durga. Keep all dates, times and program labels readable on a phone; reduce ornament before shrinking essential text.",
   "palette": "kumkum-marigold",
   "layout": "schedule-first"
 }

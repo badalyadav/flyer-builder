@@ -51,6 +51,11 @@
       "type": "Website",
       "label": "Website",
       "value": "www.rhtcc.org"
+    },
+    {
+      "type": "Email",
+      "label": "Email",
+      "value": "rhtccinfo@gmail.com"
     }
   ],
   "footer": "प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥",

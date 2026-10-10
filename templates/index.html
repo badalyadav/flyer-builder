@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=13">
-  <script defer src="{{ url_for('static', filename='app.js') }}?v=35"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=40"></script>
 </head>
 <body>
   <header class="topbar">
@@ -312,6 +312,7 @@
         </div>
         <div class="generation-actions">
           <button id="generateButton" class="button secondary" type="button">Generate one</button>
+          <button id="regenerateButton" class="button secondary" type="button" disabled>Regenerate fresh</button>
           <button id="generateGalleryButton" class="button generate" type="button">Generate 6 samples</button>
         </div>
         <p id="generateStatus" class="generation-status" role="status">4:5 · 1088 × 1360 · High quality · PNG</p>

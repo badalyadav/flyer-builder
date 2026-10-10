@@ -31,6 +31,7 @@ app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
 CACHE_DIR = Path(__file__).resolve().parent / ".generated_cache"
 PROMPT_HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
 DOWNLOAD_NAME_PATTERN = re.compile(r"[\w-]{1,180}")
+NON_RETRYABLE_QUOTA_CODES = {"billing_hard_limit_reached", "insufficient_quota"}
 
 
 def _filename_part(value: object, fallback: str) -> str:
@@ -128,7 +129,12 @@ def generate():
         return jsonify(error="Add OPENAI_API_KEY to .env and restart Flyer Studio."), 503
     try:
         payload = request.get_json(silent=False)
-        result = generate_flyer(payload, OpenAI(), CACHE_DIR)
+        result = generate_flyer(
+            payload,
+            OpenAI(),
+            CACHE_DIR,
+            force=request.args.get("fresh") == "1",
+        )
         result["imageUrl"] = url_for(
             "generated_flyer",
             prompt_hash=result["promptHash"],
@@ -142,6 +148,18 @@ def generate():
         return jsonify(error=f"OpenAI rejected the image request: {error.message}"), 400
     except RateLimitError as error:
         app.logger.exception("OpenAI image rate limit reached")
+        error_details = error.body.get("error", {}) if isinstance(error.body, dict) else {}
+        error_code = error_details.get("code") or error.code
+        if error_code in NON_RETRYABLE_QUOTA_CODES:
+            return jsonify(
+                error=(
+                    "OpenAI API quota is unavailable. Check the API project's credit balance, "
+                    "billing setup, and spending limit; waiting or replacing the key with one "
+                    "from the same project will not resolve this."
+                ),
+                errorCode=error_code,
+                retryable=False,
+            ), 429
         retry_after = 60
         if error.response is not None:
             raw_retry_after = error.response.headers.get("retry-after")
@@ -149,7 +167,9 @@ def generate():
                 retry_after = min(max(int(raw_retry_after), 1), 120)
         response = jsonify(
             error="OpenAI's image rate limit was reached.",
+            errorCode=error_code or "rate_limit_exceeded",
             retryAfterSeconds=retry_after,
+            retryable=True,
         )
         response.headers["Retry-After"] = str(retry_after)
         return response, 429

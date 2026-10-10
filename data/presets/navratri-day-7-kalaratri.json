@@ -1,0 +1,62 @@
+{
+  "id": "navratri-day-7-kalaratri",
+  "name": "Navratri Day 7 — Maa Kalaratri",
+  "description": "The seventh Shardiya Navratri evening, honoring Maa Kalaratri as the remover of fear and negativity.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Kalaratri",
+    "subtitle": "माँ कालरात्रि • Shardiya Navratri Day 7",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Honor the fierce yet auspicious protector whose divine power removes fear, darkness and negative forces."
+  },
+  "occurrence": {
+    "dayLabel": "Saturday",
+    "startDate": "2026-10-17",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Kalaratri",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored by"
+  },
+  "sponsors": [
+    {
+      "name": "Shikha Poddar"
+    }
+  ],
+  "footer": "Fearlessness • Protection • Removal of Negativity",
+  "visualSubject": "Create a powerful, dignified and auspicious devotional portrait of Maa Durga as the single central divine figure for this Maa Kalaratri evening. Depict Maa Durga seated gracefully upon a majestic lion, wearing a red sari with ornate gold details and a radiant golden crown. Show her traditional multiple arms carrying sacred attributes such as a trident, lotus, conch and discus, with one hand raised in protection and blessing. Surround her with a deep night in which a protective golden aura and rows of diyas drive back dissolving smoke-like shadows. Her expression must be compassionate and fearless; communicate divine strength, protection and the removal of fear and negative forces. Add a starry sky, temple bells, red hibiscus, marigold garlands and restrained flame-gold accents. Keep the imagery non-graphic, sacred and culturally respectful; do not depict Maa Kalaratri's dark form or donkey mount, and do not add demons, other goddesses or duplicate divine figures. Grey is the recognized 2026 Day 7 Navratri color: make dignified silver-grey the dominant visual tone in the night atmosphere and major ornamental forms, using charcoal and warm ivory for contrast with Maa Durga's vermilion attire and flame gold as sacred accents. Preserve generous high-contrast space for the event name Maa Kalaratri, Day 7, Saturday, October 17, 2026, the three-item evening program and a Sponsored by section naming Shikha Poddar. Do not include a QR code, barcode, scan box or QR-like decorative pattern anywhere on the flyer.",
+  "palette": "navratri-grey",
+  "layout": "hero-top"
+}

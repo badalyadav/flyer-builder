@@ -1,0 +1,44 @@
+{
+  "id": "sarva-pitru-amavasya",
+  "name": "Sarva Pitru Amavasya",
+  "description": "A minimal invitation for the community to perform Tarpan on Sarva Pitru Amavasya.",
+  "flyerType": "event",
+  "event": {
+    "title": "Sarva Pitru Amavasya",
+    "subtitle": "सर्वपितृ अमावस्या",
+    "category": "A day to remember, a prayer to honor",
+    "description": "Join us in sacred remembrance of our ancestors. All are welcome to perform Tarpan."
+  },
+  "occurrence": {
+    "dayLabel": "Saturday",
+    "startDate": "2026-10-10",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "2026-10-10",
+      "startTime": "08:00",
+      "endTime": "",
+      "title": "Sarvajanik Tarpan",
+      "section": "",
+      "devotion": "In sacred remembrance of our ancestors",
+      "description": "Open to all"
+    }
+  ],
+  "dayDetails": [],
+  "highlights": [],
+  "sponsorship": {
+    "mode": "none",
+    "heading": "Sponsored by",
+    "phone": "",
+    "qrUrl": ""
+  },
+  "callsToAction": [],
+  "footer": "All are welcome",
+  "visualSubject": "Create a serene, dignified Sarva Pitru Amavasya invitation inspired by a refined traditional watercolor poster. Use a spacious vertical composition with approximately the upper two-thirds devoted to peaceful ritual artwork and the lower third reserved for a clean, highly legible information panel. Show symbolic Tarpan elements on clean sandstone temple steps beside calm water at warm sunrise: a polished copper lota, a brass thali, neatly arranged darbha or kusha grass, black sesame seeds, simple white flowers, a small brass spoon, and one softly glowing diya. Include subtle distant temple silhouettes and restrained traditional ornament, with the official temple logo compactly placed near the top. The mood must feel reverent, comforting, and contemplative, never festive, gloomy, or funerary. Do not depict portraits or faces of departed people, cremation imagery, crows, priests performing a ritual, crowds, deity collages, rice-ball offerings, or any unlisted ritual. Keep the flyer minimal: do not include a daily program, date range, calendar, multiple schedule rows, sponsorship block, registration details, or invented copy. Give clear hierarchy to the exact event title, short remembrance message, Saturday, October 10, 2026, Sarvajanik Tarpan, venue, and the invitation that all are welcome. Display the schedule's 8:00 AM exactly once on the flyer as the only event time. Use large phone-readable typography, generous breathing room, a warm cream information panel, dark temple-jade headings, sandalwood body text, and restrained terracotta and antique-gold accents.",
+  "palette": "sandalwood",
+  "layout": "hero-top"
+}

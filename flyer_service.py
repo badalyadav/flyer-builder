@@ -68,6 +68,51 @@ PALETTE_DIRECTIONS = {
         "borders, and structural panels, leaf green only as a supporting botanical tone, and antique gold "
         "sparingly for sacred ornament and highlights"
     ),
+    "navratri-orange": (
+        "use a disciplined 60/30/10 hierarchy with the recognized 2026 Day 1 Navratri color, vivid orange, as the unmistakable dominant tone across "
+        "the Goddess's attire, major artwork forms, and structural panels; balance it with warm ivory, use deep "
+        "vermilion for highly readable text, and reserve antique gold for sacred highlights"
+    ),
+    "navratri-white": (
+        "use a disciplined 60/30/10 hierarchy with the recognized 2026 Day 2 Navratri color, luminous white, as the unmistakable dominant tone across "
+        "the Goddess's attire, open background, flowers, and major artwork forms; use charcoal-brown text and "
+        "warm pearl-grey borders for contrast, with antique gold only for sacred highlights"
+    ),
+    "navratri-red": (
+        "use a disciplined 60/30/10 hierarchy with the recognized 2026 Day 3 Navratri color, auspicious red, as the unmistakable dominant tone across "
+        "the Goddess's attire, major artwork forms, and structural panels; balance it with warm ivory, keep body "
+        "text highly legible, and reserve antique gold for sacred highlights"
+    ),
+    "navratri-royal-blue": (
+        "use a disciplined 60/30/10 hierarchy with the recognized 2026 Day 4 Navratri color, saturated royal blue, as the unmistakable dominant tone "
+        "across the Goddess's attire, cosmic field, and structural panels; balance it with lamp-lit ivory and "
+        "use antique gold sparingly for stars, borders, and sacred highlights"
+    ),
+    "navratri-yellow": (
+        "use a disciplined 60/30/10 hierarchy with the recognized 2026 Day 5 Navratri color, radiant yellow, as the unmistakable dominant tone across "
+        "the Goddess's attire, lotus light, flowers, and major artwork forms; use deep ochre-brown for readable "
+        "text, warm ivory for breathing space, and restrained orange and gold for accents"
+    ),
+    "navratri-green": (
+        "use a disciplined 60/30/10 hierarchy with the recognized 2026 Day 6 Navratri color, rich devotional green, as the unmistakable dominant tone "
+        "across the Goddess's attire, foliage, and structural panels; balance it with warm ivory, use a deeper "
+        "forest green for readable text, and reserve antique gold for sacred highlights"
+    ),
+    "navratri-grey": (
+        "use a disciplined 60/30/10 hierarchy with the recognized 2026 Day 7 Navratri color, dignified silver-grey, as the unmistakable dominant tone "
+        "across the Goddess's attire, night atmosphere, and major artwork forms; create clear contrast with warm "
+        "ivory and charcoal, and use vermilion and flame gold only as restrained sacred accents"
+    ),
+    "navratri-purple": (
+        "use a disciplined 60/30/10 hierarchy with the recognized 2026 Day 8 Navratri color, rich ceremonial purple, as the unmistakable dominant tone "
+        "across the Goddess's attire, lotus forms, and structural panels; balance it with warm ivory and soft "
+        "lilac, keeping antique gold restrained to sacred ornament and highlights"
+    ),
+    "navratri-peacock-green": (
+        "use a disciplined 60/30/10 hierarchy with the recognized 2026 Day 9 Navratri color, luminous peacock green, as the unmistakable dominant tone "
+        "across the Goddess's attire, lotus mandala, and structural panels; balance it with warm ivory and deep "
+        "teal, keeping antique gold restrained to sacred ornament and completion motifs"
+    ),
 }
 
 LAYOUT_DIRECTIONS = {
@@ -87,6 +132,15 @@ TEMPLATE_BACKGROUNDS = {
     "evening-aarti": "#22264B",
     "kumkum-marigold": "#9E2635",
     "temple-jade": "#185B4B",
+    "navratri-orange": "#8B2E16",
+    "navratri-white": "#6B6258",
+    "navratri-red": "#8D1825",
+    "navratri-royal-blue": "#183E8F",
+    "navratri-yellow": "#7A4E00",
+    "navratri-green": "#24652A",
+    "navratri-grey": "#5F6368",
+    "navratri-purple": "#6A2C91",
+    "navratri-peacock-green": "#006D67",
 }
 
 FLYER_TYPE_DIRECTIONS = {
@@ -216,7 +270,7 @@ def _validate_schedule(value: Any, *, required: bool) -> list[dict[str, str]]:
 
 def _validate_day_details(value: Any) -> list[dict[str, str]]:
     rows = []
-    for index, item in enumerate(_list(value, "Day-by-day details", 12), 1):
+    for index, item in enumerate(_list(value, "Day-by-day details", 16), 1):
         item = _object(item, f"Day-by-day detail {index}")
         rows.append(
             {
@@ -613,19 +667,29 @@ def build_prompt(request: FlyerRequest) -> str:
         )
     qr_specs = _qr_specs(request)
     if qr_specs:
+        slot_count = len(qr_specs)
+        slot_description = (
+            "exactly 1 pure-white square QR slot is"
+            if slot_count == 1
+            else f"exactly {slot_count} pure-white square QR slots are"
+        )
         protected_codes = "; ".join(
             f"{index}: {label.replace('-', ' ')}"
             for index, (label, _) in enumerate(qr_specs, 1)
         )
         registration_direction = (
-            "Pure-white square QR slots are already embedded and protected near the bottom of the supplied canvas. "
+            f"NON-NEGOTIABLE QR-SLOT REQUIREMENT: {slot_description} already "
+            "embedded and protected near the bottom of the supplied canvas, and every one must remain separately "
+            "detectable in the finished flyer. Returning fewer protected white squares invalidates the artwork. "
             f"From left to right when multiple slots are present, they are {protected_codes}. "
             "The server will replace each white slot with an exact QR code after artwork generation. Compose a "
             "visually integrated matching call-to-action around each protected slot, with its supplied "
-            "heading and details close enough that the association is unmistakable. Preserve comfortable white space "
-            "around every slot. Keep each protected slot pure white and unchanged. Do not draw, replace, move, resize, "
-            "cover, duplicate, label, or write inside a protected slot, and do not create any QR code, QR-like pattern, "
-            "finder squares, scan box, or additional placeholder square anywhere in the artwork. "
+            "heading and details close enough that the association is unmistakable. Keep each protected slot pure "
+            "white, square, unchanged, and visually isolated on all four sides by a continuous non-white colored "
+            "gutter. Never connect or blend a protected slot into a white or near-white panel, card, background, "
+            "margin, border, glow, or other light region. Do not draw, replace, move, resize, cover, duplicate, label, "
+            "or write inside a protected slot, and do not create any QR code, QR-like pattern, finder squares, scan "
+            "box, or additional placeholder square anywhere in the artwork. "
         )
     logo_direction = (
         "Use the supplied official logo exactly once as an unchanged, high-fidelity visual asset. "
@@ -641,7 +705,11 @@ def build_prompt(request: FlyerRequest) -> str:
         "Create a clean portrait Indian cultural event flyer.\n"
         "Render only the event text below and any exact artwork captions explicitly requested in the Subject; "
         "bracketed group names are layout instructions, not visible copy. "
-        "Preserve the wording and do not add or repeat text.\n\n"
+        "Preserve the wording and do not add or repeat text. Do not invent decorative filler copy, side slogans, "
+        "mottos, inspirational fragments, cultural taglines, blessings, chants, or untranslated phrases merely to "
+        "fill empty space. Leave decorative side areas text-free. If the supplied visible copy or Subject explicitly "
+        "requests short devotional phrases, show no more than two such phrases and render each exactly once; "
+        "otherwise add none.\n\n"
         "VISIBLE COPY:\n"
         f"{_format_content(request.content, request.flyer_type)}\n\n"
         f"STYLE:\nPalette: {PALETTE_DIRECTIONS[request.palette]}.{category_direction}\n"
@@ -869,14 +937,20 @@ def _composite_and_verify_qr_template(image_bytes: bytes, request: FlyerRequest)
     return output.getvalue()
 
 
-def generate_flyer(payload: Any, client: OpenAI, cache_dir: Path) -> dict[str, Any]:
+def generate_flyer(
+    payload: Any,
+    client: OpenAI,
+    cache_dir: Path,
+    *,
+    force: bool = False,
+) -> dict[str, Any]:
     request = validate_request(payload)
     compiled = compile_prompt(payload)
     qr_specs = _qr_specs(request)
     requested_size = "x".join(str(value) for value in OUTPUT_SIZES[request.output_size])
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache_path = cache_dir / f"{compiled['promptHash']}.png"
-    cached = cache_path.is_file()
+    cached = cache_path.is_file() and not force
     if cached:
         image_data = base64.b64encode(cache_path.read_bytes()).decode("ascii")
     else:

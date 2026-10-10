@@ -1,5 +1,5 @@
 {
-  "version": 21,
+  "version": 34,
   "defaultPresetId": "ganesh-utsav",
   "organization": {
     "organizers": [
@@ -23,6 +23,11 @@
         "type": "Website",
         "label": "Website",
         "value": "www.rhtcc.org"
+      },
+      {
+        "type": "Email",
+        "label": "Email",
+        "value": "rhtccinfo@gmail.com"
       }
     ],
     "sponsorship": {

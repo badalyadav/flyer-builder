@@ -1,0 +1,74 @@
+{
+  "id": "navratri-day-9-siddhidatri",
+  "name": "Navratri Day 9 — Maa Siddhidatri",
+  "description": "The ninth Shardiya Navratri evening, honoring Maa Siddhidatri with a special Kanjak Puja.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Siddhidatri",
+    "subtitle": "माँ सिद्धिदात्री • Shardiya Navratri Day 9",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Complete the Navdurga journey with the bestower of siddhis, representing spiritual attainment, fulfillment and completion."
+  },
+  "occurrence": {
+    "dayLabel": "Monday",
+    "startDate": "2026-10-19",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Siddhidatri",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:00",
+      "endTime": "",
+      "title": "Kanjak Puja",
+      "section": "Special Observance",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored equally by"
+  },
+  "sponsors": [
+    {
+      "name": "Jay Shah • Sonali Shah • Yuvraj Shah"
+    },
+    {
+      "name": "Somil Uppal • Shefali Uppal • Aarsi Uppal"
+    }
+  ],
+  "footer": "Spiritual Attainment • Fulfillment • Completion",
+  "visualSubject": "Create a transcendent yet welcoming devotional portrait of Maa Siddhidatri as the single central divine figure, seated upon a fully opened lotus. Show her traditional four arms holding a discus, conch, mace and lotus, with a serene compassionate expression and a radiant mandala of nine subtle lotus petals behind her to symbolize completion of the Navdurga journey. Suggest the granting of siddhis and spiritual attainments through streams of soft golden light blessing meditating devotees shown only as small respectful silhouettes in the distance. Add blooming lotuses, marigold garlands, mango-leaf torans, a sacred kalash and a ceremonial circle of glowing diyas. Keep the iconography traditional, elegant and culturally respectful; do not add other goddesses or duplicate divine figures. Include a small respectful Kanjak Puja motif with decorated thalis and flower petals, without crowding the Goddess. Peacock green is the recognized 2026 Day 9 Navratri color: make luminous peacock green the dominant visual tone in her attire, lotus mandala and major structural forms, balanced by warm ivory, deep teal and restrained antique gold. Preserve generous high-contrast space for her name, Day 9, Monday, October 19, 2026, the daily program and the special 7:00 PM Kanjak Puja. Under the heading Sponsored equally by, present the supplied sponsor-name groups in two equal-width, visually balanced panels with identical typography, ornament, alignment and prominence. The panels must list exactly: Jay Shah, Sonali Shah and Yuvraj Shah; and Somil Uppal, Shefali Uppal and Aarsi Uppal. Do not add a family-name header, household label, honorific, title or relationship.",
+  "palette": "navratri-peacock-green",
+  "layout": "schedule-first"
+}

@@ -150,6 +150,8 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertNotIn("Phone (Phone)", prompt)
         self.assertNotIn("Category:", prompt)
         self.assertIn("exact artwork captions explicitly requested in the Subject", prompt)
+        self.assertIn("Do not invent decorative filler copy", prompt)
+        self.assertIn("show no more than two such phrases", prompt)
         self.assertEqual(result, compile_prompt(valid_payload()))
 
     def test_validates_required_presets(self):
@@ -221,9 +223,12 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertIn("[Call for Diwali Bazaar vendors]", prompt)
         self.assertIn("[Activities]", prompt)
         self.assertIn("Delicious vegetarian food — Festive favorites", prompt)
-        self.assertIn("Pure-white square QR slots are already embedded and protected", prompt)
+        self.assertIn("exactly 2 pure-white square QR slots", prompt)
+        self.assertIn("every one must remain separately detectable", prompt)
         self.assertIn("server will replace each white slot with an exact QR code", prompt)
         self.assertIn("1: attendee registration; 2: vendor registration", prompt)
+        self.assertIn("continuous non-white colored gutter", prompt)
+        self.assertIn("Never connect or blend a protected slot", prompt)
         self.assertNotIn("ALPHA-CHANNEL QR PLACEMENT PROTOCOL", prompt)
         self.assertNotIn("Scan the attendee registration QR code", prompt)
         self.assertNotIn("Scan the vendor registration QR code", prompt)
@@ -357,6 +362,25 @@ class FlyerServiceTests(unittest.TestCase):
 
         self.assertNotIn("[Day-by-day observances]", compile_prompt(payload)["prompt"])
 
+    def test_multi_day_flyer_accepts_sixteen_day_detail_rows(self):
+        payload = valid_payload()
+        payload["flyerType"] = "multi-day"
+        payload["content"]["occurrence"]["startDate"] = "2026-09-26"
+        payload["content"]["occurrence"]["endDate"] = "2026-10-10"
+        payload["content"]["dayDetails"] = [
+            {
+                "day": f"Observance {index}",
+                "divineForm": "",
+                "significance": "Day significance",
+                "observance": "",
+            }
+            for index in range(1, 17)
+        ]
+
+        request = validate_request(payload)
+
+        self.assertEqual(len(request.content["dayDetails"]), 16)
+
     def test_schedule_items_can_be_grouped_into_named_sections(self):
         payload = valid_payload()
         payload["content"]["schedule"][0]["section"] = "Daily Program"
@@ -431,6 +455,15 @@ class FlyerServiceTests(unittest.TestCase):
             "evening-aarti": "midnight indigo as the dominant background",
             "kumkum-marigold": "kumkum crimson for headings",
             "temple-jade": "temple jade for headings",
+            "navratri-orange": "2026 Day 1 Navratri color, vivid orange",
+            "navratri-white": "2026 Day 2 Navratri color, luminous white",
+            "navratri-red": "2026 Day 3 Navratri color, auspicious red",
+            "navratri-royal-blue": "2026 Day 4 Navratri color, saturated royal blue",
+            "navratri-yellow": "2026 Day 5 Navratri color, radiant yellow",
+            "navratri-green": "2026 Day 6 Navratri color, rich devotional green",
+            "navratri-grey": "2026 Day 7 Navratri color, dignified silver-grey",
+            "navratri-purple": "2026 Day 8 Navratri color, rich ceremonial purple",
+            "navratri-peacock-green": "2026 Day 9 Navratri color, luminous peacock green",
         }
         self.assertEqual(set(PALETTE_DIRECTIONS), set(expected_palette_terms))
         self.assertEqual(set(TEMPLATE_BACKGROUNDS), set(expected_palette_terms))
@@ -459,11 +492,18 @@ class FlyerServiceTests(unittest.TestCase):
             cache_dir = Path(directory)
             first = generate_flyer(valid_payload(), SimpleNamespace(images=images), cache_dir)
             second = generate_flyer(valid_payload(), SimpleNamespace(images=images), cache_dir)
+            fresh = generate_flyer(
+                valid_payload(),
+                SimpleNamespace(images=images),
+                cache_dir,
+                force=True,
+            )
 
         self.assertFalse(first["cached"])
         self.assertTrue(second["cached"])
+        self.assertFalse(fresh["cached"])
         self.assertEqual(first["imageDataUrl"], second["imageDataUrl"])
-        self.assertEqual(images.calls, 1)
+        self.assertEqual(images.calls, 2)
         self.assertEqual(images.arguments["model"], MODEL)
         self.assertEqual(images.arguments["quality"], QUALITY)
         self.assertEqual(images.arguments["size"], "1088x1360")
@@ -487,7 +527,7 @@ class FlyerServiceTests(unittest.TestCase):
         self.assertNotIn("Phone: 425-766-3352", open_prompt)
         self.assertIn("Website: www.example.org", open_prompt)
         self.assertIn("visually integrated call-for-sponsors section", open_prompt)
-        self.assertIn("Pure-white square QR slots are already embedded and protected", open_prompt)
+        self.assertIn("exactly 1 pure-white square QR slot is", open_prompt)
         self.assertNotIn("Sharma Family", open_prompt)
 
         images = FakeImages()

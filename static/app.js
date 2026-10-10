@@ -3,7 +3,7 @@ const GALLERY_SAMPLE_COUNT = 6;
 const GALLERY_CONCURRENCY = 1;
 const RATE_LIMIT_RETRIES = 1;
 
-const palettes = [
+const paletteCatalog = [
   { id: "maroon-gold", name: "Temple Maroon", note: "Default", colors: ["#2E1118", "#561824", "#C99435", "#F7E7C3"] },
   { id: "saffron-sunrise", name: "Saffron Sunrise", note: "Warm and celebratory", colors: ["#FFF2D8", "#A53D18", "#E8781A", "#D9A928"] },
   { id: "peacock-jewel", name: "Peacock Jewel", note: "Balanced and ceremonial", colors: ["#F4E7C5", "#075E62", "#174A7E", "#D6A735"] },
@@ -12,7 +12,32 @@ const palettes = [
   { id: "evening-aarti", name: "Evening Aarti", note: "Sacred and luminous", colors: ["#FFF0CE", "#22264B", "#B74827", "#E9A62A"] },
   { id: "kumkum-marigold", name: "Kumkum Marigold", note: "Warm festival energy", colors: ["#FFF2D2", "#9E2635", "#E8791A", "#C99A2E"] },
   { id: "temple-jade", name: "Temple Jade", note: "Cool and devotional", colors: ["#F3E8C8", "#185B4B", "#36765C", "#C39A3B"] },
+  { id: "navratri-orange", name: "Temple Orange", note: "Bright and auspicious", colors: ["#F47C20", "#FFF3E0", "#8B2E16", "#D6A735"] },
+  { id: "navratri-white", name: "Navratri White", note: "2026 Day 2", colors: ["#FFFCF2", "#4A4640", "#E8E3D9", "#C8A45D"] },
+  { id: "navratri-red", name: "Festival Red", note: "Bold and devotional", colors: ["#A61B2B", "#FFF0E3", "#D64545", "#D6A735"] },
+  { id: "navratri-royal-blue", name: "Navratri Royal Blue", note: "2026 Day 4", colors: ["#183E8F", "#FFF4D8", "#4169E1", "#D6A735"] },
+  { id: "navratri-yellow", name: "Auspicious Yellow", note: "Radiant and welcoming", colors: ["#F4C430", "#FFF8D8", "#7A4E00", "#E7861A"] },
+  { id: "navratri-green", name: "Navratri Green", note: "2026 Day 6", colors: ["#2E7D32", "#FFF3D6", "#66A044", "#D6A735"] },
+  { id: "navratri-grey", name: "Navratri Grey", note: "2026 Day 7", colors: ["#5F6368", "#FFF4E3", "#90959B", "#B83232"] },
+  { id: "navratri-purple", name: "Navratri Purple", note: "2026 Day 8", colors: ["#6A2C91", "#FFF0E3", "#9C5BB5", "#D6A735"] },
+  { id: "navratri-peacock-green", name: "Navratri Peacock Green", note: "2026 Day 9", colors: ["#006D67", "#FFF4D8", "#009688", "#D6A735"] },
 ];
+
+const generalPaletteIds = new Set([
+  "maroon-gold",
+  "saffron-sunrise",
+  "navratri-orange",
+  "navratri-yellow",
+  "navratri-red",
+  "lotus-rose",
+  "kumkum-marigold",
+  "sandalwood",
+]);
+const palettes = paletteCatalog.filter((palette) => generalPaletteIds.has(palette.id));
+
+function paletteById(id) {
+  return paletteCatalog.find((palette) => palette.id === id) || palettes[0];
+}
 
 const layouts = [
   { id: "balanced", name: "Balanced", note: "Default", blocks: [[18, 9, 64, 28], [13, 44, 74, 15], [18, 66, 64, 24]] },
@@ -80,6 +105,7 @@ const defaultState = {
     sponsors: [{ name: "" }],
     contacts: [
       { type: "Website", label: "Website", value: "www.rhtcc.org" },
+      { type: "Email", label: "Email", value: "rhtccinfo@gmail.com" },
     ],
     callsToAction: [],
     footer: "",
@@ -165,7 +191,8 @@ function initialize() {
   $$("[data-add-row]").forEach((button) => button.addEventListener("click", () => addRow(button.dataset.addRow)));
   $("#randomPalette").addEventListener("click", () => chooseRandom("palette", palettes));
   $("#randomLayout").addEventListener("click", () => chooseRandom("layout", layouts));
-  $("#generateButton").addEventListener("click", generateFlyer);
+  $("#generateButton").addEventListener("click", () => generateFlyer(false));
+  $("#regenerateButton").addEventListener("click", regenerateFresh);
   $("#generateGalleryButton").addEventListener("click", generateGallery);
   $("#galleryBackButton").addEventListener("click", showGallerySamples);
   $("#downloadButton").addEventListener("click", downloadFlyer);
@@ -292,6 +319,7 @@ function applyPreset(id) {
     ...presetSponsorship,
     mode: presetSponsorship.mode || catalog.organization.sponsorship.mode || "open",
   };
+  state.content.sponsors = clone(preset.sponsors || [{ name: "" }]);
   removeSponsoredPhoneContact();
   state.visualSubject = preset.visualSubject;
   state.palette = preset.palette;
@@ -595,7 +623,7 @@ function addRow(key) {
   };
   const limits = {
     schedule: 20,
-    dayDetails: 12,
+    dayDetails: 16,
     eventFeatures: 24,
     registrationFees: 12,
     activities: 16,
@@ -624,7 +652,11 @@ function flyerTypeRequiresSchedule() {
 function buildPaletteChoices() {
   const grid = $("#paletteGrid");
   grid.replaceChildren();
-  palettes.forEach((palette) => {
+  const activePalette = paletteById(state.palette);
+  const visiblePalettes = generalPaletteIds.has(activePalette.id)
+    ? palettes
+    : [activePalette, ...palettes.slice(0, 7)];
+  visiblePalettes.forEach((palette) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `choice-card${state.palette === palette.id ? " selected" : ""}`;
@@ -638,7 +670,9 @@ function buildPaletteChoices() {
     const name = document.createElement("strong");
     name.textContent = palette.name;
     const note = document.createElement("small");
-    note.textContent = palette.note;
+    note.textContent = generalPaletteIds.has(palette.id)
+      ? palette.note
+      : `Preset-specific · ${palette.note}`;
     button.append(swatches, name, note);
     button.addEventListener("click", () => selectChoice("palette", palette.id));
     grid.append(button);
@@ -696,7 +730,7 @@ function chooseRandom(kind, choices) {
 }
 
 function updateSelectionSummary() {
-  const palette = palettes.find((item) => item.id === state.palette) || palettes[0];
+  const palette = paletteById(state.palette);
   const layout = layouts.find((item) => item.id === state.layout) || layouts[0];
   const output = state.outputSize === "large" ? "2112 × 2640" : "1088 × 1360";
   $("#selectionSummary").textContent = `${palette.name} · ${layout.name} · ${output} · ${state.content.schedule.length} program items`;
@@ -767,6 +801,7 @@ async function checkHealth() {
     $("#modelSummary").textContent = `${result.model} · ${result.quality} · ${result.size}`;
     $("#promptVersion").textContent = result.promptVersion;
     $("#generateButton").disabled = !apiReady || !state.promptHash;
+    $("#regenerateButton").disabled = !apiReady || !state.imageUrl;
     $("#generateGalleryButton").disabled = !apiReady || !state.promptHash;
     if (!apiReady) setGenerationStatus("Add OPENAI_API_KEY to the repository-root .env file.", "error");
   } catch {
@@ -774,33 +809,57 @@ async function checkHealth() {
     $("#apiDot").className = "error";
     $("#apiStatus").textContent = "Server unavailable";
     $("#generateButton").disabled = true;
+    $("#regenerateButton").disabled = true;
     $("#generateGalleryButton").disabled = true;
     setGenerationStatus("The local Flyer Studio server is unavailable.", "error");
   }
 }
 
-async function generateFlyer() {
+function regenerateFresh() {
+  if (!state.imageUrl || !state.promptHash || !apiReady) return;
+  if (!window.confirm(
+    "Generate a fresh flyer for this exact prompt? This makes a new paid request and replaces the saved flyer only after the new image succeeds.",
+  )) return;
+  generateFlyer(true);
+}
+
+async function generateFlyer(forceFresh = false) {
   if (!state.compiledPrompt || !apiReady) return;
   clearGallery();
   const button = $("#generateButton");
   button.disabled = true;
+  $("#regenerateButton").disabled = true;
   $("#generateGalleryButton").disabled = true;
-  button.textContent = "Generating…";
+  button.textContent = forceFresh ? "Regenerating…" : "Generating…";
   setLoading(true);
-  setGenerationStatus("Creating a high-quality flyer. A new prompt makes one paid request.", "");
+  setGenerationStatus(
+    forceFresh
+      ? "Creating a fresh high-quality flyer and bypassing the saved result. This is one paid request."
+      : "Creating a high-quality flyer. A new prompt makes one paid request.",
+    "",
+  );
   try {
     const result = await requestFlyer(payload(), undefined, (retryAfterSeconds) => {
       setGenerationStatus(`Image service is busy. Retrying in ${retryAfterSeconds} seconds…`, "");
-    });
+    }, forceFresh);
     state.compiledPrompt = result.prompt;
     state.promptHash = result.promptHash;
     state.generatedPromptHash = result.promptHash;
     state.imageDataUrl = result.imageDataUrl;
-    state.imageUrl = result.imageUrl;
+    state.imageUrl = forceFresh
+      ? `${result.imageUrl}${result.imageUrl.includes("?") ? "&" : "?"}fresh=${Date.now()}`
+      : result.imageUrl;
     $("#modelSummary").textContent = `${result.model} · ${result.quality} · ${result.size}`;
     $("#compiledPrompt").textContent = result.prompt;
     $("#promptHash").textContent = shortHash(result.promptHash);
-    setGenerationStatus(result.cached ? "Loaded the saved flyer for this exact prompt." : "Flyer generated and saved for consistent reuse.", "success");
+    setGenerationStatus(
+      forceFresh
+        ? "Fresh flyer generated and replaced the saved result for this exact prompt."
+        : result.cached
+          ? "Loaded the saved flyer for this exact prompt."
+          : "Flyer generated and saved for consistent reuse.",
+      "success",
+    );
     persistState();
   } catch (error) {
     setGenerationStatus(error.message, "error");
@@ -844,9 +903,9 @@ function waitForRetry(milliseconds, signal) {
   });
 }
 
-async function requestFlyer(requestPayload, signal, onRateLimit) {
+async function requestFlyer(requestPayload, signal, onRateLimit, fresh = false) {
   for (let attempt = 0; attempt <= RATE_LIMIT_RETRIES; attempt += 1) {
-    const response = await fetch("/api/generate-flyer", {
+    const response = await fetch(`/api/generate-flyer${fresh ? "?fresh=1" : ""}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(requestPayload),
@@ -854,7 +913,7 @@ async function requestFlyer(requestPayload, signal, onRateLimit) {
     });
     const result = await response.json();
     if (response.ok) return result;
-    if (response.status === 429 && attempt < RATE_LIMIT_RETRIES) {
+    if (response.status === 429 && result.retryable !== false && attempt < RATE_LIMIT_RETRIES) {
       const retryAfterSeconds = Math.min(Math.max(Number(result.retryAfterSeconds) || 60, 1), 120);
       onRateLimit?.(retryAfterSeconds);
       await waitForRetry(retryAfterSeconds * 1000, signal);
@@ -862,7 +921,7 @@ async function requestFlyer(requestPayload, signal, onRateLimit) {
     }
     throw new Error(
       response.status === 429
-        ? `${result.error || "The image service is busy"} Try again shortly.`
+        ? `${result.error || "The image service is busy"}${result.retryable === false ? "" : " Try again shortly."}`
         : result.error || "The flyer could not be generated.",
     );
   }
@@ -941,7 +1000,7 @@ function renderGallery() {
   const container = $("#galleryPreview");
   container.replaceChildren();
   gallerySamples.forEach((sample, index) => {
-    const palette = palettes.find((item) => item.id === sample.palette);
+    const palette = paletteById(sample.palette);
     const layout = layouts.find((item) => item.id === sample.layout);
     const button = document.createElement("button");
     button.type = "button";
@@ -1002,7 +1061,7 @@ function selectGallerySample(index) {
   renderGallery();
   showImage();
   persistState();
-  const palette = palettes.find((item) => item.id === sample.palette);
+  const palette = paletteById(sample.palette);
   const layout = layouts.find((item) => item.id === sample.layout);
   setGenerationStatus(`${palette.name} with ${layout.name} is selected and ready to download.`, "success");
 }
@@ -1036,6 +1095,7 @@ function showImage() {
   $("#loadingPreview").hidden = !isGenerating;
   image.src = hasCurrentImage ? state.imageUrl : "";
   $("#downloadButton").disabled = !hasCurrentImage || isGenerating;
+  $("#regenerateButton").disabled = !apiReady || !hasCurrentImage || isGenerating || isGeneratingGallery;
   $("#previewStatus").textContent = isGeneratingGallery
     ? `Generating gallery · ${gallerySamples.filter((sample) => sample.status !== "loading").length} / ${GALLERY_SAMPLE_COUNT}`
     : isViewingGallerySelection && hasCurrentImage

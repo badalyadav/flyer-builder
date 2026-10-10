@@ -1,0 +1,62 @@
+{
+  "id": "navratri-day-2-brahmacharini",
+  "name": "Navratri Day 2 — Maa Brahmacharini",
+  "description": "The second Shardiya Navratri evening, honoring Maa Brahmacharini and the power of devoted practice.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Brahmacharini",
+    "subtitle": "माँ ब्रह्मचारिणी • Shardiya Navratri Day 2",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Honor the ascetic form of the Goddess, whose steadfast tapasya embodies devotion, discipline and spiritual growth."
+  },
+  "occurrence": {
+    "dayLabel": "Monday",
+    "startDate": "2026-10-12",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Brahmacharini",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "open",
+    "heading": "Call for sponsors"
+  },
+  "sponsors": [
+    {
+      "name": ""
+    }
+  ],
+  "footer": "Devotion • Discipline • Spiritual Growth",
+  "visualSubject": "Create a serene devotional portrait of Maa Brahmacharini walking barefoot in peaceful tapasya as the single central divine figure. Dress her in simple luminous white, holding a rudraksha japamala in her right hand and a traditional kamandalu in her left. Surround her with a quiet Himalayan forest hermitage at dawn, a subtle path of light, sacred bilva leaves, white jasmine, marigold garlands and small glowing diyas. Her calm determination should tell the story of unwavering penance and devotion, conveying discipline, inner resolve and spiritual growth rather than royal grandeur. Keep all iconography traditional, graceful and culturally respectful; do not add other goddesses or duplicate divine figures. White is the recognized 2026 Day 2 Navratri color: make luminous white the dominant visual tone in her attire, flowers, open background and major ornamental forms, with pearl grey, charcoal-brown text and restrained antique gold supplying definition and contrast. Preserve generous high-contrast space for her name, Day 2, Monday, October 12, 2026, the three-item evening program and a clearly separated Call for sponsors section with the supplied sponsorship QR code.",
+  "palette": "navratri-white",
+  "layout": "hero-left"
+}

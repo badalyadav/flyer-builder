@@ -33,6 +33,13 @@
       "description": "At moonrise"
     }
   ],
+  "registration": {
+    "enabled": true,
+    "heading": "Book your spot",
+    "url": "https://forms.gle/L2atxLrQqc2JRT2L9",
+    "details": "Scan the QR code to book your spot for the Samuhik Karwa Chauth Puja."
+  },
+  "registrationFees": [],
   "sponsorship": {
     "mode": "none"
   },
@@ -46,17 +53,16 @@
       "type": "Website",
       "label": "Website",
       "value": "www.rhtcc.org"
-    }
-  ],
-  "callsToAction": [
+    },
     {
-      "label": "Registration",
-      "value": "Opening soon",
-      "note": ""
+      "type": "Email",
+      "label": "Email",
+      "value": "rhtccinfo@gmail.com"
     }
   ],
+  "callsToAction": [],
   "footer": "करवा चौथ की हार्दिक शुभकामनाएँ",
-  "visualSubject": "Create an elegant, culturally respectful Karwa Chauth Samuhik Puja scene as the main artwork. Show a diverse group of Indian married women seated in a clear circle, actively passing or rotating decorated puja thalis. Every woman must look like a distinct individual: vary ages, skin tones, facial features, body types, hairstyles, jewelry, colors, textile patterns, and sari or lehenga draping styles to reflect the breadth of India. Include attire influences from different Indian regions naturally and respectfully, without caricature or tokenism. Do not duplicate faces, poses, outfits, or ornaments. Make the circular formation and thali rotation immediately recognizable through natural hand gestures, repeated thali positions, and a balanced overhead or gently elevated perspective; do not portray the women as merely posing. Place a shared ceremonial arrangement at the center with Maa Parvati and Bhagwan Shiva, Shri Ganesh, decorated earthen karwa pots, diyas, roli, rice, sweets, flowers, a small lota, and sacred puja items. Add a luminous full moon, marigold garlands, mango-leaf torans, delicate mehndi-inspired patterns, subtle rangoli, temple bells, and warm diya light. Use rich bridal red, deep evening indigo, warm ivory, restrained magenta, and antique gold. Keep the atmosphere devotional, communal, graceful, and celebratory. Preserve generous high-contrast space for the bilingual title, short description, Thursday, October 29, 2026, editable event times, and the two-item program.",
-  "palette": "evening-aarti",
+  "visualSubject": "Create a simple, refined Karwa Chauth invitation in the restrained style of an elegant traditional temple flyer. Use a warm cream handmade-paper background, broad uncluttered areas, fine antique-gold rules, and a limited palette of deep bridal red, sandalwood brown, muted leaf green, and soft moonlit gold. Keep the official organizer name and compact logo clearly readable at the top. Use one calm hero illustration only: a graceful Indian married woman in a red sari, shown in tasteful side profile on a terrace, looking at exactly one luminous full moon through a traditional sieve while holding a small decorated puja thali. Align the sieve directly over the moon so the single moon is centered behind and visible only through the sieve mesh. The rest of the sky must contain no moon, duplicate moon, reflection, glowing circle, halo disc, sun, or other moon-like object. Add only a few supporting details such as one earthen karwa pot, one diya, sparse marigold flowers, and a subtle distant temple silhouette. Do not show a crowd, collage, multiple women, multiple moons, dense ornament, photorealism, or a busy festival scene. Give the bilingual event title strong centered hierarchy below the artwork. Arrange Thursday, October 29, 2026, the short description, and the two program items in one clean, thin-bordered information panel with generous spacing and phone-readable type. Place one clearly labeled Book your spot area near the bottom beside one protected white QR square. Keep the QR square isolated from pale artwork with a continuous dark red or sandalwood gutter. Include the venue and supplied contacts in a quiet footer. Do not include any sponsorship call, sponsor heading, sponsor name, or sponsorship QR code. Reduce decoration before shrinking essential text.",
+  "palette": "sandalwood",
   "layout": "hero-top"
 }

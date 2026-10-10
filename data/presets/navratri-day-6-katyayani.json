@@ -1,0 +1,68 @@
+{
+  "id": "navratri-day-6-katyayani",
+  "name": "Navratri Day 6 — Maa Katyayani",
+  "description": "The sixth Shardiya Navratri evening, honoring Maa Katyayani as the courageous force of dharma.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Katyayani",
+    "subtitle": "माँ कात्यायनी • Shardiya Navratri Day 6",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Invoke the warrior Goddess, born from divine radiance and worshiped by sage Katyayana, for courage and victory over injustice."
+  },
+  "occurrence": {
+    "dayLabel": "Friday",
+    "startDate": "2026-10-16",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Katyayani",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored equally by"
+  },
+  "sponsors": [
+    {
+      "name": "Sudha Mahajan • Rahul Gupta"
+    },
+    {
+      "name": "Vinod Seth • Rohit Seth • Sumi Seth • Shagun Seth • Shubh Seth"
+    },
+    {
+      "name": "Rohit Raj • Manisha Raj • Ishaani Raj • Ishika Raj"
+    }
+  ],
+  "footer": "Courage • Dharma • Victory over Injustice",
+  "visualSubject": "Create a powerful and reverent devotional portrait of Maa Katyayani as the single central divine figure, riding a lion with a calm fearless expression. Show her traditional four arms: one holding a sword, one holding a lotus, one raised in protection and one granting blessings. Behind her, let streams of golden divine radiance converge near a peaceful sage's forest as a subtle reference to her manifestation and sage Katyayana's devotion. Suggest the triumph of dharma through a clear path of light dispelling distant shadows, without battle, enemies or graphic violence. Add saffron dhwaja flags, red hibiscus, marigold garlands, mango-leaf torans and glowing diyas. Keep the iconography traditional, elegant and culturally respectful; do not add other goddesses or duplicate divine figures. Green is the recognized 2026 Day 6 Navratri color: make rich devotional green the dominant visual tone in her attire, forest setting, foliage and major structural forms, balanced by warm ivory and restrained antique gold. Preserve generous high-contrast space for her name, Day 6, Friday, October 16, 2026 and the three-item evening program. Present the three supplied sponsor groups beneath the heading Sponsored equally by in three visually balanced panels with identical typography, ornament, alignment and prominence. The panels must list exactly: Sudha Mahajan and Rahul Gupta; Vinod Seth, Rohit Seth, Sumi Seth, Shagun Seth and Shubh Seth; and Rohit Raj, Manisha Raj, Ishaani Raj and Ishika Raj. Do not use family labels, omit surnames, abbreviate names, or make one group larger than another.",
+  "palette": "navratri-green",
+  "layout": "hero-top"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "mata-ka-jagran",
+  "name": "Mata Ka Jagran",
+  "description": "A devotional Mata Ka Jagran with Poojan, Maata Ki Chowki, Aarti, Mahaprasad, and an evening Jagran.",
+  "flyerType": "event",
+  "event": {
+    "title": "Mata Ka Jagran",
+    "subtitle": "माता का जागरण",
+    "category": "Devotional night vigil",
+    "description": "Join us for an evening of Maa Durga devotion, bhajans, prayer, Aarti, Mahaprasad, and Jagran."
+  },
+  "occurrence": {
+    "dayLabel": "Friday",
+    "startDate": "2026-10-16",
+    "endDate": "",
+    "startTime": "19:00",
+    "endTime": "",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "19:00",
+      "endTime": "",
+      "title": "Pooja (Maata Ki Chowki)",
+      "section": "Program",
+      "devotion": "Maa Durga",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:30",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Jagran Starts",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored equally by"
+  },
+  "sponsors": [
+    {
+      "name": "Sudha Mahajan • Rahul Gupta"
+    },
+    {
+      "name": "Vinod Seth • Rohit Seth • Sumi Seth • Shagun Seth • Shubh Seth"
+    },
+    {
+      "name": "Rohit Raj • Manisha Raj • Ishaani Raj • Ishika Raj"
+    },
+    {
+      "name": "Deepak Bansal • Sugandha Bansal • Ishan Bansal • Ishita Bansal"
+    },
+    {
+      "name": "Deepak Bansal • Garima Bansal • Dhruv Bansal • Aryan Bansal"
+    }
+  ],
+  "footer": "Jai Mata Di",
+  "visualSubject": "Create a radiant, reverent Mata Ka Jagran announcement centered on one dignified traditional depiction of Maa Durga seated upon her lion, with a compassionate expression, luminous red attire, a golden crown and a warm divine aura. Set the scene inside an elegant temple mandap at night, framed by red and gold drapery, marigold garlands, mango-leaf torans, temple bells, lotus motifs, rows of glowing diyas and soft moonlit blue accents. Suggest the joyful all-night devotional vigil with a small respectful group of devotees singing Mata bhajans using harmonium, dholak, manjira and hand claps; keep them secondary to Maa Durga and do not turn the scene into a concert. The mood should be devotional, welcoming, energetic and sacred rather than theatrical or crowded. Use deep Mata red and crimson as dominant colors, supported by warm ivory, marigold orange, antique gold and restrained midnight blue. Place REDMOND HINDU TEMPLE & CULTURAL CENTER as one prominent, high-contrast organizer header across the top, centered and spanning approximately 70–80% of the usable flyer width. Use large bold display lettering at least half the visual height of the Mata Ka Jagran title; it must be immediately readable on a phone and must not be split into a small sidebar, tucked beside the logo, or treated as minor caption text. Keep the official logo compact and separate so it does not reduce the organizer-name size. Preserve generous high-contrast space for the title Mata Ka Jagran, the Hindi subtitle माता का जागरण, Friday, October 16, 2026, the temple venue and the three-item program. List the program exactly as three separate lines: 7:00 PM — Pooja (Maata Ki Chowki); 7:30 PM — Aarti & Mahaprasad; 8:00 PM — Jagran Starts. Do not change, merge or omit these program lines. Create a distinct Sponsored equally by section with five visually balanced groups using equal typography and prominence. The groups must list exactly: Sudha Mahajan and Rahul Gupta; Vinod Seth, Rohit Seth, Sumi Seth, Shagun Seth and Shubh Seth; Rohit Raj, Manisha Raj, Ishaani Raj and Ishika Raj; Deepak Bansal, Sugandha Bansal, Ishan Bansal and Ishita Bansal; and, as a separate family, Deepak Bansal, Garima Bansal, Dhruv Bansal and Aryan Bansal. Keep the two Bansal sponsor groups distinct even though both include a Deepak Bansal. Do not use family labels, omit surnames, abbreviate names, or make one group larger than another. Keep all text readable on a phone and reduce ornament before shrinking essential event details.",
+  "palette": "kumkum-marigold",
+  "layout": "schedule-first"
+}

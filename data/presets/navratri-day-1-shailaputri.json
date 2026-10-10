@@ -1,0 +1,69 @@
+{
+  "id": "navratri-day-1-shailaputri",
+  "name": "Navratri Day 1 — Maa Shailaputri",
+  "description": "The first Shardiya Navratri evening, honoring Maa Shailaputri, with a featured performance by Let's Jam2Gether.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Shailaputri",
+    "subtitle": "माँ शैलपुत्री • Shardiya Navratri Day 1",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Worship the daughter of the Himalayas, the first form of Navdurga, for strength, stability and an auspicious beginning."
+  },
+  "occurrence": {
+    "dayLabel": "Sunday",
+    "startDate": "2026-10-11",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Shailaputri",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "eventFeatures": [
+    {
+      "section": "Featured Performance",
+      "title": "Live devotional music by Let's Jam2Gether",
+      "details": "Instagram @LETS_JAM2GETHER"
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored by"
+  },
+  "sponsors": [
+    {
+      "name": "Akhand Pratap Singh • Manu Kanwar • Nyra Singh • Rayansh Singh"
+    }
+  ],
+  "footer": "Strength • Stability • Auspicious Beginnings",
+  "visualSubject": "Create a reverent full-figure devotional portrait of Maa Shailaputri as the unmistakable central focus. Depict the daughter of the Himalayas seated gracefully on Nandi, holding a trident in one hand and a pink lotus in the other, with a serene compassionate expression and a luminous crescent moon. Frame her with majestic Himalayan peaks, the first golden light of dawn, autumnal flowers, mango-leaf torans, marigold garlands, a sacred kalash and glowing diyas. The mountain setting should symbolize steadfastness, grounded strength and the auspicious first step of the nine-night spiritual journey. Keep the iconography traditional, elegant and culturally respectful; do not add other goddesses or duplicate divine figures. Orange is the recognized 2026 Day 1 Navratri color: make vivid orange the dominant visual tone, especially in her attire, dawn light, flowers and major ornamental forms, supported by warm ivory, deep vermilion and restrained antique gold. Preserve generous high-contrast space for her name, Day 1, Sunday, October 11, 2026 and the three-item evening program. Include a clearly separated Featured Performance callout reading Live devotional music by Let's Jam2Gether and Instagram @LETS_JAM2GETHER. This performance callout must not be presented as sponsorship. Keep its lively musical treatment respectful and subordinate to the devotional artwork rather than introducing a neon concert theme. Under Sponsored by, list exactly Akhand Pratap Singh, Manu Kanwar, Nyra Singh and Rayansh Singh with equal prominence. Do not add a family-name header, household label, honorific, title or relationship.",
+  "palette": "navratri-orange",
+  "layout": "hero-top"
+}

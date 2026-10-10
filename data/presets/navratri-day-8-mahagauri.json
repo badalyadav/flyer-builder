@@ -1,0 +1,74 @@
+{
+  "id": "navratri-day-8-mahagauri",
+  "name": "Navratri Day 8 — Maa Mahagauri",
+  "description": "The eighth Shardiya Navratri evening, honoring Maa Mahagauri with a special Kanjak Puja.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Mahagauri",
+    "subtitle": "माँ महागौरी • Shardiya Navratri Day 8",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Receive Maa Mahagauri's blessings of purity, peace and divine grace, with a special evening Kanjak Puja."
+  },
+  "occurrence": {
+    "dayLabel": "Sunday",
+    "startDate": "2026-10-18",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Mahagauri",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:00",
+      "endTime": "",
+      "title": "Kanjak Puja",
+      "section": "Special Observance",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored by"
+  },
+  "sponsors": [
+    {
+      "name": "Punam Kalra"
+    },
+    {
+      "name": "Harsha Kalra"
+    }
+  ],
+  "footer": "Purity • Peace • Divine Grace",
+  "visualSubject": "Create a luminous, serene devotional portrait of Maa Mahagauri as the single central divine figure, seated upon a white bull. Show her traditional four arms, holding a trident and damaru, with one hand raised in protection and one granting blessings. Use a gentle stream of sacred light and pure white lotus blossoms as symbolic references to the purification and radiance attained after her profound penance. Add jasmine garlands, pale spring blossoms, a temple arch, a sacred kalash and warm rows of diyas, balancing purity with welcoming Navratri warmth. Keep the iconography traditional, graceful and culturally respectful; do not add other goddesses or duplicate divine figures. Include a small respectful Kanjak Puja motif with decorated thalis and flower petals, without crowding the Goddess. Purple is the recognized 2026 Day 8 Navratri color: make rich ceremonial purple the dominant visual tone in her attire, lotus details, temple arch and major ornamental forms, balanced by warm ivory, soft lilac and restrained antique gold. Preserve generous high-contrast space for her name, Day 8, Sunday, October 18, 2026, the daily program, the special 7:00 PM Kanjak Puja and an editable Sponsored by section.",
+  "palette": "navratri-purple",
+  "layout": "schedule-first"
+}
