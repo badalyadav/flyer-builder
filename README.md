@@ -1,17 +1,24 @@
 # Flyer Studio
 
-A local, prompt-first flyer generator for temple events. A small set of event inputs
-is compiled into a canonical prompt matching the original notebook experiment.
+Flyer Studio is a local web app for creating event flyers from reusable JSON
+presets. Edit the event content and design direction, review the generated prompt,
+then create one flyer or a gallery of six options with OpenAI.
 
-Historical flyer references are retained in `examples/`. They are examples for
-design review only and are not required at runtime.
+> Generating uncached artwork uses the OpenAI API and may incur charges. Your API
+> key stays on the local Flask server and is not sent to browser code.
 
-## Run locally
+## Getting started
 
-Clone the repository and create an isolated Python environment:
+### Requirements
+
+- Git
+- Python 3.11 or newer
+- An OpenAI API key with image-generation access
+
+### Set up the repository
 
 ```powershell
-git clone git@github.com:badalyadav/flyer-builder.git
+git clone https://github.com/badalyadav/flyer-builder.git
 Set-Location .\flyer-builder
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
@@ -19,168 +26,203 @@ python -m venv .venv
 Copy-Item .\.env.example .\.env
 ```
 
-Add your own OpenAI API key to `.env`, then, with the virtual environment
-already active, start the application in development mode:
+Open `.env` and add your key:
 
-```powershell
-python -m flask --app app run --debug --host 127.0.0.1 --port 8787
+```dotenv
+OPENAI_API_KEY=your-key-here
+PORT=8787
 ```
 
-Open <http://127.0.0.1:8787>. The development server automatically reloads
-when source files change.
+Never commit `.env` or share its contents.
 
-The server reads `OPENAI_API_KEY` from the repository-root `.env` file. The key is
-never sent to browser code. Each uncached flyer makes a paid OpenAI image request
-with quality fixed to `high`.
-
-## Current workflow
-
-1. Choose a ready-made flyer preset from one dropdown. Included examples are
-   **Ganesh Utsav**, **Ganpati Visarjan**,
-   **Raas Garba & Dandiya Night with DJ**,
-   **Diwali Mahotsav**, **Maha Shivaratri**, **Holi Celebration**,
-   **Radha Ashtami Mahotsava**, **Weekly Sundarkand Paath**,
-   **Sat-Narayan Katha**, **Sundarkand Path**, and a minimal
-   **Sarva Pitru Amavasya** Tarpan invitation, plus the multi-day
-   **Nav-ratri Pujan** program. Nine individual
-   **Shardiya Navratri day** profiles provide the date, Navdurga form, significance,
-   deity-specific artwork direction, daily program, special Kanjak Puja when
-   applicable, and an editable sponsor list.
-   Each preset supplies the event copy, date or recurrence, schedule, artwork
-   direction, palette, layout, and footer. Dated presets are listed
-   chronologically with an ISO date or date range before the preset name.
-2. Edit the organizer, event, date and time, venue, and program schedule. Attendee
-   registration has its own details, fee structure, destination, and exact QR code.
-   For a recurring program, enable **Generate for a specific occurrence** to add
-   that instance's calendar date while retaining the recurring cadence on the flyer.
-   Vendor registration is a separate call-to-action with its own destination and
-   exact QR code, while activities and attractions have dedicated repeatable rows.
-   Other grouped details remain available for information that does not belong to
-   registration, vendors, or activities. Expand
-   **Optional rich details** for highlights,
-   sponsors, contacts, calls to action, and footer copy.
-   For multi-day programs, schedule rows without a date repeat every day. Set a
-   date for a special ceremony, and optionally identify its devotion or deity.
-   Multi-day presets can also include day-by-day rows for a divine form,
-   spiritual significance, and important observance without affecting other
-   flyer types.
-3. Keep the defaults or choose from eight warm, temple-appropriate general palettes:
-   maroon, saffron, orange, yellow, red, lotus rose, kumkum-marigold, and
-   sandalwood. Then adjust the **Layout**, 4:5 canvas size, and **Assets** tabs.
-   Each palette assigns dominant, supporting, text, and accent colors rather than
-   supplying an unordered color list. Preset-only ceremonial colors remain
-   available when required—for example, the fixed 2026 Navratri day colors—but
-   are excluded from normal palette selection and randomized galleries. Generate
-   directly at 1088×1360 or 2112×2640. These are exact 4:5
-   dimensions accepted by the image API; generated artwork is never cropped.
-4. Inspect the canonical prompt and its stable fingerprint in the **Prompt** tab.
-5. Use **Generate one** for the current palette and layout, or **Generate 6 samples**
-   for a rotating gallery drawn from the eight palettes and five layouts with
-   balanced randomized combinations. Gallery generation runs two requests at a
-   time.
-6. Select a gallery sample to make it the active flyer, then download its PNG or
-   start again. Downloads use the event date, event, palette, and layout in the
-   filename, such as
-   `2026-09-14-ganesh-chaturthi-maroon-gold-balanced.png`, including when using
-   the browser's **Save image as** action. Flyers without a date use `undated`.
-7. If the saved result for the exact current prompt is not satisfactory, use
-   **Regenerate fresh**. It bypasses the matching cache entry, makes one new paid
-   image request, and atomically replaces the cached PNG only after generation and
-   QR verification succeed. A failed fresh generation leaves the prior flyer intact.
-
-Each preset is a standalone JSON file in `data/presets/`. Add another JSON file
-there to make a new option appear in the dropdown. Shared organization, venue,
-contact, and sponsorship defaults live in `data/flyer-catalog.json`. The shared
-contact block includes the temple website and `rhtccinfo@gmail.com`. Generated
-flyers render only supplied copy: decorative filler slogans and side text are
-prohibited, while up to two short devotional phrases may be used when explicitly
-provided by the preset.
-
-The sections are predefined to keep setup practical. The organizer starts with the
-Redmond Hindu Temple & Culture Center name and website logo. Additional rows are
-available for schedule items, highlights, sponsors, contacts, and actions.
-
-Registration QR codes are generated from the HTTPS destinations entered in the
-attendee and vendor sections. Before artwork generation, the server embeds each
-pure-white QR slot into a full-canvas template and marks those rectangles as
-protected in the image-edit mask. The model sees blank slots—not QR patterns—and
-composes matching attendee, vendor, or sponsorship calls-to-action around them.
-The template supports one through four QR categories and does not depend on
-generated transparency metadata or model-drawn QR pixels.
-
-After generation, the server re-pastes every exact QR at its protected template
-slot's detected output coordinates. It finds bright, solid, near-square connected
-regions of the expected QR scale in the lower half of the returned artwork, rejects
-output without enough valid slots, and assigns valid slots left-to-right to the
-configured categories. Multiple detected slots are normalized around their detected
-centers to the same largest square size, so every QR box is identical. It then
-decodes every final crop and requires an exact match to its configured HTTPS
-destination. An invalid or unverifiable flyer is never cached or returned.
-Destinations are included in the prompt fingerprint, so changing either URL cannot
-reuse a flyer cached for an older code.
-
-Sponsorship is optional and supports two workflows: a call for sponsors using the
-configured donation destination and phone number, or a list of confirmed sponsors
-displayed as repeatable sponsor-name lines under an editable heading such as
-“Sponsored by.”
-New presets use **Call for sponsors** by default unless they explicitly select a
-different sponsorship mode. When the sponsorship call is shown, its phone number
-is omitted from contact details to avoid repeating it on the flyer.
-QR references use nearest-neighbor module scaling to fill each detected slot
-without adding canvas padding, while retaining the standard four-module quiet zone.
-The server
-asks OpenAI to preserve each protected blank slot and compose around it without drawing
-duplicates or QR-like RGB content. Protected blank-slot placement, deterministic
-server-side QR compositing, and decode checks make the cached and returned PNG
-authoritative.
-
-The official organizer logo is enabled by default and can be disabled from the
-**Assets** tab. It is always requested at high fidelity as a compact supporting
-mark roughly 8–10% of the canvas width. Because the image model composes the flyer,
-this is an approximate canvas-width constraint rather than a post-generation pixel
-resize. Logo-free flyers use text-only generation unless a protected QR template
-is required.
-
-The server sends the temple logo to the image-edit endpoint as an image reference.
-The image model is instructed to reproduce it once at roughly 8–10% of the canvas
-width while preserving its proportions, colors, lettering, scripts, Om symbol,
-borders, and fine details without redrawing or restyling it. No post-generation
-logo overlay is applied.
-
-The first generation for a prompt makes a paid OpenAI request. The server caches the
-result by prompt fingerprint, so repeating identical inputs returns the identical
-saved flyer without another image-generation request. Draft text autosaves in the
-current browser; use **Clear saved edits** to discard those browser modifications
-and reload the selected preset. Generated images remain server-side in
-`.generated_cache/` and are not removed by that button. Use **Regenerate fresh** to
-bypass and safely replace only the generated flyer matching the current prompt.
-
-Generate one flyer for each of the nine dated Navratri day presets sequentially:
+### Start the app
 
 ```powershell
-.\.venv\Scripts\python.exe .\scripts\generate_navratri_batch.py
+.\.venv\Scripts\python.exe -m flask --app app run --debug --host 127.0.0.1 --port 8787
 ```
 
-The batch uses each preset's fixed day palette and named sponsors, reuses matching
-cached images, waits and retries temporary image rate limits, and exports completed
-PNGs to `generated-flyers/navratri-2026/`. Rerun the same command to resume without
-regenerating exported days.
+Open <http://127.0.0.1:8787>. Confirm that **API key ready** appears in the
+top-right of the preview.
 
-Create one family-specific Mata Ka Jagran flyer for each named sponsor group from
-the approved master artwork:
+The development server reloads after source-file changes. Browser edits are saved
+locally; use **Clear saved edits** after changing a preset JSON file if older
+browser values are still shown.
 
-```powershell
-.\.venv\Scripts\python.exe .\scripts\generate_jagran_family_variants.py
+## Make changes to a flyer
+
+Choose a flyer under **Content → Flyer preset**, then edit any populated field.
+Changes are included automatically in the prompt and are saved in the current
+browser.
+
+### Example: update the Raas Garba flyer
+
+1. Select **Raas Garba & Dandiya Night with DJ**.
+2. Change **Event title** from `Raas Garba & Dandiya Night` to
+   `Raas Garba Night 2026`.
+3. Change **Subtitle** from `with DJ & Special Laser Lights` to
+   `with DJ Bhatiya & Special Laser Lights`.
+4. Review the result under **Prompt**, then select **Generate one**.
+
+Before:
+
+![Original Raas Garba title and subtitle](docs/images/raas-garba-before.png)
+
+After:
+
+![Updated Raas Garba title and subtitle](docs/images/raas-garba-after.png)
+
+To make this change the default for everyone, edit
+`data/presets/raas-garba-dandiya-night.json` instead of only changing the browser
+fields:
+
+```json
+"event": {
+  "title": "Raas Garba Night 2026",
+  "subtitle": "with DJ Bhatiya & Special Laser Lights"
+}
 ```
 
-This offline command keeps the approved flyer artwork unchanged and replaces only
-the sponsor panel. It updates the shared-sponsor flyer and exports one PNG per
-sponsor group to
-`generated-flyers/mata-ka-jagran/family-variants/` without calling an image API.
+## Add a new event
 
-## Tests
+Each file in `data/presets/` becomes an option in the flyer preset dropdown.
+The quickest approach is to copy the closest existing preset, rename the file,
+and give it a unique `id`.
+
+For example, create `data/presets/community-diwali-dinner.json`:
+
+```json
+{
+  "id": "community-diwali-dinner",
+  "name": "Community Diwali Dinner",
+  "description": "A festive community dinner and diya-lighting event.",
+  "flyerType": "event",
+  "event": {
+    "title": "Community Diwali Dinner",
+    "subtitle": "Dinner, diyas & community",
+    "category": "Community event",
+    "description": "Join us for a festive vegetarian dinner and diya lighting."
+  },
+  "occurrence": {
+    "dayLabel": "Saturday",
+    "startDate": "2026-11-07",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "21:00",
+    "recurrence": ""
+  },
+  "schedule": [],
+  "visualSubject": "A warm community Diwali dinner with diyas, rangoli, marigolds, and welcoming family tables.",
+  "palette": "kumkum-marigold",
+  "layout": "balanced"
+}
+```
+
+Reload the app and select the new preset. Add optional sections such as
+registration, fees, vendors, activities, contacts, and calls to action by copying
+their structure from a similar preset.
+
+![A new JSON preset available in Flyer Studio](docs/images/new-event-preset.png)
+
+Shared organizer, venue, contact, and sponsorship defaults are in
+`data/flyer-catalog.json`. Change that file only when the new value should apply
+across presets that use the shared defaults.
+
+## Make changes with GitHub Copilot
+
+Open the repository in VS Code and ask Copilot Chat to edit the relevant JSON
+files. State the exact file, fields, and values, and ask it to preserve all other
+content.
+
+Example prompts:
+
+```text
+In data/presets/raas-garba-dandiya-night.json, change the event title to
+"Raas Garba Night 2026" and the subtitle to
+"with DJ Bhatiya & Special Laser Lights". Preserve every other field.
+```
+
+```text
+Create data/presets/community-diwali-dinner.json by following the schema of the
+Raas Garba preset. Use November 7, 2026 from 6:00 PM to 9:00 PM, title it
+"Community Diwali Dinner", use the kumkum-marigold palette and balanced layout,
+and describe a warm dinner scene with diyas, rangoli, and marigolds.
+```
+
+```text
+Update the Community Diwali Dinner preset to add two schedule entries:
+Diya Lighting at 6:00 PM and Dinner at 7:00 PM. Do not change other fields.
+Then validate that every JSON file in data/presets is valid JSON.
+```
+
+Review Copilot's diff before accepting it. Reload Flyer Studio and use
+**Clear saved edits** if the browser still shows an older local copy.
+
+## Change the design
+
+### Color palette
+
+Open **Palette** and choose one of the eight curated palettes, or select
+**Choose for me**. A preset's default is stored in its `palette` field, for
+example:
+
+```json
+"palette": "kumkum-marigold"
+```
+
+![Choosing a color palette in Flyer Studio](docs/images/change-color-palette.png)
+
+### Layout
+
+Open **Layout** and choose **Balanced**, **Hero top**, **Hero left**,
+**Centered**, or **Schedule first**. Store the default in JSON with one of:
+`balanced`, `hero-top`, `hero-left`, `centered`, or `schedule-first`.
+
+### Resolution
+
+Under **Layout**, choose:
+
+- **Standard — 1088 × 1360** for normal 4:5 mobile sharing.
+- **High resolution — 2112 × 2640** for a larger print-ready 4:5 image.
+
+Both sizes are generated directly; the app does not crop the result.
+
+![Choosing a layout and output resolution](docs/images/change-layout-resolution.png)
+
+### Artwork direction
+
+Open **Assets** and edit **Artwork direction**. Describe the subject, mood,
+people, setting, decorations, lighting, important symbols, and areas that should
+remain clear for text. The preset default is the `visualSubject` value.
+
+Example:
+
+```text
+Show a joyful multigenerational Garba circle in colorful regional attire,
+decorated dandiya sticks, marigold garlands, brass lamps, and warm festival
+lighting. Keep calm, high-contrast space at the top for the title and preserve
+clear lower panels for registration details. Do not add decorative words.
+```
+
+Use **Include official organizer logo** only when the organizer logo should be
+part of the generated design.
+
+![Editing the artwork direction and logo setting](docs/images/change-artwork-direction.png)
+
+### Generate six options
+
+Select **Generate 6 samples** to create six palette-and-layout variations. This
+makes multiple paid image requests. Select a sample to make it active, then use
+**Download flyer**. Use **Regenerate fresh** only when you want to bypass the
+cached image for the exact current prompt.
+
+![Generate one flyer or six sample options](docs/images/generate-six-options.png)
+
+## Validate changes
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 node --check .\static\app.js
 ```
+
+Generated images are cached in `.generated_cache/`. Historical references in
+`examples/` are for design review and are not required at runtime.
