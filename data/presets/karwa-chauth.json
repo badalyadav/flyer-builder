@@ -10,8 +10,8 @@
     "description": "An evening of devotion, prayer and blessings for a happy and prosperous married life."
   },
   "occurrence": {
-    "dayLabel": "Thursday",
-    "startDate": "2026-10-29",
+    "dayLabel": "Wednesday",
+    "startDate": "2026-10-28",
     "endDate": "",
     "startTime": "",
     "endTime": "",
@@ -20,17 +20,41 @@
   "schedule": [
     {
       "date": "",
-      "startTime": "",
-      "endTime": "",
-      "title": "Samuhik Karwa Chauth Puja & Katha / सामूहिक करवा चौथ पूजा एवं कथा",
+      "startTime": "16:00",
+      "endTime": "16:45",
+      "title": "Puja & Katha — Slot 1",
+      "section": "Puja & Katha Timings",
       "description": ""
     },
     {
       "date": "",
-      "startTime": "",
-      "endTime": "",
-      "title": "Chandra Darshan & Arghya / चंद्र दर्शन एवं अर्घ्य",
-      "description": "At moonrise"
+      "startTime": "17:00",
+      "endTime": "17:45",
+      "title": "Puja & Katha — Slot 2",
+      "section": "Puja & Katha Timings",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "18:45",
+      "title": "Puja & Katha — Slot 3",
+      "section": "Puja & Katha Timings",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "19:00",
+      "endTime": "19:45",
+      "title": "Puja & Katha — Slot 4",
+      "section": "Puja & Katha Timings",
+      "description": ""
+    }
+  ],
+  "highlights": [
+    {
+      "label": "Moonrise",
+      "value": "7:24 PM — Chandra Darshan & Arghya / चंद्र दर्शन एवं अर्घ्य"
     }
   ],
   "registration": {
@@ -62,7 +86,7 @@
   ],
   "callsToAction": [],
   "footer": "करवा चौथ की हार्दिक शुभकामनाएँ",
-  "visualSubject": "Create a simple, refined Karwa Chauth invitation in the restrained style of an elegant traditional temple flyer. Use a warm cream handmade-paper background, broad uncluttered areas, fine antique-gold rules, and a limited palette of deep bridal red, sandalwood brown, muted leaf green, and soft moonlit gold. Keep the official organizer name and compact logo clearly readable at the top. Use one calm hero illustration only: a graceful Indian married woman in a red sari, shown in tasteful side profile on a terrace, looking at exactly one luminous full moon through a traditional sieve while holding a small decorated puja thali. Align the sieve directly over the moon so the single moon is centered behind and visible only through the sieve mesh. The rest of the sky must contain no moon, duplicate moon, reflection, glowing circle, halo disc, sun, or other moon-like object. Add only a few supporting details such as one earthen karwa pot, one diya, sparse marigold flowers, and a subtle distant temple silhouette. Do not show a crowd, collage, multiple women, multiple moons, dense ornament, photorealism, or a busy festival scene. Give the bilingual event title strong centered hierarchy below the artwork. Arrange Thursday, October 29, 2026, the short description, and the two program items in one clean, thin-bordered information panel with generous spacing and phone-readable type. Place one clearly labeled Book your spot area near the bottom beside one protected white QR square. Keep the QR square isolated from pale artwork with a continuous dark red or sandalwood gutter. Include the venue and supplied contacts in a quiet footer. Do not include any sponsorship call, sponsor heading, sponsor name, or sponsorship QR code. Reduce decoration before shrinking essential text.",
+  "visualSubject": "Create a richly festive Karwa Chauth invitation closely inspired by the supplied reference flyer. Use a symmetrical carved antique-gold temple frame, jewel-toned floral garlands, hanging brass bells, lotus blossoms, leafy side borders, glowing diyas, a warm ivory information field, and deep bridal-red panels with polished gold trim. Keep Redmond Hindu Temple & Cultural Center prominent and phone-readable in a red header at the top, with the compact official logo placed separately without reducing the organizer-name size. In the upper hero scene, show one dignified Lord Shiva and one Maa Parvati seated affectionately together on the left and center, rendered respectfully in a polished traditional Indian devotional illustration style. On the right, show one graceful married Indian woman in a red sari holding a decorated puja thali and raising a traditional sieve toward exactly one luminous full moon. The moon must appear exactly once in the entire artwork; align the sieve naturally toward that same moon and do not create a second moon, reflection, halo disc, sun, or moon-like circle. Use a luminous riverfront temple skyline at night behind them. Do not duplicate any deity, woman, face, limb, sacred attribute, sieve, thali, or moon. Give Karwa Chauth Vrat & Samuhik Puja and its Hindi subtitle a large centered deep-red-and-gold title plaque directly below the hero artwork. Show Wednesday, October 28, 2026 clearly in its own ornamental date panel. Include the supplied short devotional description beneath the date. Create one prominent ivory-and-gold panel titled Karwa Chauth — Puja & Katha Timings containing exactly four aligned session rows and no others: Slot 1, 4:00 PM – 4:45 PM; Slot 2, 5:00 PM – 5:45 PM; Slot 3, 6:00 PM – 6:45 PM; Slot 4, 7:00 PM – 7:45 PM. Display Moonrise: 7:24 PM in a distinct high-contrast line near the timing panel, followed by Chandra Darshan & Arghya / चंद्र दर्शन एवं अर्घ्य. Create a horizontal deep-red Book your spot band near the bottom. Preserve one mandatory, perfectly plain, solid-white square at the far lower right of that band for the protected registration QR; leave the entire square empty and unobstructed, keep all text and ornament outside it, and surround it on all four sides with a continuous deep-red gutter. Do not recolor, decorate, crop, cover, resize, round, or remove this white square, and do not draw any QR-like pattern. Include the venue and supplied contacts in a structured footer, followed by the supplied Hindi blessing. Do not include any sponsorship call, sponsor heading, sponsor name, or sponsorship QR code. Keep all essential dates, times, moonrise details, and contact text phone-readable; reduce ornament before shrinking essential text.",
   "palette": "sandalwood",
   "layout": "hero-top"
 }

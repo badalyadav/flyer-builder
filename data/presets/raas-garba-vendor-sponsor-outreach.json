@@ -1,0 +1,104 @@
+{
+  "id": "raas-garba-vendor-sponsor-outreach",
+  "name": "Raas Garba Vendor & Sponsor Outreach",
+  "description": "A business outreach flyer inviting vendors and sponsors to connect with the community through the Raas Garba and Dandiya Night.",
+  "flyerType": "event",
+  "event": {
+    "title": "Calling Vendors & Sponsors",
+    "subtitle": "Promote Your Business • Connect With Our Community",
+    "category": "Warm, professional Indian community business outreach",
+    "description": "Partner with Redmond Hindu Temple & Culture Center for Raas Garba & Dandiya Night and introduce your business to local families and community members."
+  },
+  "occurrence": {
+    "dayLabel": "Saturday",
+    "startDate": "2026-10-24",
+    "endDate": "",
+    "startTime": "17:00",
+    "endTime": "21:00",
+    "recurrence": ""
+  },
+  "venue": {
+    "name": "Lake Washington High School",
+    "room": "",
+    "address": "12033 NE 80th St, Kirkland, WA 98033",
+    "accessibility": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "17:00",
+      "endTime": "21:00",
+      "title": "Raas Garba & Dandiya Night",
+      "section": "Featured community event",
+      "devotion": "",
+      "description": "An evening of culture, celebration, shopping, music, and community connection."
+    }
+  ],
+  "registration": {
+    "enabled": false,
+    "heading": "Attendee registration",
+    "url": "",
+    "details": ""
+  },
+  "registrationFees": [],
+  "vendorRegistration": {
+    "enabled": true,
+    "heading": "Vendor & sponsor interest form",
+    "url": "https://redmondhindutempleandculturalcenter.org/register-vendor/",
+    "details": "Scan to connect with our team and explore vendor and sponsorship opportunities."
+  },
+  "activities": [
+    {
+      "title": "Host a vendor stall",
+      "details": "Showcase products or services in a lively festival marketplace."
+    },
+    {
+      "title": "Community reach",
+      "details": "Build meaningful connections with local families and community members."
+    },
+    {
+      "title": "Promote your business",
+      "details": "Increase awareness through event-centered promotion."
+    },
+    {
+      "title": "Promotional flyers",
+      "details": "Share approved promotional materials with event visitors."
+    },
+    {
+      "title": "Temple advertising",
+      "details": "Explore visibility opportunities through temple communication channels."
+    },
+    {
+      "title": "Event recognition",
+      "details": "Eligible sponsors may be recognized on event promotional materials."
+    }
+  ],
+  "eventFeatures": [],
+  "highlights": [],
+  "sponsorship": {
+    "mode": "none"
+  },
+  "contacts": [
+    {
+      "type": "Phone",
+      "label": "Phone",
+      "value": "425-766-3352"
+    },
+    {
+      "type": "Email",
+      "label": "Email",
+      "value": "rhtccinfo@gmail.com"
+    }
+  ],
+  "callsToAction": [
+    {
+      "label": "Partner with us",
+      "value": "Scan the interest-form QR code",
+      "note": "Our team will follow up with available options."
+    }
+  ],
+  "footer": "Let’s celebrate culture, strengthen community, and grow together.",
+  "visualSubject": "Create a polished, welcoming Indian community partnership flyer for potential vendors and sponsors of Raas Garba & Dandiya Night. Make the business opportunity the primary story while retaining a tasteful sense of the colorful Garba celebration. Show a refined festival marketplace with diverse Indian families, attractive vendor stalls, local business owners warmly greeting community members, elegant product displays, and subtle Garba dancers and warm event lights in the background. Use rich, detailed, full-color miniature illustrations for the six opportunity cards: a beautifully decorated vendor stall, connected community figures, a polished business megaphone or storefront promotion display, a tasteful stack of colorful promotional flyers, an elegant temple notice display, and a premium event flyer or recognition badge. Avoid flat monochrome glyphs and generic circular icon badges. Keep every illustration dimensional, sophisticated, culturally warm, and immediately recognizable at small size. Give Calling Vendors & Sponsors the strongest hierarchy, followed by the partnership message, event date and venue, opportunity cards, contact details, and one prominent Vendor & sponsor interest form call-to-action immediately to the left of the protected QR area. Do not imply guaranteed attendance, sales, exclusivity, or fixed sponsorship benefits. Keep decorative areas free of invented words, logos, slogans, or text-bearing signs. Frame the composition with marigolds, mango leaves, diyas, subtle Indian textile patterns, and restrained antique-gold ornament. Use warm ivory, deep kumkum red, temple jade, marigold orange, and antique gold. Preserve generous phone-readable space for all supplied copy. The pre-embedded pure-white square at the bottom right is mandatory and must remain completely untouched, solid white, square, and fully visible; do not paint, decorate, resize, move, crop, outline, write in, or place artwork over any part of it. Reserve a deep kumkum red or temple jade call-to-action panel around that bottom-right square, maintaining a continuous dark gutter on all four sides so the white square never touches a white, ivory, cream, or pale panel.",
+  "palette": "kumkum-marigold",
+  "layout": "balanced"
+}

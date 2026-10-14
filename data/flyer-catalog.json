@@ -1,6 +1,48 @@
 {
-  "version": 34,
+  "version": 39,
   "defaultPresetId": "ganesh-utsav",
+  "presetOverrides": [
+    {
+      "idPrefixes": [
+        "navratri-day-3-",
+        "navratri-day-4-",
+        "navratri-day-5-",
+        "navratri-day-6-",
+        "navratri-day-7-",
+        "navratri-day-8-",
+        "navratri-day-9-"
+      ],
+      "values": {
+        "contacts": [
+          {
+            "type": "Phone",
+            "label": "Temple",
+            "value": "425-766-3352"
+          },
+          {
+            "type": "Phone",
+            "label": "Acharya Pandit Santosh Tripathi Ji",
+            "value": "+1 (425) 429-0177"
+          },
+          {
+            "type": "Phone",
+            "label": "Acharya Pandit Manoj Tripathi Ji",
+            "value": "+1 (425) 389-5835"
+          },
+          {
+            "type": "Website",
+            "label": "Website",
+            "value": "www.rhtcc.org"
+          },
+          {
+            "type": "Email",
+            "label": "Email",
+            "value": "rhtccinfo@gmail.com"
+          }
+        ]
+      }
+    }
+  ],
   "organization": {
     "organizers": [
       {

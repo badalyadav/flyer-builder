@@ -66,9 +66,40 @@ def _load_presets() -> list[dict[str, Any]]:
     )
 
 
+def _apply_preset_overrides(
+    presets: list[dict[str, Any]],
+    overrides: object,
+) -> list[dict[str, Any]]:
+    if overrides is None:
+        return presets
+    if not isinstance(overrides, list):
+        raise CatalogError("Flyer catalog presetOverrides must be a list.")
+    updated = []
+    for preset in presets:
+        merged = preset
+        for rule in overrides:
+            if not isinstance(rule, dict):
+                raise CatalogError("Each preset override must be an object.")
+            prefixes = rule.get("idPrefixes")
+            values = rule.get("values")
+            if (
+                not isinstance(prefixes, list)
+                or not all(isinstance(prefix, str) and prefix for prefix in prefixes)
+                or not isinstance(values, dict)
+            ):
+                raise CatalogError(
+                    "Each preset override must define idPrefixes and values."
+                )
+            if any(preset["id"].startswith(prefix) for prefix in prefixes):
+                merged = {**merged, **values}
+        updated.append(merged)
+    return updated
+
+
 def load_flyer_catalog() -> dict[str, Any]:
     catalog = _load_configuration()
-    presets = _load_presets()
+    preset_overrides = catalog.pop("presetOverrides", None)
+    presets = _apply_preset_overrides(_load_presets(), preset_overrides)
     if catalog["defaultPresetId"] not in {preset["id"] for preset in presets}:
         raise CatalogError("The default flyer preset does not exist.")
     return {**catalog, "presets": presets}

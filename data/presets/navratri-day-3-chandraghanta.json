@@ -13,18 +13,27 @@
     "dayLabel": "Tuesday",
     "startDate": "2026-10-13",
     "endDate": "",
-    "startTime": "18:00",
+    "startTime": "16:30",
     "endTime": "20:00",
     "recurrence": ""
   },
   "schedule": [
     {
       "date": "",
+      "startTime": "16:30",
+      "endTime": "18:00",
+      "title": "Shri Sundarkand Path",
+      "section": "Regular Tuesday Program",
+      "devotion": "",
+      "description": "Every Tuesday"
+    },
+    {
+      "date": "",
       "startTime": "18:00",
       "endTime": "",
       "title": "Puja",
-      "section": "Program",
-      "devotion": "Maa Chandraghanta",
+      "section": "Navratri Program",
+      "devotion": "",
       "description": ""
     },
     {
@@ -32,7 +41,7 @@
       "startTime": "18:30",
       "endTime": "",
       "title": "Mata ki Chawki",
-      "section": "Program",
+      "section": "Navratri Program",
       "devotion": "",
       "description": ""
     },
@@ -41,7 +50,7 @@
       "startTime": "20:00",
       "endTime": "",
       "title": "Aarti & Mahaprasad",
-      "section": "Program",
+      "section": "Navratri Program",
       "devotion": "",
       "description": ""
     }
@@ -56,7 +65,7 @@
     }
   ],
   "footer": "Courage • Protection • Inner Peace",
-  "visualSubject": "Create a majestic yet peaceful devotional portrait of Maa Chandraghanta as the single central divine figure. Show her riding a lion, with traditional multiple arms carrying symbolic weapons and a lotus, one hand raised in blessing, and the distinctive golden half-moon shaped like a bell upon her forehead. Suggest the resonant protection of her sacred bell through subtle concentric golden light and retreating shadows, not literal text or violence. Her composed warrior presence should balance courage and protection with profound inner peace. Add temple bells, marigold garlands, red hibiscus, mango-leaf torans and glowing diyas against a luminous dawn sky. Keep the iconography traditional, elegant, non-violent and culturally respectful; do not add other goddesses or duplicate divine figures. Red is the recognized 2026 Day 3 Navratri color: make auspicious red the dominant visual tone in her attire, hibiscus flowers and major structural forms, balanced by warm ivory and restrained antique gold. Preserve generous high-contrast space for her name, Day 3, Tuesday, October 13, 2026 and the three-item evening program. Under Sponsored by, display exactly Shivam Goel, Nikita Khandelwal and Viaan Goel with equal prominence. Do not invent or add a family name, household label, honorific, title or relationship.",
+  "visualSubject": "Create a majestic yet peaceful devotional portrait of Maa Chandraghanta as the single central divine figure. Show her riding a lion, with traditional multiple arms carrying symbolic weapons and a lotus, one hand raised in blessing, and the distinctive golden half-moon shaped like a bell upon her forehead. Suggest the resonant protection of her sacred bell through subtle concentric golden light and retreating shadows, not literal text or violence. Her composed warrior presence should balance courage and protection with profound inner peace. Add temple bells, marigold garlands, red hibiscus, mango-leaf torans and glowing diyas against a luminous dawn sky. Keep the iconography traditional, elegant, non-violent and culturally respectful; do not add other goddesses or duplicate divine figures. Red is the recognized 2026 Day 3 Navratri color: make auspicious red the dominant visual tone in her attire, hibiscus flowers and major structural forms, balanced by warm ivory and restrained antique gold. Preserve generous high-contrast space for her name and Day 3, Tuesday, October 13, 2026. Clearly separate the regular Tuesday program from the Navratri program: show Shri Sundarkand Path, Every Tuesday, 4:30 PM–6:00 PM in its own compact panel, followed by the Navratri program beginning at 6:00 PM. Do not show any Devotion label in either program panel. Do not merge Sundarkand Path into the Navratri Puja or imply that it is a special Navratri-only activity. Use a polished traditional devotional-calendar portrait of Hanuman Ji in the Sundarkand panel, consistent with the project's Sundarkand Path flyer artwork: unmistakable vanara features, devotional tilak, golden crown and sacred ornaments, humble folded hands and a warm divine halo. Do not depict Hanuman Ji as a human prince, generic young man or feminine figure. Under Sponsored by, display exactly Shivam Goel, Nikita Khandelwal and Viaan Goel with equal prominence. Do not invent or add a family name, household label, honorific, title or relationship.",
   "palette": "navratri-red",
   "layout": "hero-top"
 }

@@ -1,11 +1,11 @@
 {
   "id": "raas-garba-dandiya-night",
-  "name": "Raas Garba & Dandiya Night with DJ",
+  "name": "Raas Garba & Dandiya Night with DJ Bhatiya",
   "description": "A community Garba night with attendee registration, ticket tiers, a Diwali Bazaar vendor call, food, photo booth, games and prizes, and dandiya sticks.",
   "flyerType": "event",
   "event": {
     "title": "Raas Garba & Dandiya Night",
-    "subtitle": "with DJ & Special Laser Lights",
+    "subtitle": "with DJ Bhatiya & Special Laser Lights",
     "category": "Large festival and community cultural event",
     "description": "Join us for an evening of Raas, Garba, Dandiya, music, dance, Diwali shopping, delicious vegetarian food, games, prizes, and festive fun."
   },
@@ -28,7 +28,7 @@
       "date": "",
       "startTime": "17:00",
       "endTime": "21:00",
-      "title": "Raas, Garba, Dandiya & DJ",
+      "title": "Raas, Garba, Dandiya & DJ Bhatiya",
       "section": "Dance floor",
       "devotion": "",
       "description": "Music, dancing, and festive community fun throughout the evening."
@@ -75,7 +75,7 @@
   },
   "activities": [
     {
-      "title": "DJ Bhatia",
+      "title": "DJ Bhatiya",
       "details": "Special DJ lights."
     },
     {
@@ -118,7 +118,7 @@
   ],
   "callsToAction": [],
   "footer": "Join us for an evening of Raas, Garba, Dandiya, music, dance, and festive fun!",
-  "visualSubject": "Create a richly detailed, joyful Community Garba and Dandiya Night scene filled with people dancing together. Celebrate the cultural diversity of India through a broad mix of festive regional attire from across the country: varied saree drapes, lehengas and chaniya cholis, salwar suits, kurtas, kediyus, dhotis, veshtis, turbans, dupattas, jewelry, embroidery, woven textiles, colors, and patterns. Show a diverse community of distinct individuals and groups performing lively, interesting Garba and Dandiya steps: turning circles, coordinated claps, crossed sticks, sweeping arm movements, spinning fabric, expressive silhouettes, and layered group formations. Fill the background and middle distance with many more participants joining the dance, watching, celebrating, and creating a strong sense of shared community energy. Avoid duplicated faces, outfits, bodies, or mirrored poses. The figures do not need to be photorealistic; use an artistic, expressive festival-illustration style with graceful stylization, rhythmic shapes, decorative motion, and vivid movement while keeping people warm, joyful, and recognizable. Include a tasteful DJ setup and warm dance-floor lights in the background. Publicize the Diwali Bazaar as a lively non-food shopping experience with attractive vendor stalls, festive gifts, clothing, jewelry, decor, and community activity. Add inviting visual cues for delicious vegetarian food, a festive photo booth, games and prizes, and dandiya sticks available. In the Event Highlights row, use rich, detailed, full-color miniature festival illustrations rather than flat glyphs, monochrome symbols, or generic circular icon badges: show polished DJ headphones with a small illuminated mixer for DJ Bhatia, an appetizing Indian vegetarian thali with several distinct dishes, layered colorful embroidered shopping bags for the Diwali Bazaar, a dimensional vintage-style camera with lens highlights for the photo booth, a gleaming gold trophy with celebratory accents for games and prizes, and crossed multicolored decorated dandiya sticks. Keep all six illustrations stylistically consistent, crisp, dimensional, and immediately recognizable at small size. Keep the decorative festival scene outside the designated copy panels entirely free of words, letters, slogans, and text-bearing signs; do not repeat event-description words such as music, dance, or community as background signage. Frame the scene with marigold garlands, hanging brass bells, mango leaves, rangoli, diyas, and Indian textile patterns. Use warm ivory, deep kumkum red, temple jade, marigold orange, and antique gold. Preserve generous high-contrast space for the title, date and time, school venue, attendee registration and fee structure, the separate vendor call, both QR codes, and activities; keep the attendee and vendor registration panels unmistakably distinct. Two protected white QR squares are mandatory: preserve the attendee-registration square at the lower left and the vendor-registration square at the lower right, both at their original size and position. Isolate each white square on all four sides with a continuous deep kumkum red or temple jade gutter; do not place either square inside or touching any white, ivory, cream, or pale registration panel.",
+  "visualSubject": "Create a richly detailed, joyful Community Garba and Dandiya Night scene filled with people dancing together. Celebrate the cultural diversity of India through a broad mix of festive regional attire from across the country: varied saree drapes, lehengas and chaniya cholis, salwar suits, kurtas, kediyus, dhotis, veshtis, turbans, dupattas, jewelry, embroidery, woven textiles, colors, and patterns. Show a diverse community of distinct individuals and groups performing lively, interesting Garba and Dandiya steps: turning circles, coordinated claps, crossed sticks, sweeping arm movements, spinning fabric, expressive silhouettes, and layered group formations. Fill the background and middle distance with many more participants joining the dance, watching, celebrating, and creating a strong sense of shared community energy. Avoid duplicated faces, outfits, bodies, or mirrored poses. The figures do not need to be photorealistic; use an artistic, expressive festival-illustration style with graceful stylization, rhythmic shapes, decorative motion, and vivid movement while keeping people warm, joyful, and recognizable. Include a tasteful DJ setup and warm dance-floor lights in the background. Publicize the Diwali Bazaar as a lively non-food shopping experience with attractive vendor stalls, festive gifts, clothing, jewelry, decor, and community activity. Add inviting visual cues for delicious vegetarian food, a festive photo booth, games and prizes, and dandiya sticks available. In the Event Highlights row, use rich, detailed, full-color miniature festival illustrations rather than flat glyphs, monochrome symbols, or generic circular icon badges: show polished DJ headphones with a small illuminated mixer for DJ Bhatiya, an appetizing Indian vegetarian thali with several distinct dishes, layered colorful embroidered shopping bags for the Diwali Bazaar, a dimensional vintage-style camera with lens highlights for the photo booth, a gleaming gold trophy with celebratory accents for games and prizes, and crossed multicolored decorated dandiya sticks. Keep all six illustrations stylistically consistent, crisp, dimensional, and immediately recognizable at small size. Keep the decorative festival scene outside the designated copy panels entirely free of words, letters, slogans, and text-bearing signs; do not repeat event-description words such as music, dance, or community as background signage. Frame the scene with marigold garlands, hanging brass bells, mango leaves, rangoli, diyas, and Indian textile patterns. Use warm ivory, deep kumkum red, temple jade, marigold orange, and antique gold. Preserve generous high-contrast space for the title, date and time, school venue, attendee registration and fee structure, the separate vendor call, both QR codes, and activities; keep the attendee and vendor registration panels unmistakably distinct. Two protected white QR squares are mandatory: preserve the attendee-registration square at the lower left and the vendor-registration square at the lower right, both at their original size and position. Isolate each white square on all four sides with a continuous deep kumkum red or temple jade gutter; do not place either square inside or touching any white, ivory, cream, or pale registration panel.",
   "palette": "kumkum-marigold",
   "layout": "schedule-first"
 }

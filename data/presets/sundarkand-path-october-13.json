@@ -1,0 +1,53 @@
+{
+  "id": "sundarkand-path-october-13",
+  "name": "Shri SundarKand Path — October 13",
+  "description": "Today's dated instance of the recurring Tuesday Shri SundarKand Path.",
+  "flyerType": "recurring",
+  "event": {
+    "title": "Shri SundarKand Path",
+    "subtitle": "राम काज कीन्हें बिनु मोहि कहाँ विश्राम॥",
+    "category": "Recurring devotional program",
+    "description": "Join us today for the regular Tuesday Shri SundarKand Path."
+  },
+  "occurrence": {
+    "dayLabel": "Tuesday",
+    "startDate": "2026-10-13",
+    "endDate": "",
+    "startTime": "16:30",
+    "endTime": "18:00",
+    "recurrence": "Every Tuesday"
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "16:30",
+      "endTime": "18:00",
+      "title": "Shri SundarKand Path",
+      "section": "",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "open",
+    "heading": "Call for Sponsors",
+    "phone": "+1 (425) 766-3352",
+    "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"
+  },
+  "contacts": [
+    {
+      "type": "Website",
+      "label": "Website",
+      "value": "www.rhtcc.org"
+    },
+    {
+      "type": "Email",
+      "label": "Email",
+      "value": "rhtccinfo@gmail.com"
+    }
+  ],
+  "footer": "प्रबिसि नगर कीजे सब काजा। हृदयँ राखि कोसलपुर राजा॥",
+  "visualSubject": "Create a premium dedicated Sundarkand Path flyer for today's specific occurrence. Feature one large, authentic and unmistakable Shri Hanuman Ji as the devotional hero, using polished traditional Indian calendar-art iconography: clear vanara facial features, devotional tilak, golden crown and sacred ornaments, powerful yet humble posture, folded hands or one hand over the heart, a visible gada and a warm divine halo. Do not depict Hanuman Ji as a generic human prince, ordinary young man or feminine figure. Evoke the Sundarkand story through one harmonious landscape with Hanuman Ji's ocean crossing, Ashok Vatika and Mata Sita receiving Shri Ram's ring as restrained supporting scenes rather than a crowded collage. Preserve generous high-contrast space for Tuesday, October 13, 2026, Every Tuesday and 4:30 PM–6:00 PM. Show the time exactly once in the program and do not include a Devotion label. Keep the tone reverent, uplifting and phone-readable, using deep saffron, vermilion, maroon, warm cream, antique gold and restrained celestial blue without neon colors.",
+  "palette": "maroon-gold",
+  "layout": "hero-top"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "navratri-day-9-siddhidatri-somil-uppal-group",
+  "name": "Navratri Day 9 — Maa Siddhidatri — Somil Uppal Group",
+  "description": "A Day 9 Maa Siddhidatri flyer exclusively sponsored by Somil Uppal, Shefali Uppal and Aarsi Uppal.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Siddhidatri",
+    "subtitle": "माँ सिद्धिदात्री • Shardiya Navratri Day 9",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Complete the Navdurga journey with the bestower of siddhis, representing spiritual attainment, fulfillment and completion."
+  },
+  "occurrence": {
+    "dayLabel": "Monday",
+    "startDate": "2026-10-19",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {"date": "", "startTime": "18:00", "endTime": "", "title": "Puja", "section": "Program", "devotion": "Maa Siddhidatri", "description": ""},
+    {"date": "", "startTime": "18:30", "endTime": "", "title": "Mata ki Chawki", "section": "Program", "devotion": "", "description": ""},
+    {"date": "", "startTime": "19:00", "endTime": "", "title": "Kanjak Puja", "section": "Special Observance", "devotion": "", "description": ""},
+    {"date": "", "startTime": "20:00", "endTime": "", "title": "Aarti & Mahaprasad", "section": "Program", "devotion": "", "description": ""}
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored by"
+  },
+  "sponsors": [
+    {"name": "Somil Uppal • Shefali Uppal • Aarsi Uppal"}
+  ],
+  "contacts": [
+    {"type": "Phone", "label": "Temple", "value": "425-766-3352"},
+    {"type": "Phone", "label": "Acharya Pandit Santosh Tripathi Ji", "value": "+1 (425) 429-0177"},
+    {"type": "Phone", "label": "Acharya Pandit Manoj Tripathi Ji", "value": "+1 (425) 389-5835"},
+    {"type": "Website", "label": "Website", "value": "www.rhtcc.org"},
+    {"type": "Email", "label": "Email", "value": "rhtccinfo@gmail.com"}
+  ],
+  "footer": "Spiritual Attainment • Fulfillment • Completion",
+  "visualSubject": "Create a transcendent yet welcoming devotional portrait of Maa Siddhidatri as the single central divine figure, seated upon a fully opened lotus. Show her traditional four arms holding a discus, conch, mace and lotus, with a serene compassionate expression and a radiant mandala of nine subtle lotus petals behind her to symbolize completion of the Navdurga journey. Suggest the granting of siddhis through streams of soft golden light. Add blooming lotuses, marigold garlands, mango-leaf torans, a sacred kalash and a ceremonial circle of glowing diyas. Keep the iconography traditional, elegant and culturally respectful. Include a small respectful Kanjak Puja motif without crowding the Goddess. Make luminous peacock green dominant, balanced by warm ivory, deep teal and restrained antique gold. Preserve clear space for Day 9, Monday, October 19, 2026, the program and 7:00 PM Kanjak Puja. Under Sponsored by, show exactly Somil Uppal, Shefali Uppal and Aarsi Uppal as the only sponsor names. Do not add any other sponsor or group. Include one compact readable contact area with the temple phone, website and email plus both Acharya contacts exactly as supplied.",
+  "palette": "navratri-peacock-green",
+  "layout": "schedule-first"
+}
