@@ -164,6 +164,22 @@ class AppTests(unittest.TestCase):
         self.assertIn("Best Dress", garba["activities"][4]["details"])
         self.assertEqual(garba["eventFeatures"], [])
         self.assertEqual(garba["callsToAction"], [])
+        self.assertIn(
+            {
+                "type": "Phone",
+                "label": "Acharya Pandit Santosh Tripathi Ji",
+                "value": "+1 (425) 429-0177",
+            },
+            garba["contacts"],
+        )
+        self.assertIn(
+            {
+                "type": "Phone",
+                "label": "Acharya Pandit Manoj Tripathi Ji",
+                "value": "+1 (425) 389-5835",
+            },
+            garba["contacts"],
+        )
         outreach = presets["raas-garba-vendor-sponsor-outreach"]
         self.assertEqual(outreach["event"]["title"], "Calling Vendors & Sponsors")
         self.assertEqual(
