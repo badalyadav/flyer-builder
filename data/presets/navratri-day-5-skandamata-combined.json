@@ -1,0 +1,65 @@
+{
+  "id": "navratri-day-5-skandamata-combined",
+  "name": "Navratri Day 5 — Maa Skandamata — Combined Sponsors",
+  "description": "A Day 5 Maa Skandamata flyer presenting both sponsor families with equal prominence.",
+  "flyerType": "event",
+  "event": {
+    "title": "Maa Skandamata",
+    "subtitle": "माँ स्कंदमाता • Shardiya Navratri Day 5",
+    "category": "Shri Shardiya Navratri Mahotsav",
+    "description": "Honor the mother of Skanda, whose nurturing presence represents motherly compassion, protection and wisdom."
+  },
+  "occurrence": {
+    "dayLabel": "Thursday",
+    "startDate": "2026-10-15",
+    "endDate": "",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "18:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Skandamata",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "18:30",
+      "endTime": "",
+      "title": "Mata ki Chawki",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored equally by"
+  },
+  "sponsors": [
+    {
+      "name": "Mr. Manish Kumar, Mrs. Anika Sinha & Family"
+    },
+    {
+      "name": "Mr. Tarun Punchi, Mrs. Surbhi Punchi & Family"
+    }
+  ],
+  "footer": "Motherly Compassion • Protection • Nurturing Wisdom",
+  "visualSubject": "Create a tender, regal devotional portrait of Maa Skandamata as the central divine figure, seated upon a lion and holding child Skanda securely on her lap. Show her traditional four arms with two lotus flowers, one protective blessing gesture and one arm lovingly supporting Skanda. Place a soft lotus halo behind mother and child, with a peaceful temple garden, blooming lotuses, white jasmine, marigold garlands, mango-leaf torans and glowing diyas. Keep the iconography traditional, elegant and culturally respectful. Make radiant yellow the dominant visual tone, grounded by deep ochre text with warm ivory and restrained orange-gold accents. Preserve clear high-contrast space for her name, Day 5, Thursday, October 15, 2026 and the three-item evening program. Under Sponsored equally by, create two matching sponsor panels of exactly equal size, visual weight, typography and prominence. Put exactly Mr. Manish Kumar, Mrs. Anika Sinha & Family in one panel and exactly Mr. Tarun Punchi, Mrs. Surbhi Punchi & Family in the other. Do not merge the families into one line and do not add any other sponsor names.",
+  "palette": "navratri-yellow",
+  "layout": "hero-left"
+}

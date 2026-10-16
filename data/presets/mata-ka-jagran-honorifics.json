@@ -1,0 +1,80 @@
+{
+  "id": "mata-ka-jagran-honorifics",
+  "name": "Mata Ka Jagran — Honorifics",
+  "description": "A devotional Mata Ka Jagran flyer with honorifics on all sponsor and singer names.",
+  "flyerType": "event",
+  "event": {
+    "title": "Mata Ka Jagran",
+    "subtitle": "माता का जागरण",
+    "category": "Devotional night vigil",
+    "description": "Join us for an evening of Maa Durga devotion, bhajans, prayer, Aarti, Mahaprasad, and Jagran."
+  },
+  "occurrence": {
+    "dayLabel": "Friday",
+    "startDate": "2026-10-16",
+    "endDate": "",
+    "startTime": "20:00",
+    "endTime": "",
+    "recurrence": ""
+  },
+  "schedule": [
+    {
+      "date": "",
+      "startTime": "20:00",
+      "endTime": "",
+      "title": "Puja",
+      "section": "Program",
+      "devotion": "Maa Durga",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "20:30",
+      "endTime": "",
+      "title": "Aarti & Mahaprasad",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    },
+    {
+      "date": "",
+      "startTime": "21:00",
+      "endTime": "",
+      "title": "Jagran Starts",
+      "section": "Program",
+      "devotion": "",
+      "description": ""
+    }
+  ],
+  "sponsorship": {
+    "mode": "named",
+    "heading": "Sponsored equally by"
+  },
+  "sponsors": [
+    {
+      "name": "Mr. Deepak Bansal, Mrs. Sugandha Bansal & Family"
+    },
+    {
+      "name": "Mrs. Sudha Mahajan, Mr. Rahul Gupta & Family"
+    },
+    {
+      "name": "Mr. Vinod Seth, Mr. Rohit Seth, Mrs. Sumi Seth & Family"
+    },
+    {
+      "name": "Mr. Rohit Raj, Mrs. Manisha Raj & Family"
+    },
+    {
+      "name": "Mr. Deepak Bansal, Mrs. Garima Bansal & Family"
+    }
+  ],
+  "activities": [
+    {
+      "title": "Program Singers",
+      "details": "Mr. Rajesh Malhotra & Mr. Satnam Singh"
+    }
+  ],
+  "footer": "Jai Mata Di",
+  "visualSubject": "Create a radiant, reverent Mata Ka Jagran announcement centered on one dignified traditional depiction of Maa Durga seated upon her lion, with a compassionate expression, luminous red attire, a golden crown and a warm divine aura. Set the scene inside an elegant temple mandap at night, framed by red and gold drapery, marigold garlands, mango-leaf torans, temple bells, lotus motifs, rows of glowing diyas and soft moonlit blue accents. Suggest the joyful all-night devotional vigil with a small respectful group of devotees singing Mata bhajans using harmonium, dholak, manjira and hand claps; keep them secondary to Maa Durga. Use deep Mata red and crimson as dominant colors, supported by warm ivory, marigold orange, antique gold and restrained midnight blue. Place REDMOND HINDU TEMPLE & CULTURAL CENTER as a prominent high-contrast organizer header across the top. Preserve clear space for Mata Ka Jagran, माता का जागरण, Friday, October 16, 2026, the venue and program. List the program exactly as three separate lines: 8:00 PM — Puja; 8:30 PM — Aarti & Mahaprasad; 9:00 PM — Jagran Starts. Add a clearly readable separate line: Program Singers — Mr. Rajesh Malhotra & Mr. Satnam Singh. Create a distinct Sponsored equally by section with five equal groups in this exact order: Mr. Deepak Bansal, Mrs. Sugandha Bansal & Family; Mrs. Sudha Mahajan, Mr. Rahul Gupta & Family; Mr. Vinod Seth, Mr. Rohit Seth, Mrs. Sumi Seth & Family; Mr. Rohit Raj, Mrs. Manisha Raj & Family; Mr. Deepak Bansal, Mrs. Garima Bansal & Family. Make all sponsor names noticeably large, using the full height and width of each sponsor panel. Expand the sponsor section vertically if required and reduce ornament before reducing name size. Keep both Bansal groups distinct, use equal typography and prominence, and never omit or abbreviate a name.",
+  "palette": "kumkum-marigold",
+  "layout": "schedule-first"
+}

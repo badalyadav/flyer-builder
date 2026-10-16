@@ -61,7 +61,7 @@ class AppTests(unittest.TestCase):
     def test_flyer_catalog_loads_json_presets(self):
         response = self.client.get("/api/flyer-catalog")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json["version"], 39)
+        self.assertEqual(response.json["version"], 43)
         self.assertEqual(response.json["defaultPresetId"], "ganesh-utsav")
         self.assertEqual(response.json["organization"]["sponsorship"]["mode"], "open")
         self.assertIn(
@@ -74,7 +74,7 @@ class AppTests(unittest.TestCase):
         )
         ordered_preset_ids = [item["id"] for item in response.json["presets"]]
         presets = {item["id"]: item for item in response.json["presets"]}
-        self.assertEqual(len(presets), 31)
+        self.assertEqual(len(presets), 33)
         self.assertNotIn("navratri-dandiya", presets)
         self.assertEqual(presets["ganesh-utsav"]["event"]["title"], "Ganesh Utsav")
         visarjan = presets["ganpati-visarjan"]
@@ -158,10 +158,14 @@ class AppTests(unittest.TestCase):
                 "Diwali Bazaar",
                 "Photo booth",
                 "Games with prizes",
-                "Dandiya sticks available",
+                "Dandiya sticks — $5",
             ],
         )
         self.assertIn("Best Dress", garba["activities"][4]["details"])
+        self.assertEqual(
+            garba["activities"][5]["details"],
+            "Available at the event for a nominal fee.",
+        )
         self.assertEqual(garba["eventFeatures"], [])
         self.assertEqual(garba["callsToAction"], [])
         self.assertIn(
@@ -199,42 +203,60 @@ class AppTests(unittest.TestCase):
         self.assertEqual(
             [(item["startTime"], item["title"]) for item in jagran["schedule"]],
             [
-                ("19:00", "Pooja (Maata Ki Chowki)"),
-                ("19:30", "Aarti & Mahaprasad"),
-                ("20:00", "Jagran Starts"),
+                ("20:00", "Puja"),
+                ("20:30", "Aarti & Mahaprasad"),
+                ("21:00", "Jagran Starts"),
             ],
         )
         self.assertEqual(
             jagran["sponsors"],
             [
-                {"name": "Sudha Mahajan • Rahul Gupta"},
                 {
-                    "name": "Vinod Seth • Rohit Seth • Sumi Seth • Shagun Seth • "
-                    "Shubh Seth"
+                    "name": "Deepak Bansal, Sugandha Bansal & Family"
+                },
+                {"name": "Sudha Mahajan, Rahul Gupta & Family"},
+                {
+                    "name": "Vinod Seth, Rohit Seth, Sumi Seth & Family"
                 },
                 {
-                    "name": "Rohit Raj • Manisha Raj • Ishaani Raj • Ishika Raj"
+                    "name": "Rohit Raj, Manisha Raj & Family"
                 },
                 {
-                    "name": "Deepak Bansal • Sugandha Bansal • Ishan Bansal • "
-                    "Ishita Bansal"
-                },
-                {
-                    "name": "Deepak Bansal • Garima Bansal • Dhruv Bansal • "
-                    "Aryan Bansal"
+                    "name": "Deepak Bansal, Garima Bansal & Family"
                 },
             ],
         )
         self.assertEqual(jagran["sponsorship"]["heading"], "Sponsored equally by")
+        self.assertEqual(
+            jagran["activities"],
+            [{"title": "Program Singers", "details": "Rajesh Malhotra & Satnam Singh"}],
+        )
         self.assertIn(
-            "Do not change, merge or omit these program lines",
+            "List the program exactly as three separate lines",
             jagran["visualSubject"],
         )
         self.assertEqual(jagran["palette"], "kumkum-marigold")
         self.assertEqual(jagran["layout"], "schedule-first")
         self.assertIn(
-            "REDMOND HINDU TEMPLE & CULTURAL CENTER as one prominent",
+            "REDMOND HINDU TEMPLE & CULTURAL CENTER as a prominent",
             jagran["visualSubject"],
+        )
+        jagran_honorifics = presets["mata-ka-jagran-honorifics"]
+        self.assertEqual(jagran_honorifics["schedule"], jagran["schedule"])
+        self.assertEqual(
+            jagran_honorifics["activities"],
+            [
+                {
+                    "title": "Program Singers",
+                    "details": "Mr. Rajesh Malhotra & Mr. Satnam Singh",
+                }
+            ],
+        )
+        self.assertTrue(
+            all(
+                "Mr." in sponsor["name"] or "Mrs." in sponsor["name"]
+                for sponsor in jagran_honorifics["sponsors"]
+            )
         )
         recurring = {
             preset_id: preset
@@ -651,12 +673,7 @@ class AppTests(unittest.TestCase):
         )
         self.assertEqual(
             navratri_days[4]["sponsors"],
-            [
-                {
-                    "name": "Tarun Punchi • Surbhi Punchi • Lavyaa Punchi • "
-                    "Gunit Punchi"
-                },
-            ],
+            [{"name": "Mr. Tarun Punchi, Mrs. Surbhi Punchi & Family"}],
         )
         self.assertEqual(
             navratri_days[5]["sponsorship"]["heading"],
@@ -779,7 +796,7 @@ class AppTests(unittest.TestCase):
             self.assertIn("Shardiya Navratri", profile["event"]["subtitle"])
             self.assertNotIn("Chaitra", str(profile))
             sponsor_names = " ".join(item["name"] for item in profile["sponsors"])
-            if index != 2:
+            if index not in (2, 5):
                 self.assertNotRegex(sponsor_names, r"\b(?:Mr|Mrs|Ms)\.")
             navratri_schedule = [
                 row for row in profile["schedule"]
@@ -885,7 +902,7 @@ class AppTests(unittest.TestCase):
         skandamata_variant = presets["navratri-day-5-skandamata-manish-anika"]
         self.assertEqual(
             skandamata_variant["sponsors"],
-            [{"name": "Manish Kumar & Anika"}],
+            [{"name": "Mr. Manish Kumar, Mrs. Anika Sinha & Family"}],
         )
         self.assertEqual(
             skandamata_variant["occurrence"],
@@ -902,6 +919,22 @@ class AppTests(unittest.TestCase):
         self.assertEqual(
             skandamata_variant["layout"],
             presets["navratri-day-5-skandamata"]["layout"],
+        )
+        skandamata_combined = presets["navratri-day-5-skandamata-combined"]
+        self.assertEqual(
+            skandamata_combined["sponsorship"]["heading"],
+            "Sponsored equally by",
+        )
+        self.assertEqual(
+            skandamata_combined["sponsors"],
+            [
+                {"name": "Mr. Manish Kumar, Mrs. Anika Sinha & Family"},
+                {"name": "Mr. Tarun Punchi, Mrs. Surbhi Punchi & Family"},
+            ],
+        )
+        self.assertEqual(
+            skandamata_combined["contacts"],
+            day_9_contacts,
         )
 
     def test_generate_requires_api_key(self):
