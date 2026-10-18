@@ -48,8 +48,21 @@ def _load_presets() -> list[dict[str, Any]]:
             raise CatalogError(f"Could not load {path.name}: {error}") from error
         if not isinstance(preset, dict) or not REQUIRED_PRESET_KEYS.issubset(preset):
             raise CatalogError(f"{path.name} is missing required preset fields.")
-        if preset["flyerType"] not in {"event", "recurring", "multi-day"}:
+        if preset["flyerType"] not in {"event", "recurring", "multi-day", "information"}:
             raise CatalogError(f"{path.name} has an unsupported flyerType.")
+        samples = preset.get("generationSamples")
+        if samples is not None and (
+            not isinstance(samples, list)
+            or len(samples) != 6
+            or any(
+                not isinstance(sample, dict)
+                or not isinstance(sample.get("palette"), str)
+                or not sample["palette"]
+                or sample.get("layout") not in {"balanced", "hero-top", "hero-left", "centered", "schedule-first"}
+                for sample in samples
+            )
+        ):
+            raise CatalogError(f"{path.name} generationSamples must define six palette/layout combinations.")
         if preset["id"] in seen_ids:
             raise CatalogError(f"Duplicate preset id: {preset['id']}.")
         seen_ids.add(preset["id"])

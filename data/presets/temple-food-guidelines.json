@@ -1,0 +1,39 @@
+{
+  "id": "temple-food-guidelines",
+  "name": "Temple Food Guidelines - A Gentle Reminder",
+  "description": "A warm, evergreen notice inviting devotees to help preserve the sanctity of our temple through mindful food choices.",
+  "flyerType": "information",
+  "event": {
+    "title": "A Gentle Reminder",
+    "subtitle": "Mindful offerings. Shared devotion.",
+    "category": "Warm, welcoming temple food guidelines",
+    "description": "Dear devotees, every thoughtful offering is an expression of love. To help preserve the sanctity of our temple, please do not bring any food containing the ingredients listed below."
+  },
+  "occurrence": {
+    "dayLabel": "",
+    "startDate": "",
+    "endDate": "",
+    "startTime": "",
+    "endTime": "",
+    "recurrence": ""
+  },
+  "schedule": [],
+  "activities": [
+    {
+      "title": "Please keep these ingredients out",
+      "details": "Eggs, onion, onion powder, garlic, garlic powder, and gelatin."
+    },
+    {
+      "title": "A little label-reading goes a long way",
+      "details": "Before buying or bringing snacks, chips, chocolates, cookies, or any other food for the temple, please check the full ingredient list."
+    }
+  ],
+  "sponsorship": {
+    "mode": "none"
+  },
+  "callsToAction": [],
+  "footer": "Thank you for your care and cooperation. Together, we honor the sacred space we share.",
+  "visualSubject": "Design an original, serene temple community notice with the warmth of a handwritten welcome and the clarity of a beautifully typeset editorial poster. Use a luminous warm-cream paper field for most of the canvas, deep maroon typography, and restrained antique-gold linework. Place the supplied official temple logo as a compact supporting mark near the top beside the organizer name. Make A Gentle Reminder the large, graceful headline, with its short subtitle directly beneath it. Use an airy architectural arch suggested by fine gold lines and a subtle lotus watermark, not a large pictorial hero. Reserve the central majority of the poster for large, exceptionally readable copy. Present the six excluded ingredients together in one prominent maroon panel with cream lettering, all six equally legible and none omitted. Beneath it, give the label-checking reminder its own open cream area. A small, tasteful illustration of a brass diya and lotus petals may anchor one lower corner, leaving ample breathing room around the thank-you message. Place the supplied temple address and all three contact methods in a neatly aligned footer. Avoid warning triangles, exclamation marks, speech bubbles, megaphones, copied decorative shapes, food photography, ingredient illustrations, festival schedules, donation appeals, and QR codes. The tone is caring and devotional rather than scolding. Render every supplied sentence exactly once, without adding slogans or extra text.",
+  "palette": "maroon-gold",
+  "layout": "centered"
+}

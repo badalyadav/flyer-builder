@@ -74,7 +74,7 @@ class AppTests(unittest.TestCase):
         )
         ordered_preset_ids = [item["id"] for item in response.json["presets"]]
         presets = {item["id"]: item for item in response.json["presets"]}
-        self.assertEqual(len(presets), 33)
+        self.assertEqual(len(presets), 34)
         self.assertNotIn("navratri-dandiya", presets)
         self.assertEqual(presets["ganesh-utsav"]["event"]["title"], "Ganesh Utsav")
         visarjan = presets["ganpati-visarjan"]
@@ -121,7 +121,7 @@ class AppTests(unittest.TestCase):
         self.assertEqual(garba["event"]["subtitle"], "with DJ Bhatiya & Special Laser Lights")
         self.assertEqual(
             garba["activities"][0],
-            {"title": "DJ Bhatiya", "details": "Special DJ lights."},
+            {"title": "Vegetarian food", "details": "Enjoy delicious vegetarian food."},
         )
         self.assertEqual(
             (garba["occurrence"]["startTime"], garba["occurrence"]["endTime"]),
@@ -129,17 +129,16 @@ class AppTests(unittest.TestCase):
         )
         self.assertEqual(
             [(item["startTime"], item["endTime"]) for item in garba["schedule"]],
-            [("17:00", "21:00")],
+            [],
         )
         self.assertEqual(garba["venue"]["name"], "Lake Washington High School")
         self.assertEqual(
             [(item["name"], item["price"]) for item in garba["registrationFees"]],
             [
-                ("Adult Early Bird", "$11"),
-                ("Group", "$10"),
-                ("Onsite", "$15"),
+                ("General entry (age 10+)", "$15"),
+                ("Group (5-10, age 10+)", "$12.75"),
                 ("Children under 10", "Free"),
-                ("Seniors above 65", "Free"),
+                ("Seniors (age 65+)", "Free"),
             ],
         )
         self.assertEqual(
@@ -153,19 +152,16 @@ class AppTests(unittest.TestCase):
         self.assertEqual(
             [item["title"] for item in garba["activities"]],
             [
-                "DJ Bhatiya",
-                "Delicious vegetarian food",
+                "Vegetarian food",
                 "Diwali Bazaar",
                 "Photo booth",
                 "Games with prizes",
                 "Dandiya sticks — $5",
             ],
         )
-        self.assertIn("Best Dress", garba["activities"][4]["details"])
-        self.assertEqual(
-            garba["activities"][5]["details"],
-            "Available at the event for a nominal fee.",
-        )
+        self.assertIn("Best Dress", garba["activities"][3]["details"])
+        self.assertEqual(garba["activities"][4]["details"], "Available at the event.")
+        self.assertTrue(garba["contactsInFootnote"])
         self.assertEqual(garba["eventFeatures"], [])
         self.assertEqual(garba["callsToAction"], [])
         self.assertIn(
@@ -192,8 +188,8 @@ class AppTests(unittest.TestCase):
         )
         self.assertEqual(outreach["sponsorship"]["mode"], "none")
         self.assertEqual(len(outreach["activities"]), 6)
-        self.assertIn("Two protected white QR squares are mandatory", garba["visualSubject"])
-        self.assertIn("continuous deep kumkum red or temple jade gutter", garba["visualSubject"])
+        self.assertIn("attendee and vendor QR panels", garba["visualSubject"])
+        self.assertIn("Follow the requested palette", garba["visualSubject"])
         jagran = presets["mata-ka-jagran"]
         self.assertEqual(jagran["event"]["title"], "Mata Ka Jagran")
         self.assertEqual(
@@ -711,8 +707,9 @@ class AppTests(unittest.TestCase):
         self.assertEqual(
             navratri_days[7]["sponsors"],
             [
-                {"name": "Punam Kalra"},
-                {"name": "Harsha Kalra"},
+                {"name": "Mr. Harsha Kalra, Mrs. Poonam Kalra & Family"},
+                {"name": "Mr. Apoorv Shrivastava, Mrs. Deepali Shrivastava & Family"},
+                {"name": "Mr. Bhupendra Narayan Singh, Mrs. Seema Singh & Family"},
             ],
         )
         self.assertEqual(
@@ -722,9 +719,9 @@ class AppTests(unittest.TestCase):
         self.assertEqual(
             navratri_days[8]["sponsors"],
             [
-                {"name": "Jay Shah • Sonali Shah • Yuvraj Shah"},
+                {"name": "Mr. Somil Uppal • Mrs. Shefali Uppal • Aarsi Uppal"},
                 {
-                    "name": "Somil Uppal • Shefali Uppal • Aarsi Uppal"
+                    "name": "Mr. Jay Shah • Mrs. Sonali Shah • Yuvraj Shah"
                 },
             ],
         )
@@ -796,7 +793,7 @@ class AppTests(unittest.TestCase):
             self.assertIn("Shardiya Navratri", profile["event"]["subtitle"])
             self.assertNotIn("Chaitra", str(profile))
             sponsor_names = " ".join(item["name"] for item in profile["sponsors"])
-            if index not in (2, 5):
+            if index not in (2, 5, 8, 9):
                 self.assertNotRegex(sponsor_names, r"\b(?:Mr|Mrs|Ms)\.")
             navratri_schedule = [
                 row for row in profile["schedule"]

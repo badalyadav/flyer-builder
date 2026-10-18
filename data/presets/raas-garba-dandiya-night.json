@@ -1,13 +1,13 @@
 {
   "id": "raas-garba-dandiya-night",
   "name": "Raas Garba & Dandiya Night with DJ Bhatiya",
-  "description": "A community Garba night with attendee registration, ticket tiers, a Diwali Bazaar vendor call, food, photo booth, games and prizes, and dandiya sticks.",
+  "description": "Garba with DJ Bhatiya, Diwali Bazaar, food, games and attendee/vendor registration.",
   "flyerType": "event",
   "event": {
     "title": "Raas Garba & Dandiya Night",
     "subtitle": "with DJ Bhatiya & Special Laser Lights",
     "category": "Large festival and community cultural event",
-    "description": "Join us for an evening of Raas, Garba, Dandiya, music, dance, Diwali shopping, delicious vegetarian food, games, prizes, and festive fun."
+    "description": "Celebrate an evening of Garba, Dandiya, music & community."
   },
   "occurrence": {
     "dayLabel": "Saturday",
@@ -23,38 +23,23 @@
     "address": "12033 NE 80th St, Kirkland, WA 98033",
     "accessibility": ""
   },
-  "schedule": [
-    {
-      "date": "",
-      "startTime": "17:00",
-      "endTime": "21:00",
-      "title": "Raas, Garba, Dandiya & DJ Bhatiya",
-      "section": "Dance floor",
-      "devotion": "",
-      "description": "Music, dancing, and festive community fun throughout the evening."
-    }
-  ],
+  "schedule": [],
   "registration": {
     "enabled": true,
-    "heading": "Entry tickets & attendee registration",
+    "heading": "Tickets & registration",
     "url": "https://redmondhindutempleandculturalcenter.org/register-attendee/",
-    "details": "Registration is open. Scan to register attendees and purchase entry tickets."
+    "details": "Scan to book your Garba night."
   },
   "registrationFees": [
     {
-      "name": "Adult Early Bird",
-      "price": "$11",
-      "details": ""
-    },
-    {
-      "name": "Group",
-      "price": "$10",
-      "details": ""
-    },
-    {
-      "name": "Onsite",
+      "name": "General entry (age 10+)",
       "price": "$15",
       "details": ""
+    },
+    {
+      "name": "Group (5-10, age 10+)",
+      "price": "$12.75",
+      "details": "per person"
     },
     {
       "name": "Children under 10",
@@ -62,48 +47,51 @@
       "details": ""
     },
     {
-      "name": "Seniors above 65",
+      "name": "Seniors (age 65+)",
       "price": "Free",
       "details": ""
     }
   ],
   "vendorRegistration": {
     "enabled": true,
-    "heading": "Call for Diwali Bazaar vendors",
+    "heading": "Diwali Bazaar vendors",
     "url": "https://redmondhindutempleandculturalcenter.org/register-vendor/",
-    "details": "Showcase your products and services at our lively Diwali Bazaar. Reserve a stall and be part of the celebration."
+    "details": "Showcase your products at our Diwali Bazaar. Scan to reserve your stall."
   },
   "activities": [
     {
-      "title": "DJ Bhatiya",
-      "details": "Special DJ lights."
-    },
-    {
-      "title": "Delicious vegetarian food",
-      "details": "Enjoy a festive selection of delicious vegetarian favorites."
+      "title": "Vegetarian food",
+      "details": "Enjoy delicious vegetarian food."
     },
     {
       "title": "Diwali Bazaar",
-      "details": "Explore festive stalls, unique finds, gifts, clothing, jewelry, decor, and more."
+      "details": "Gifts, clothing, jewelry & decor."
     },
     {
       "title": "Photo booth",
-      "details": "Capture colorful memories with family and friends."
+      "details": "Capture your festive memories."
     },
     {
       "title": "Games with prizes",
-      "details": "Prizes for Best Dress, Best Couple, Best Kid, and Best Dance."
+      "details": "Best Dress, Best Couple, Best Kid & Best Dance."
     },
     {
       "title": "Dandiya sticks — $5",
-      "details": "Available at the event for a nominal fee."
+      "details": "Available at the event."
     }
   ],
   "eventFeatures": [],
   "highlights": [],
   "sponsorship": {
-    "mode": "none"
+    "mode": "named",
+    "heading": "Proudly Sponsored By",
+    "artwork": "haven-of-heat-card.png"
   },
+  "sponsors": [
+    {
+      "name": "Haven of Heat"
+    }
+  ],
   "contacts": [
     {
       "type": "Phone",
@@ -126,9 +114,18 @@
       "value": "rhtccinfo@gmail.com"
     }
   ],
+  "contactsInFootnote": true,
   "callsToAction": [],
-  "footer": "Join us for an evening of Raas, Garba, Dandiya, music, dance, and festive fun!",
-  "visualSubject": "Create a richly detailed, joyful Community Garba and Dandiya Night scene filled with people dancing together. Celebrate the cultural diversity of India through a broad mix of festive regional attire from across the country: varied saree drapes, lehengas and chaniya cholis, salwar suits, kurtas, kediyus, dhotis, veshtis, turbans, dupattas, jewelry, embroidery, woven textiles, colors, and patterns. Show a diverse community of distinct individuals and groups performing lively, interesting Garba and Dandiya steps: turning circles, coordinated claps, crossed sticks, sweeping arm movements, spinning fabric, expressive silhouettes, and layered group formations. Fill the background and middle distance with many more participants joining the dance, watching, celebrating, and creating a strong sense of shared community energy. Avoid duplicated faces, outfits, bodies, or mirrored poses. The figures do not need to be photorealistic; use an artistic, expressive festival-illustration style with graceful stylization, rhythmic shapes, decorative motion, and vivid movement while keeping people warm, joyful, and recognizable. Include a tasteful DJ setup and warm dance-floor lights in the background. Publicize the Diwali Bazaar as a lively non-food shopping experience with attractive vendor stalls, festive gifts, clothing, jewelry, decor, and community activity. Add inviting visual cues for delicious vegetarian food, a festive photo booth, games and prizes, and dandiya sticks available for $5. In the Event Highlights row, use rich, detailed, full-color miniature festival illustrations rather than flat glyphs, monochrome symbols, or generic circular icon badges: show polished DJ headphones with a small illuminated mixer for DJ Bhatiya, an appetizing Indian vegetarian thali with several distinct dishes, layered colorful embroidered shopping bags for the Diwali Bazaar, a dimensional vintage-style camera with lens highlights for the photo booth, a gleaming gold trophy with celebratory accents for games and prizes, and crossed multicolored decorated dandiya sticks. Keep the exact $5 price visibly attached to the dandiya-sticks highlight and do not omit, alter, or invent another price. Keep all six illustrations stylistically consistent, crisp, dimensional, and immediately recognizable at small size. Include one compact, highly readable contact area with the temple phone and email plus both priest contacts exactly as supplied: Acharya Pandit Santosh Tripathi Ji with +1 (425) 429-0177, and Acharya Pandit Manoj Tripathi Ji with +1 (425) 389-5835. Do not omit, merge, abbreviate, or alter either name or phone number. Keep the decorative festival scene outside the designated copy panels entirely free of words, letters, slogans, and text-bearing signs; do not repeat event-description words such as music, dance, or community as background signage. Frame the scene with marigold garlands, hanging brass bells, mango leaves, rangoli, diyas, and Indian textile patterns. Use warm ivory, deep kumkum red, temple jade, marigold orange, and antique gold. Preserve generous high-contrast space for the title, date and time, school venue, attendee registration and fee structure, the separate vendor call, both QR codes, activities, and all four contact lines; keep the attendee and vendor registration panels unmistakably distinct. Two protected white QR squares are mandatory: preserve the attendee-registration square at the lower left and the vendor-registration square at the lower right, both at their original size and position. Isolate each white square on all four sides with a continuous deep kumkum red or temple jade gutter; do not place either square inside or touching any white, ivory, cream, or pale registration panel.",
+  "footer": "",
+  "visualSubject": "Create a richly illustrated Garba and Dandiya celebration with a lively crowd in varied Indian regional attire, distinct expressive dancing poses, swirling textiles, a tasteful DJ stage and laser lights. Frame the artwork with marigold garlands, brass bells, mango leaves, diyas, rangoli and fine gold ornament. Retain the lush, energetic festival feel; do not replace it with a sparse template or large empty cream areas. Follow the requested palette rather than imposing one common color scheme on every sample. Use only Balanced, Centered or Hero-top composition: never split the main artwork and title into side-by-side columns. Keep inviting, informative copy with a short introductory line and useful activity descriptions; do not reduce everything to terse labels. Show date, time and complete venue once; omit a redundant schedule strip and decorative slogans. Present five illustrated highlights: vegetarian thali, festive bazaar bags, camera, trophy and decorated dandiya sticks with the exact $5 price. Keep all supplied prize categories and all ticket age/group eligibility rules. Give the protected Haven of Heat sponsor card a prominent dedicated lower-center space between clearly distinguished attendee and vendor QR panels. Use a warm ivory ticket card, a complementary amber vendor card with helpful registration copy beside its QR, and a separate dark contact footnote. Avoid a broad monochrome block across the bottom; vary light and dark surfaces while coordinating them with the selected warm palette. Do not redraw or repeat the sponsor mark or lettering. Place all temple and priest contact details only in the bottom footnote below the sponsor and registration panels, never beside or inside the main sponsor card. Use readable high-contrast typography, intentional spacing and rich artwork without crowding the essential information.",
   "palette": "kumkum-marigold",
-  "layout": "schedule-first"
+  "layout": "balanced",
+  "generationSamples": [
+    {"palette": "maroon-gold", "layout": "balanced"},
+    {"palette": "saffron-sunrise", "layout": "hero-top"},
+    {"palette": "lotus-rose", "layout": "centered"},
+    {"palette": "sandalwood", "layout": "balanced"},
+    {"palette": "navratri-orange", "layout": "hero-top"},
+    {"palette": "navratri-yellow", "layout": "centered"}
+  ]
 }

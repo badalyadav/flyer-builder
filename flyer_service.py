@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 import cv2
 import numpy as np
 from openai import OpenAI
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 import qrcode
 
 MODEL = "gpt-image-2.5-sunburst"
@@ -23,8 +23,9 @@ OUTPUT_SIZES = {
     "large": (2112, 2640),
 }
 SIZE = "1088x1360"
-PROMPT_VERSION = "flyer-intent-catalog-v24"
+PROMPT_VERSION = "flyer-intent-catalog-v26"
 LOGO_PATH = Path(__file__).resolve().parent / "static" / "assets" / "orig-rhtcc-logo.jpg"
+SPONSOR_ASSET_DIR = LOGO_PATH.parent / "sponsors"
 MAX_QR_CATEGORIES = 4
 
 PALETTE_DIRECTIONS = {
@@ -144,6 +145,11 @@ TEMPLATE_BACKGROUNDS = {
 }
 
 FLYER_TYPE_DIRECTIONS = {
+    "information": (
+        "This is an evergreen temple information notice, not an event invitation. "
+        "Make the supplied guidelines the primary focus with warm, respectful wording and generous "
+        "reading space. Do not invent a date, time, program, registration, or sponsorship appeal."
+    ),
     "event": "This is a calendar-backed event or festival flyer. Give the event and date clear visual hierarchy; show a program only when one is supplied.",
     "recurring": "This is a recurring-program flyer. Emphasize the recurrence and the repeatable program.",
     "multi-day": (
@@ -308,6 +314,14 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
     sponsorship_mode = _text(sponsorship.get("mode"), "Sponsorship mode", 10) or "none"
     if sponsorship_mode not in {"none", "open", "named"}:
         raise ValidationError("The sponsorship mode is not supported.")
+    sponsor_artwork = _text(sponsorship.get("artwork"), "Sponsor artwork", 100)
+    if sponsor_artwork:
+        if sponsorship_mode != "named":
+            raise ValidationError("Sponsor artwork requires named sponsorship.")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.png", sponsor_artwork):
+            raise ValidationError("Sponsor artwork must be a PNG filename from the sponsor assets folder.")
+        if not (SPONSOR_ASSET_DIR / sponsor_artwork).is_file():
+            raise ValidationError("The selected sponsor artwork does not exist.")
     start_date = _date(occurrence.get("startDate"), "Start date")
     end_date = _date(occurrence.get("endDate"), "End date")
     schedule = _validate_schedule(content.get("schedule", []), required=flyer_type == "recurring")
@@ -388,6 +402,7 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
         "highlights": _validate_simple_rows(content.get("highlights", []), "Highlights", 8, {"label": 60, "value": 180}),
         "sponsorship": {
             "mode": sponsorship_mode,
+            "artwork": sponsor_artwork,
             "heading": _text(sponsorship.get("heading"), "Sponsor heading", 80) or "Sponsored by",
             "phone": _text(sponsorship.get("phone"), "Sponsorship phone", 40, required=sponsorship_mode == "open"),
             "qrUrl": _text(sponsorship.get("qrUrl"), "Sponsorship QR destination", 240, required=sponsorship_mode == "open"),
@@ -405,6 +420,9 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
             content.get("includeDetailsInFooter"),
             "Place details in footer",
             default=False,
+        ),
+        "contactsInFootnote": _boolean(
+            content.get("contactsInFootnote"), "Place contacts in footnote", default=False,
         ),
     }
 
@@ -469,7 +487,7 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
     event = content["event"]
     sections.append(
         _section(
-            "Event",
+            "Notice" if flyer_type == "information" else "Event",
             [
                 event["title"],
                 event["subtitle"],
@@ -623,14 +641,20 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
         sections.append(
             _section(
                 "Footer",
-                [content["footer"], *sponsorship_lines, *contact_lines, *action_lines],
+                [
+                    content["footer"], *sponsorship_lines,
+                    *([] if content["contactsInFootnote"] else contact_lines), *action_lines,
+                ],
             )
         )
     else:
         sections.append(_section("Sponsorship" if sponsorship["mode"] == "open" else "Sponsors", sponsorship_lines))
-        sections.append(_section("Contact", contact_lines))
+        if not content["contactsInFootnote"]:
+            sections.append(_section("Contact", contact_lines))
         sections.append(_section("Action", action_lines))
         sections.append(_section("Footer", [content["footer"]]))
+    if content["contactsInFootnote"]:
+        sections.append(_section("Event contact footnote", contact_lines))
     return "\n\n".join(section for section in sections if section)
 
 
@@ -644,6 +668,14 @@ def build_prompt(request: FlyerRequest) -> str:
             "while also retaining the supplied recurrence so viewers understand the ongoing schedule."
         )
     sponsorship_direction = ""
+    footnote_direction = ""
+    if request.content["contactsInFootnote"]:
+        footnote_direction = (
+            "Place the Event contact footnote only in the bottom 8% of the canvas, below all sponsor and "
+            "registration panels. Preserve every supplied contact name and value exactly once. Keep priest "
+            "and temple contacts entirely separate from sponsor branding; never put them alongside or inside "
+            "the sponsor card. Use a compact, high-contrast, legible footnote, not a large central contact panel. "
+        )
     registration_direction = ""
     feature_direction = ""
     if request.content["eventFeatures"]:
@@ -664,6 +696,28 @@ def build_prompt(request: FlyerRequest) -> str:
         )
         sponsorship_direction = (
             f"{sponsorship_placement}"
+        )
+    artwork = request.content["sponsorship"]["artwork"]
+    if artwork:
+        region = _sponsor_artwork_region(request)
+        artwork_hash = hashlib.sha256((SPONSOR_ASSET_DIR / artwork).read_bytes()).hexdigest()
+        sponsorship_direction += (
+            f"The supplied canvas contains a protected, finished sponsor card at pixel rectangle {region}. "
+            "Reserve that entire rectangle exclusively for the sponsor. Keep its mark, lettering and proportions "
+            "unchanged; the server will reapply the exact asset after generation. Do not repeat its heading, "
+            "name, website or phone anywhere else, and do not place event contacts or ticket copy in this area. "
+            f"Sponsor asset identity: {artwork_hash}. "
+        )
+    if _has_protected_information_panel(request):
+        sponsorship_direction += (
+            "The entire lower information band, from y=980/1360 of canvas height to the bottom margin, "
+            "is already typeset and protected: attendee tickets on the left, sponsor in the center, vendor "
+            "registration on the right, and an independent event-contact footnote underneath. "
+            "Preserve its contrasting warm-ivory ticket card, amber vendor card and dark contact footnote; "
+            "do not flatten these into one solid-color block. "
+            "Do not repeat ANY of that band's copy above it. Finish all five activity illustrations and their "
+            "captions above y=970/1360. Preserve the band's exact geometry; no ticket text or footnote may "
+            "flow into the sponsor card. Keep decorative artwork and background signs entirely text-free. "
         )
     qr_specs = _qr_specs(request)
     if qr_specs:
@@ -701,8 +755,13 @@ def build_prompt(request: FlyerRequest) -> str:
         if request.include_logo
         else "Do not include or invent an organizer logo. "
     )
+    introduction = (
+        "Create a clean portrait temple information flyer."
+        if request.flyer_type == "information"
+        else "Create a clean portrait Indian cultural event flyer."
+    )
     return (
-        "Create a clean portrait Indian cultural event flyer.\n"
+        f"{introduction}\n"
         "Render only the event text below and any exact artwork captions explicitly requested in the Subject; "
         "bracketed group names are layout instructions, not visible copy. "
         "Preserve the wording and do not add or repeat text. Do not invent decorative filler copy, side slogans, "
@@ -717,6 +776,7 @@ def build_prompt(request: FlyerRequest) -> str:
         f"Subject: {request.visual_subject}.\n{LAYOUT_DIRECTIONS[request.layout]} "
         f"{logo_direction}"
         f"{sponsorship_direction}"
+        f"{footnote_direction}"
         f"{registration_direction}"
         f"{feature_direction}"
         "Use the entire supplied 4:5 canvas; keep every text line, logo, QR code, and meaningful artwork fully visible. "
@@ -787,6 +847,8 @@ def _png_stream(image: Image.Image, name: str) -> BytesIO:
 def _qr_template_regions(
     image_size: tuple[int, int],
     category_count: int,
+    *,
+    reserve_footnote: bool = False,
 ) -> list[tuple[int, int, int, int]]:
     if not 1 <= category_count <= MAX_QR_CATEGORIES:
         raise RuntimeError(f"Between 1 and {MAX_QR_CATEGORIES} QR categories are required.")
@@ -794,6 +856,8 @@ def _qr_template_regions(
     qr_size = round(width * 0.13)
     horizontal_margin = round(width * 0.055)
     bottom_margin = round(height * 0.045)
+    if reserve_footnote:
+        bottom_margin += round(height * 0.055)
     qr_top = height - bottom_margin - qr_size
     first_left = horizontal_margin
     last_left = width - horizontal_margin - qr_size
@@ -810,17 +874,159 @@ def _qr_template_regions(
     ]
 
 
+def _sponsor_artwork_region(request: FlyerRequest) -> tuple[int, int, int, int]:
+    width, height = OUTPUT_SIZES[request.output_size]
+    return (
+        round(width * 382 / 1088), round(height * 1000 / 1360),
+        round(width * 706 / 1088), round(height * 1236 / 1360),
+    )
+
+
+def _paste_sponsor_artwork(image: Image.Image, request: FlyerRequest) -> None:
+    artwork = request.content["sponsorship"]["artwork"]
+    if not artwork:
+        return
+    left, top, right, bottom = _sponsor_artwork_region(request)
+    with Image.open(SPONSOR_ASSET_DIR / artwork) as opened:
+        asset = opened.convert("RGB")
+    fitted = ImageOps.contain(asset, (right - left, bottom - top), Image.Resampling.LANCZOS)
+    image.paste("black", (left, top, right, bottom))
+    image.paste(fitted, (left + (right - left - fitted.width) // 2, top + (bottom - top - fitted.height) // 2))
+
+
+def _has_protected_information_panel(request: FlyerRequest) -> bool:
+    content = request.content
+    return bool(
+        content["sponsorship"]["artwork"] and content["contactsInFootnote"]
+        and content["registration"]["enabled"] and content["vendorRegistration"]["enabled"]
+    )
+
+
+def _paint_information_panel(image: Image.Image, request: FlyerRequest) -> None:
+    sx, sy = image.width / 1088, image.height / 1360
+    draw = ImageDraw.Draw(image)
+    background = TEMPLATE_BACKGROUNDS[request.palette]
+    cream, gold = "#fff3d0", "#d4ad68"
+    ink = "#3d2119"
+    palette_color = Image.new("RGB", (1, 1), background)
+    ticket_color = Image.blend(Image.new("RGB", (1, 1), "#fff9e9"), palette_color, 0.035).getpixel((0, 0))
+    vendor_color = Image.blend(Image.new("RGB", (1, 1), "#f6d389"), palette_color, 0.08).getpixel((0, 0))
+    footnote_color = Image.blend(palette_color, Image.new("RGB", (1, 1), "black"), 0.65).getpixel((0, 0))
+
+    def box(left: int, top: int, right: int, bottom: int) -> tuple[int, int, int, int]:
+        return round(left * sx), round(top * sy), round(right * sx), round(bottom * sy)
+
+    def text(
+        value: str, bounds: tuple[int, int, int, int], size: int, *,
+        bold: bool = False, color: str = cream, wrap: bool = False,
+    ) -> None:
+        left, top, right, bottom = box(*bounds)
+        for point_size in range(round(size * sy), round(12 * sy) - 1, -1):
+            for filename in (("arialbd.ttf", "DejaVuSans-Bold.ttf") if bold else ("arial.ttf", "DejaVuSans.ttf")):
+                try:
+                    font = ImageFont.truetype(filename, point_size)
+                    break
+                except OSError:
+                    continue
+            else:
+                raise RuntimeError("A supported font is required to render the protected information panel.")
+            rendered = value
+            if wrap:
+                lines = []
+                for paragraph in value.splitlines():
+                    line = ""
+                    for word in paragraph.split():
+                        candidate = f"{line} {word}" if line else word
+                        if line and draw.textlength(candidate, font=font) > right - left:
+                            lines.append(line)
+                            line = word
+                        else:
+                            line = candidate
+                    lines.append(line)
+                rendered = "\n".join(lines)
+            spacing = max(1, round(4 * sy))
+            bbox = draw.multiline_textbbox((0, 0), rendered, font=font, spacing=spacing, align="center")
+            width, height = bbox[2] - bbox[0], bbox[3] - bbox[1]
+            if width <= right - left and height <= bottom - top:
+                painter = draw.multiline_text if wrap else draw.text
+                painter(
+                    (left + (right - left - width) / 2 - bbox[0], top + (bottom - top - height) / 2 - bbox[1]),
+                    rendered, font=font, fill=color, spacing=spacing, align="center",
+                )
+                return
+        raise RuntimeError(f"Protected panel text does not fit: {value}")
+
+    draw.rectangle(box(28, 980, 1060, 1344), fill=background)
+    for left, right in ((44, 530), (558, 1044)):
+        draw.line(box(left, 990, right, 990), fill=gold, width=max(1, round(sy)))
+    draw.polygon(
+        [(round(x * sx), round(y * sy)) for x, y in ((544, 984), (550, 990), (544, 996), (538, 990))],
+        fill=gold,
+    )
+    for bounds, fill in (
+        ((28, 1000, 374, 1236), ticket_color),
+        ((714, 1000, 1060, 1236), vendor_color),
+    ):
+        draw.rounded_rectangle(box(*bounds), radius=round(10 * sx), fill=fill, outline=gold, width=max(1, round(2 * sx)))
+    draw.rounded_rectangle(box(31, 1003, 371, 1042), radius=round(7 * sx), fill=background)
+    draw.rectangle(box(28, 1248, 1060, 1344), fill=footnote_color)
+    draw.line(box(28, 1248, 1060, 1248), fill=gold, width=max(1, round(sy)))
+    for left, top, right, bottom in _qr_template_regions(image.size, 2, reserve_footnote=True):
+        inset = max(1, round(5 * sx))
+        draw.rounded_rectangle((left - inset, top - inset, right + inset, bottom + inset), radius=inset, fill=background)
+    content = request.content
+    text(content["registration"]["heading"], (40, 1008, 362, 1038), 22, bold=True)
+    text(content["registration"]["details"], (40, 1046, 362, 1072), 16, color=ink)
+    fees = content["registrationFees"]
+    if not fees:
+        raise RuntimeError("The protected ticket panel requires registration fees.")
+    row_height = 140 / len(fees)
+    for index, fee in enumerate(fees):
+        top = round(1082 + index * row_height)
+        middle, bottom = round(top + row_height / 2), round(top + row_height)
+        text(fee["name"], (208, top, 366, middle), 14, color=ink)
+        value = " ".join(part for part in (fee["price"], fee["details"]) if part)
+        text(value, (208, middle, 366, bottom), 16, bold=True, color=ink)
+    text(content["vendorRegistration"]["heading"], (726, 1008, 1048, 1040), 22, bold=True, color=ink)
+    draw.line(box(734, 1052, 1040, 1052), fill=background, width=max(1, round(sy)))
+    text(content["vendorRegistration"]["details"], (730, 1070, 872, 1226), 17, color=ink, wrap=True)
+    _paste_sponsor_artwork(image, request)
+    text("EVENT CONTACTS", (40, 1252, 1048, 1270), 14, bold=True)
+    short_contacts, named_contacts = [], []
+    for contact in content["contacts"]:
+        label = contact["label"] or contact["type"]
+        value = f"{label}: {contact['value']}"
+        (short_contacts if label in {"Phone", "Email", "Website"} else named_contacts).append(value)
+    lines = ([" | ".join(short_contacts)] if short_contacts else []) + named_contacts
+    row_height = 66 / max(len(lines), 1)
+    for index, line in enumerate(lines):
+        text(line, (40, round(1272 + index * row_height), 1048, round(1272 + (index + 1) * row_height)), 15)
+
+
 def _build_qr_template(request: FlyerRequest) -> tuple[BytesIO, BytesIO]:
     specs = _qr_specs(request)
     size = OUTPUT_SIZES[request.output_size]
-    regions = _qr_template_regions(size, len(specs))
+    regions = _qr_template_regions(
+        size, len(specs), reserve_footnote=request.content["contactsInFootnote"],
+    ) if specs else []
     image = Image.new("RGBA", size, TEMPLATE_BACKGROUNDS[request.palette])
     mask = Image.new("RGBA", size, (255, 255, 255, 0))
     mask_draw = ImageDraw.Draw(mask)
     image_draw = ImageDraw.Draw(image)
+    if _has_protected_information_panel(request):
+        _paint_information_panel(image, request)
+        width, height = size
+        mask_draw.rectangle(
+            (round(width * 28 / 1088), round(height * 980 / 1360), round(width * 1060 / 1088) - 1, round(height * 1344 / 1360) - 1),
+            fill=(255, 255, 255, 255),
+        )
     for geometry in regions:
         left, top, right, bottom = geometry
         image_draw.rectangle((left, top, right - 1, bottom - 1), fill=(255, 255, 255, 255))
+        mask_draw.rectangle((left, top, right - 1, bottom - 1), fill=(255, 255, 255, 255))
+    if request.content["sponsorship"]["artwork"]:
+        _paste_sponsor_artwork(image, request)
+        left, top, right, bottom = _sponsor_artwork_region(request)
         mask_draw.rectangle((left, top, right - 1, bottom - 1), fill=(255, 255, 255, 255))
     return _png_stream(image, "qr-slot-template.png"), _png_stream(mask, "qr-slot-mask.png")
 
@@ -919,10 +1125,14 @@ def _composite_and_verify_qr_template(image_bytes: bytes, request: FlyerRequest)
             )
         source.load()
         image = source.convert("RGB")
-    qr_regions = _normalize_qr_slot_regions(
-        image.size,
-        _detect_qr_slot_regions(image, len(specs)),
-    )
+    if _has_protected_information_panel(request):
+        _paint_information_panel(image, request)
+        qr_regions = _qr_template_regions(image.size, len(specs), reserve_footnote=True)
+    else:
+        qr_regions = _normalize_qr_slot_regions(
+            image.size,
+            _detect_qr_slot_regions(image, len(specs)),
+        )
     for (_, url), geometry in zip(specs, qr_regions, strict=True):
         left, top, right, _ = geometry
         image.paste(create_qr_image(url, right - left), (left, top))
@@ -965,7 +1175,7 @@ def generate_flyer(
                 "output_format": "png",
                 "n": 1,
             }
-            if qr_specs:
+            if qr_specs or request.content["sponsorship"]["artwork"]:
                 template, mask = _build_qr_template(request)
                 arguments["image"] = [template, *references]
                 arguments["mask"] = mask
@@ -980,6 +1190,13 @@ def generate_flyer(
             raise RuntimeError("OpenAI returned no image data.")
         image_bytes = base64.b64decode(image_data, validate=True)
         image_bytes = _composite_and_verify_qr_template(image_bytes, request)
+        if request.content["sponsorship"]["artwork"]:
+            with Image.open(BytesIO(image_bytes)) as opened:
+                image = opened.convert("RGB")
+            if image.size != OUTPUT_SIZES[request.output_size]:
+                raise RuntimeError("Generated artwork dimensions do not match the requested canvas.")
+            _paste_sponsor_artwork(image, request)
+            image_bytes = _png_stream(image, "sponsored-flyer.png").getvalue()
         image_data = base64.b64encode(image_bytes).decode("ascii")
         temporary_path = cache_path.with_suffix(".tmp")
         temporary_path.write_bytes(image_bytes)

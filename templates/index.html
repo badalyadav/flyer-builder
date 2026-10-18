@@ -45,13 +45,13 @@
         <section class="tab-panel active" data-panel="content">
           <div class="intro">
             <p class="kicker">Content</p>
-            <h1>Tell us about the event.</h1>
+            <h1>Tell us about your flyer.</h1>
             <p>Start with the essentials. Add optional details only when needed.</p>
           </div>
 
           <div class="preset-section required-section starter-section">
             <div class="preset-heading">
-              <div><h2>Choose a flyer preset</h2><small>Start with a ready-made event, festival, or recurring-program template. You can edit every populated field afterward.</small></div>
+              <div><h2>Choose a flyer preset</h2><small>Start with a ready-made event, festival, recurring program, or temple notice. You can edit every populated field afterward.</small></div>
             </div>
             <div class="catalog-grid">
               <label>Flyer preset
@@ -70,10 +70,10 @@
 
           <div class="preset-section required-section">
             <div class="preset-heading">
-              <div><h2>Event</h2></div>
+              <div><h2>Event or notice</h2></div>
             </div>
             <div class="field-grid">
-              <label>Event title <b>*</b><input data-field="content.event.title" maxlength="100"></label>
+              <label>Flyer title <b>*</b><input data-field="content.event.title" maxlength="100"></label>
               <label>Subtitle<input data-field="content.event.subtitle" maxlength="140"></label>
               <label>Category or series<input data-field="content.event.category" maxlength="60" placeholder="Festival, weekly puja, notice…"></label>
               <label class="span-2">Description or invitation<textarea data-field="content.event.description" rows="3" maxlength="500"></textarea></label>
@@ -208,11 +208,18 @@
                   </label>
                   <div class="inline-action"><span>Sponsor names</span><button class="text-button" type="button" data-add-row="sponsors">+ Add another</button></div>
                   <div id="sponsorRows" class="preset-rows compact"></div>
+                  <label>Exact sponsor artwork
+                    <input data-field="content.sponsorship.artwork" maxlength="100" placeholder="Optional PNG filename from sponsor assets">
+                  </label>
                 </div>
               </div>
 
               <div class="subsection-heading"><div><h3>Contact details</h3><small>Phone, website, email, social handle, or other contact</small></div><button class="text-button" type="button" data-add-row="contacts">+ Add</button></div>
               <div id="contactRows" class="preset-rows compact"></div>
+              <label class="toggle-field">
+                <input type="checkbox" data-field="content.contactsInFootnote">
+                <span><strong>Contacts in footnote</strong><small>Keep temple and priest contacts below the sponsor and registration panels.</small></span>
+              </label>
 
               <div class="subsection-heading"><div><h3>Calls to action</h3><small>Register, donate, sponsor, buy tickets, or scan a QR code</small></div><button class="text-button" type="button" data-add-row="callsToAction">+ Add</button></div>
               <div id="actionRows" class="preset-rows compact"></div>

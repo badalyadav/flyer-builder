@@ -84,6 +84,21 @@ fields:
 
 ## Add a new event
 
+### Temple information notices
+
+Select **Temple Notices → Temple Food Guidelines - A Gentle Reminder** for an
+evergreen food-guidelines flyer with original cream, maroon, and gold styling.
+It uses the shared temple logo, address, and contacts, with no date, program,
+registration, donation appeal, or QR code. Edit the introduction under
+**Event or notice**, the ingredient list and label-checking reminder under
+**Activities**, and the closing thank-you under **Footer**.
+
+The reusable preset is `data/presets/temple-food-guidelines.json`.
+Use `"flyerType": "information"` for other evergreen temple notices; keep
+the occurrence fields blank and the schedule empty when they do not apply.
+
+### Event presets
+
 Each file in `data/presets/` becomes an option in the flyer preset dropdown.
 The quickest approach is to copy the closest existing preset, rename the file,
 and give it a unique `id`.
@@ -216,6 +231,121 @@ makes multiple paid image requests. Select a sample to make it active, then use
 cached image for the exact current prompt.
 
 ![Generate one flyer or six sample options](docs/images/generate-six-options.png)
+
+### Garba flyers with Haven of Heat
+
+The Garba preset names Haven of Heat under **Proudly Sponsored By**.
+
+#### Fresh balanced-copy flyers (current direction)
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\generate_garba_sponsor_batch.py --fresh-from-preset
+```
+
+This makes six fresh paid image requests, never edits a previous flyer, and
+bypasses the image cache. A design can retry up to twice if artwork validation
+fails. Results, a preview, ZIP, and generation manifest are in
+`generated-flyers/raas-garba-dandiya-night/fresh-balanced/`.
+
+`data/presets/raas-garba-dandiya-night.json` contains the balanced visible copy and
+six `generationSamples`. They use **Balanced**, **Centered**, and **Hero top**
+twice each, with Temple Maroon, Saffron Sunrise, Lotus Rose, Sandalwood, Temple
+Orange, and Auspicious Yellow. The browser's **Generate 6 samples** button uses
+these same JSON combinations instead of randomly selecting a side-by-side layout.
+Other presets keep their existing randomized behavior.
+
+The JSON includes a short welcoming introduction, helpful activity descriptions,
+and a fuller vendor invitation, without a redundant schedule strip or repeated
+closing invitation. It retains
+the full venue/address, DJ and laser lights, ticket age/group eligibility, every
+prize category, the $5 dandiya price, vendor registration, and both QR codes.
+`contactsInFootnote: true` places all temple and priest details at the bottom,
+separate from the sponsor.
+
+`sponsorship.artwork` names `haven-of-heat-card.png` in `static/assets/sponsors/`.
+Its original mark and lettering are copied from the supplied banner, not retyped.
+The server protects and reapplies the sponsor, ticket, vendor, and contact panels
+from JSON on the newly generated artwork to prevent clipped prices or contacts.
+The lower panels use distinct coordinated surfaces: warm ivory for tickets,
+amber for vendors, and a dark footnote, rather than one broad monochrome band.
+Vendor instructions sit beside the QR code instead of leaving that area empty.
+Brand-asset changes invalidate the prompt cache.
+
+In the browser, reselect the Garba preset to load its latest JSON; use
+**Clear saved edits** first if older browser content persists. **Contacts in
+footnote** and **Exact sponsor artwork** are editable in the content section.
+
+The earlier rich-artwork command without `--fresh-from-preset` still reuses the
+first sponsor batch in `generated-flyers/raas-garba-dandiya-night/haven-of-heat/`.
+
+#### Earlier simplified warm versions
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\update_garba_originals.py --simplified
+```
+
+Creates six warm-color versions of the first approved **stacked** layout, not
+side-by-side artwork layouts. It reuses the original dance illustration, removes
+repeated descriptions and schedule text, and keeps the essential event details,
+five short highlight labels, current prices, and two registration QR codes.
+
+Haven of Heat gets a dedicated full-width sponsor panel with its exact supplied
+mark and lettering. The official organizer logo stays small and is placed from
+the original asset. Temple and Pandit Ji contact numbers appear only in the
+separate **EVENT CONTACTS** footer, never inside the sponsor panel.
+
+The command verifies both QR codes and saves six 1088 × 1360 PNGs, a preview, and
+a ZIP to `generated-flyers/raas-garba-dandiya-night/warm-simplified/`.
+It makes no image API requests and leaves all earlier versions untouched.
+
+#### Earlier pixel-preserving updates
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\update_garba_originals.py
+```
+
+This updates the six approved `2026-10-24-dandiya-dj-bhatiya-*.png` originals
+without regenerating their artwork or changing the canvas size. Only the ticket
+price rectangle and the existing center contact panel change. The center panel
+shares space between sponsor recognition and all existing event contacts.
+Everything outside those two rectangles, including the original registration QR
+codes, is preserved pixel-for-pixel. Both codes are decoded before export.
+
+The sponsor's house mark **and lettering** are cropped together from the supplied
+banner and scaled proportionally; neither is redrawn, retyped, or recolored.
+This command makes no image API requests and leaves the original files untouched.
+It saves the six PNGs, a preview sheet, and a ZIP to
+`generated-flyers/raas-garba-dandiya-night/original-layouts-with-sponsor/`.
+
+The browser's **Generate 6 samples** button generates new compositions; it does
+not lock approved layouts or guarantee exact sponsor branding. Use the command
+above when those properties must remain unchanged.
+
+#### Earlier fresh-design batch
+
+The earlier batch generator creates new artwork with a protected lower-center
+sponsor card rather than preserving the original layouts:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\generate_garba_sponsor_batch.py
+```
+
+Current Garba tickets are $15 for general entry (age 10+), $12.75 per person
+for groups of 5–10 (age 10+), and free for children under 10 and seniors age 65+.
+Early-bird tiers are no longer advertised.
+
+This makes six paid image requests, with up to one additional attempt per design
+if QR validation fails. Optional `--layout-reference` accepts a reference image.
+The original banner is stored in `static/assets/sponsors/haven-of-heat-banner.png`.
+The script typesets the lower contact, ticket, sponsor, and vendor panels after
+generation to preserve exact wording, branding, prices, and scannable codes.
+The browser's standard generator includes the sponsor name
+but does not apply this batch-specific card.
+
+Results, a numbered preview sheet, and a ZIP containing all six PNGs are saved to
+`generated-flyers/raas-garba-dandiya-night/haven-of-heat/`. Existing flyers are
+not modified. Rerunning the script reuses exported artwork, refreshes its lower
+panels, and generates only missing designs.
 
 ## Validate changes
 

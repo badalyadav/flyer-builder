@@ -65,6 +65,7 @@ def build_payload(preset: dict[str, Any], organization: dict[str, Any]) -> dict[
         "callsToAction": preset.get("callsToAction", []),
         "footer": preset.get("footer", ""),
         "includeDetailsInFooter": bool(preset.get("includeDetailsInFooter")),
+        "contactsInFootnote": bool(preset.get("contactsInFootnote")),
     }
     return {
         "content": content,

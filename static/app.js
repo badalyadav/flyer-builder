@@ -110,12 +110,14 @@ const defaultState = {
     callsToAction: [],
     footer: "",
     includeDetailsInFooter: false,
+    contactsInFootnote: false,
   },
   visualSubject: "Lord Ganesha surrounded by marigolds and glowing diyas",
   palette: "maroon-gold",
   layout: "balanced",
   outputSize: "standard",
   includeLogo: true,
+  sampleCombinations: [],
   compiledPrompt: "",
   promptHash: "",
   generatedPromptHash: "",
@@ -224,11 +226,13 @@ async function loadCatalog() {
 
 function buildCatalogChoices() {
   const presetSelect = $("#flyerPreset");
-  const datedPresets = catalog.presets.filter((item) => item.flyerType !== "recurring");
+  const datedPresets = catalog.presets.filter((item) => ["event", "multi-day"].includes(item.flyerType));
   const recurringPresets = catalog.presets.filter((item) => item.flyerType === "recurring");
+  const informationPresets = catalog.presets.filter((item) => item.flyerType === "information");
   presetSelect.replaceChildren(
     presetGroup("Events & Festivals", datedPresets),
     presetGroup("Recurring Programs", recurringPresets),
+    presetGroup("Temple Notices", informationPresets),
   );
   presetSelect.onchange = () => applyPreset(presetSelect.value);
   const needsInitialization = applyCatalogOrganization();
@@ -313,6 +317,7 @@ function applyPreset(id) {
   state.content.callsToAction = clone(preset.callsToAction || []);
   state.content.footer = preset.footer || "";
   state.content.includeDetailsInFooter = Boolean(preset.includeDetailsInFooter);
+  state.content.contactsInFootnote = Boolean(preset.contactsInFootnote);
   const presetSponsorship = clone(preset.sponsorship || {});
   state.content.sponsorship = {
     ...clone(catalog.organization.sponsorship),
@@ -324,6 +329,7 @@ function applyPreset(id) {
   state.visualSubject = preset.visualSubject;
   state.palette = preset.palette;
   state.layout = preset.layout;
+  state.sampleCombinations = clone(preset.generationSamples || []);
   $("#flyerPreset").value = state.presetId;
   syncContentControls();
   renderOccurrenceControls();
@@ -881,6 +887,9 @@ function shuffle(items) {
 }
 
 function createGalleryCombinations() {
+  if (state.sampleCombinations?.length) {
+    return state.sampleCombinations.map((sample) => ({ ...sample, status: "loading" }));
+  }
   const paletteOrder = shuffle(palettes).slice(0, GALLERY_SAMPLE_COUNT);
   const layoutOrder = shuffle(layouts);
   while (layoutOrder.length < GALLERY_SAMPLE_COUNT) {
