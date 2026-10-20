@@ -110,25 +110,21 @@ full-color image icons, including **Dandiya sticks - $5**.
 **Organic composition is enabled** (`"organicComposition": true`). The image
 model designs tickets, registration and contacts together with the artwork.
 The server does **not** paint ticket cards or contact bars onto this version.
-The revised preset also enables **Preserve original sponsor artwork**
-(`sponsorship.preserveArtwork: true`): a quiet ivory recognition area occupies
-approximately 72%-94% of the final canvas. The event-only illustration is
-generated at a separate aspect ratio and pasted above this area, without
-cropping or covering its content. The original sponsor images are proportionally fitted
-there without cropping, rotation, straightening, AI redrawing or duplicated
-captions. One shared heading and a main-sponsor label are typeset in that area.
-Only sponsor artwork and the two verified QR codes are composited afterward;
-the event-contact footnote is typeset below the sponsor area. Tickets and
-registration invitations remain organically designed.
+The revised preset disables the experimental **Preserve original sponsor artwork**
+mode (`sponsorship.preserveArtwork: false`): there is no appended plain sponsor
+strip or separately generated event canvas. The whole flyer is designed together,
+including sponsor recognition and contact typography. Only the exact QR codes
+are composited afterward.
 QR modules use whole-pixel scaling with a centered white quiet zone so that
 non-aligned slot sizes do not distort their module widths.
-Sponsor and vendor artwork are also supplied as separate image references.
-Turn off Preserve original sponsor artwork to let the model integrate those
-logos freely, but then review them for fidelity: AI reproduction is not exact.
-The preservation option requires the shared heading, exactly one named main
-sponsor and its artwork. Its two registration slots sit above the sponsor area,
-and the event-contact footnote goes below it. The original event-only artwork is
-retained in `.generated_cache/<promptHash>.artwork.png` for diagnosis and recovery.
+Prepared sponsor and vendor artwork are supplied as separate image references.
+Review their fidelity: organic AI reproduction is not pixel-exact.
+**Use complete sponsor image** (`sponsorship.useCompleteArtwork: true`) keeps
+Haven of Heat's complete black-background image as the main sponsor reference,
+including its tagline and contact line. It requests central placement above the
+supporting brands and a coordinated dark textile inset/medallion to blend the
+black into the artwork. This option requires organic composition and named
+sponsor artwork; older presets default to using just the brand mark.
 
 This preset defaults to **Large: 2112 x 2640 pixels** (`"outputSize": "large"`).
 Both **Generate one** and **Generate 6 samples**, as well as the shared Python
@@ -137,8 +133,8 @@ size manually under **Layout**.
 
 **Proudly Sponsored By** now covers all sponsor and vendor logos together
 (`"sponsorship": { "includeVendors": true, ... }`). The first non-empty name in
-`sponsors` is the main sponsor: Haven of Heat appears first with approximately
-extra visual prominence over each supporting brand. This shared-heading option
+`sponsors` is the main sponsor: Haven of Heat is centered with approximately
+25% more visual prominence than each supporting brand. This shared-heading option
 requires named sponsorship and organic composition; turn it off to restore
 separate sponsor/vendor recognition.
 `sponsorship.mainSponsorLabel` optionally prints a label with the first named
@@ -149,9 +145,10 @@ composition and a named main sponsor; it never gives the other brands that tier.
 Both registration sections enable `"enclosed": true`. The model draws their
 own coordinated ornamental boxes, not the server. Edit the event description,
 attendee registration details and vendor invitation to change the warm welcome
-and explanatory copy. The visual subject now asks for a light, uncluttered invitation with a single
-dancing couple, minimal ornament, generous whitespace and just one small
-market-stall illustration around the Diwali Bazaar invitation. Enclosure
+and explanatory copy. The visual subject asks for moderate density: rich
+dancers, selected marigold/diya accents and a subtle DJ backdrop, balanced with
+generous whitespace, legible text and fewer competing decorations. The Diwali
+invitation retains small market illustrations rather than a dense collage. Enclosure
 and shared-heading controls are also available in the editor.
 
 The seven current brands are **Haven of Heat**, **Tandoori Bites**, **Seattle
@@ -159,11 +156,11 @@ Samosa**, **Satguru Jewellers**, **RestoPros**, **Jewelry | Chaniya Choli** and
 **RayArc Financial**. Current artwork lives in `static/assets/sponsors/` and the
 revised preset identifies the exact active files. Satguru now uses the supplied
 burgundy script/gold lotus mark, not the earlier uppercase wordmark.
-**Haven of Heat uses the entire supplied image** (`haven-of-heat-complete.png`),
-including its tagline and contact line, not a cropped brand mark. Satguru,
-RestoPros and RayArc use the approved extracted brand marks.
-The circular jewelry/chaniya choli image is retained exactly as supplied,
-**including its existing tilt**; its descriptive
+**Haven of Heat uses the entire supplied black-background image**
+(`prepared-haven-of-heat.png`), including its tagline and contact line.
+The revised preset selects the `prepared-*` assets: Satguru's extracted script,
+gold lettering/lotus/flourishes; the transparent supporting marks; and Chaniya
+Choli with **its original tilt and opaque white interior**. Its descriptive
 printed wording identifies it until its full business name is confirmed.
 Haven of Heat is the confirmed Platinum Sponsor; the six supporting brands
 remain `standard`. The design can spread these logos over two balanced rows,
@@ -172,9 +169,9 @@ The current local handoff is `generated-flyers/raas-garba-current/`, mirrored to
 the OneDrive `flyers/raas-garba-current/` folder. Each contains six PNGs in
 `flyers/`, a review preview, a config snapshot, a project ZIP and `logos/` with
 all seven current sponsor images plus the temple logo. `logos/supplied-originals/`
-preserves the supplied source images separately. Superseded Raas Garba export
-sets are removed after this replacement is verified; source presets, assets,
-tests and unrelated event exports are retained.
+preserves the supplied source images separately. The original standalone organic
+flyer remains in `generated-flyers/raas-garba-revised/`; this generation does not
+remove any existing exports, source presets, assets or unrelated event files.
 
 **Before publishing:** confirm the full business name behind the circular
 jewelry/chaniya choli logo and any additional notes.
@@ -182,6 +179,37 @@ The revised preset uses the confirmed fees: $14 general admission (age 10+), $12
 groups of 5-10 (age 10+), free for children under 10 and seniors age 65+.
 Edit these under **Attendee registration & tickets**.
 Haven of Heat's Platinum recognition is a sponsor label, not a vendor-stall tier.
+
+### Preparing sponsor logos separately
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\prepare_garba_logos.py
+```
+
+Add `--install` to copy the prepared images into `static/assets/sponsors/`
+under `prepared-*` filenames for selection by the revised preset.
+
+This creates `design-assets/raas-garba-logos/` with individual `prepared/`
+PNGs, byte-identical `originals/`, comparison `previews/`, `logo-review.jpg`
+and a checksum/dimensions/transparency manifest. Plain black or white mattes
+are removed where appropriate, with soft-edge decontamination:
+
+- **Haven of Heat:** keep the complete previously supplied black-background
+  image byte-for-byte, including all copy. No new replacement attachment was
+  available for this revision.
+- **Chaniya Choli:** remove only the exterior background. Keep its original
+  white interior, circular border, lettering and tilt; do not straighten it.
+- **Satguru Jewellers:** extract the original script, gold lettering, lotus,
+  heart and flourishes onto transparency, excluding the photo/background and
+  large advertisement frame. This source-specific extraction is calibrated
+  to the approved 381 x 214 source and rejects unexpected dimensions.
+- **Tandoori Bites, Seattle Samosa, RestoPros and RayArc Financial:** remove
+  their plain mattes as before.
+
+All prepared images retain their source dimensions. Originals are never edited.
+
+This preparation step does **not** generate flyers or overwrite original
+sponsor assets. Without `--install` it only creates the review pack.
 
 Under **Vendor showcase**, add confirmed businesses and select **Platinum
 Vendor** or **Vendor**. Put approved images in `static/assets/sponsors/` and enter

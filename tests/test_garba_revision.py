@@ -82,8 +82,9 @@ class GarbaRevisionTests(unittest.TestCase):
         })
         self.assertEqual(self.preset["registrationFees"][1:], original["registrationFees"][1:])
         self.assertTrue(self.preset["organicComposition"])
-        self.assertEqual(self.preset["sponsorship"]["artwork"], "haven-of-heat-complete.png")
-        self.assertTrue(self.preset["sponsorship"]["preserveArtwork"])
+        self.assertEqual(self.preset["sponsorship"]["artwork"], "prepared-haven-of-heat.png")
+        self.assertFalse(self.preset["sponsorship"]["preserveArtwork"])
+        self.assertTrue(self.preset["sponsorship"]["useCompleteArtwork"])
         self.assertEqual(self.preset["sponsorship"]["mainSponsorLabel"], "Platinum Sponsor")
         self.assertEqual(
             [row["name"] for row in self.preset["vendors"]],
@@ -246,9 +247,9 @@ class GarbaRevisionTests(unittest.TestCase):
         references = _organic_artwork_references(request)
         self.assertEqual(len(references), 7)
         self.assertEqual([filename for _, filename in references], [
-            "haven-of-heat-complete.png", "tandoori-bites.png", "seattle-samosa.png",
-            "satguru-jewellers-corrected-logo.png", "restopros-logo.png",
-            "jewelry-chaniya-choli-logo.png", "rayarc-financial-logo.png",
+            "prepared-haven-of-heat.png", "prepared-tandoori-bites.png", "prepared-seattle-samosa.png",
+            "prepared-satguru-jewellers.png", "prepared-restopros.png",
+            "prepared-jewelry-chaniya-choli.png", "prepared-rayarc-financial.png",
         ])
         self.assertIn("only the supplied RestoPros logo and name", prompt)
         self.assertIn("omit its regional subtitle, services, phone number", prompt)
@@ -327,6 +328,13 @@ class GarbaRevisionTests(unittest.TestCase):
         self.assertEqual([visible.index(name) for name in names], sorted(visible.index(name) for name in names))
         self.assertIn("Haven of Heat is the main sponsor", prompt)
         self.assertIn("25% more visual area", prompt)
+        self.assertIn("centered above the supporting brands", prompt)
+        self.assertNotIn("at the left or centered above", prompt)
+        self.assertIn("COMPLETE approved image", prompt)
+        self.assertIn("original black background", prompt)
+        self.assertNotIn("use its logo/name, not its frame", prompt)
+        self.assertIn("MODERATE visual density", prompt)
+        self.assertIn("WHITE INTERIOR", prompt)
         self.assertEqual(visible.count("Platinum Sponsor"), 1)
         self.assertLess(visible.index("Platinum Sponsor"), visible.index("Haven of Heat"))
         self.assertIn("label 'Platinum Sponsor' directly with Haven of Heat's logo ONLY", prompt)
@@ -371,6 +379,20 @@ class GarbaRevisionTests(unittest.TestCase):
                     }},
                 })
 
+    def test_complete_artwork_validation_and_legacy_default(self):
+        original = build_payload(self.presets["raas-garba-dandiya-night"], self.catalog["organization"])
+        self.assertFalse(validate_request(original).content["sponsorship"]["useCompleteArtwork"])
+        for value in ("true", 1, {}):
+            with self.subTest(value=value), self.assertRaises(ValidationError):
+                validate_request({**self.payload, "content": {**self.payload["content"], "sponsorship": {
+                    **self.payload["content"]["sponsorship"], "useCompleteArtwork": value,
+                }}})
+        for changes in ({"organicComposition": False}, {"sponsorship": {
+            **self.payload["content"]["sponsorship"], "artwork": "",
+        }}):
+            with self.subTest(changes=changes), self.assertRaises(ValidationError):
+                validate_request({**self.payload, "content": {**self.payload["content"], **changes}})
+
     def test_original_artwork_is_exact_uncropped_and_outside_event_content(self):
         self.payload["content"]["sponsorship"]["preserveArtwork"] = True
         for size in OUTPUT_SIZES:
@@ -399,10 +421,12 @@ class GarbaRevisionTests(unittest.TestCase):
                             with Image.open(SPONSOR_ASSET_DIR / filename) as original:
                                 asset = original.convert("RGBA")
                             expected = ImageOps.contain(asset, (right - left, bottom - top), Image.Resampling.LANCZOS)
+                            composited = Image.new("RGB", expected.size, "#fffdf8")
+                            composited.paste(expected, (0, 0), expected)
                             position = (left + (right - left - expected.width) // 2,
                                         top + (bottom - top - expected.height) // 2)
                             crop = final.crop((*position, position[0] + expected.width, position[1] + expected.height))
-                            self.assertIsNone(ImageChops.difference(crop.convert("RGB"), expected.convert("RGB")).getbbox())
+                            self.assertIsNone(ImageChops.difference(crop.convert("RGB"), composited).getbbox())
                         self.assertEqual(len(_original_artwork_slots(request)), 7)
                         for _, top, _, bottom in _original_artwork_qr_regions(request):
                             self.assertLess(bottom, _original_artwork_region(request)[1])
@@ -425,7 +449,7 @@ class GarbaRevisionTests(unittest.TestCase):
         for changes in ({"includeVendors": False}, {"artwork": ""}):
             with self.subTest(changes=changes), self.assertRaisesRegex(ValidationError, "Original sponsor artwork"):
                 validate_request({**self.payload, "content": {**self.payload["content"], "sponsorship": {
-                    **self.payload["content"]["sponsorship"], "preserveArtwork": True, **changes,
+                    **self.payload["content"]["sponsorship"], "preserveArtwork": True, "useCompleteArtwork": False, **changes,
                 }}})
         original = build_payload(self.presets["raas-garba-dandiya-night"], self.catalog["organization"])
         self.assertFalse(validate_request(original).content["sponsorship"]["preserveArtwork"])

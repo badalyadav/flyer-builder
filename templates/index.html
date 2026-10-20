@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=13">
-  <script defer src="{{ url_for('static', filename='app.js') }}?v=44"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=45"></script>
 </head>
 <body>
   <header class="topbar">
@@ -235,6 +235,10 @@
                     <input data-field="content.sponsorship.mainSponsorLabel" maxlength="80" placeholder="Optional, e.g. Platinum Sponsor">
                   </label>
                   <p class="catalog-help">Requires organic composition. This label belongs only to the first named sponsor, not all the logos.</p>
+                  <label class="toggle-field">
+                    <input type="checkbox" data-field="content.sponsorship.useCompleteArtwork">
+                    <span><strong>Use complete sponsor image</strong><small>In organic composition, keep the whole main-sponsor image including its background and copy. Center it above supporting brands and coordinate its dark backing with the artwork.</small></span>
+                  </label>
                   <label class="toggle-field">
                     <input type="checkbox" data-field="content.sponsorship.preserveArtwork">
                     <span><strong>Preserve original sponsor artwork</strong><small>Requires the shared heading and exactly one main sponsor with artwork. Reserves a calm recognition area and inserts the original images without cropping, straightening or AI redrawing. Tickets and contacts remain organically designed.</small></span>

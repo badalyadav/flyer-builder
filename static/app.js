@@ -104,6 +104,7 @@ const defaultState = {
       includeVendors: false,
       mainSponsorLabel: "",
       preserveArtwork: false,
+      useCompleteArtwork: false,
       heading: "Sponsored by",
       phone: "+1 (425) 766-3352",
       qrUrl: "https://link.clover.com/urlshortener/wbsJ3y",
@@ -332,6 +333,7 @@ function applyPreset(id) {
     ...clone(catalog.organization.sponsorship),
     mainSponsorLabel: "",
     preserveArtwork: false,
+    useCompleteArtwork: false,
     ...presetSponsorship,
     mode: presetSponsorship.mode || catalog.organization.sponsorship.mode || "open",
   };

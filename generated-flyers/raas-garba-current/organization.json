@@ -1,0 +1,36 @@
+{
+  "organizers": [
+    {
+      "name": "Redmond Hindu Temple & Culture Center"
+    }
+  ],
+  "venue": {
+    "name": "Redmond Hindu Temple & Cultural Center",
+    "room": "",
+    "address": "18210 Redmond Way, Suite 300, Redmond, WA 98052",
+    "accessibility": ""
+  },
+  "contacts": [
+    {
+      "type": "Phone",
+      "label": "Phone",
+      "value": "425-766-3352"
+    },
+    {
+      "type": "Website",
+      "label": "Website",
+      "value": "www.rhtcc.org"
+    },
+    {
+      "type": "Email",
+      "label": "Email",
+      "value": "rhtccinfo@gmail.com"
+    }
+  ],
+  "sponsorship": {
+    "mode": "open",
+    "heading": "Sponsored by",
+    "phone": "+1 (425) 766-3352",
+    "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y"
+  }
+}

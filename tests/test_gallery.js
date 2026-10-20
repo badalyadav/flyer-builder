@@ -56,7 +56,8 @@ test("revised Garba vendor tiers and assets survive preset selection without lea
   assert.equal(context.state.content.vendorRegistration.enclosed, true);
   assert.equal(context.state.content.sponsorship.includeVendors, true);
   assert.equal(context.state.content.sponsorship.mainSponsorLabel, "Platinum Sponsor");
-  assert.equal(context.state.content.sponsorship.preserveArtwork, true);
+  assert.equal(context.state.content.sponsorship.preserveArtwork, false);
+  assert.equal(context.state.content.sponsorship.useCompleteArtwork, true);
   vm.runInContext('state.content.vendors[0].name = "Edited business"', context);
   assert.equal(vendors[0].name, "Approved Business");
   vm.runInContext('applyPreset("raas-garba-dandiya-night")', context);
@@ -64,6 +65,7 @@ test("revised Garba vendor tiers and assets survive preset selection without lea
   assert.equal(context.state.content.organicComposition, false);
   assert.equal(context.state.content.sponsorship.mainSponsorLabel, "");
   assert.equal(context.state.content.sponsorship.preserveArtwork, false);
+  assert.equal(context.state.content.sponsorship.useCompleteArtwork, false);
   assert.equal(context.state.outputSize, "large");
 });
 

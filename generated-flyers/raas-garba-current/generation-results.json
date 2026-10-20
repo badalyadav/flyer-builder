@@ -1,0 +1,80 @@
+[
+  {
+    "palette": "maroon-gold",
+    "layout": "balanced",
+    "file": "flyers/raas-garba-01-maroon-gold-balanced.png",
+    "promptHash": "aa91f62fd75358b299d7cb926a4c65c3831aa129e18e1b0944b66f28dab82702",
+    "width": 2112,
+    "height": 2640,
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "sha256": "9beee1570403ba5530febbfa568e42289c392c7d57c9e51456a2789e39f13c85"
+  },
+  {
+    "palette": "saffron-sunrise",
+    "layout": "hero-top",
+    "file": "flyers/raas-garba-02-saffron-sunrise-hero-top.png",
+    "promptHash": "bf83e6a655ad8a82774d8fe71165996260f9d675e2b2042a8ba2379d1f1a617f",
+    "width": 2112,
+    "height": 2640,
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "sha256": "f52d862e1d6dc3d3c799b0356b2c820308052921ecdf2da4023d0c640f9b52ca"
+  },
+  {
+    "palette": "lotus-rose",
+    "layout": "centered",
+    "file": "flyers/raas-garba-03-lotus-rose-centered.png",
+    "promptHash": "6a4e4c9022d37dc02b7bcd3f7b115b27c42d8547cd8fd48fb720874a7d2c76cf",
+    "width": 2112,
+    "height": 2640,
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "sha256": "c2a50a30d96a9f263fe3959537ba908706ac01a5f88399a9b14347f7c9b62577"
+  },
+  {
+    "palette": "sandalwood",
+    "layout": "balanced",
+    "file": "flyers/raas-garba-04-sandalwood-balanced.png",
+    "promptHash": "b4455fa0adb7da68fc17457f2618168eff77083271b5111bfe0fb1206becd134",
+    "width": 2112,
+    "height": 2640,
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "sha256": "62723ae72110f33267f663fdac188938205ca995e5dfb1fdd87e2343f6b01a07"
+  },
+  {
+    "palette": "navratri-orange",
+    "layout": "hero-top",
+    "file": "flyers/raas-garba-05-navratri-orange-hero-top.png",
+    "promptHash": "4811f161610049233f58ec85d80049e6022b806bc5ec8eb188d3cb7015931355",
+    "width": 2112,
+    "height": 2640,
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "sha256": "55c843fa5df3f98c9e7c5f13b797b795f348d5229db2992e629824e0411f1019"
+  },
+  {
+    "palette": "navratri-yellow",
+    "layout": "centered",
+    "file": "flyers/raas-garba-06-navratri-yellow-centered.png",
+    "promptHash": "1df22da7a0f82841f1e7e838636da8bee891ef663b9abb9c64f45766e0bad8cb",
+    "width": 2112,
+    "height": 2640,
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "sha256": "9de296cb2f5f94b51e54623ac3bb108ae2494e49bdae887c4fc7e9f0e1ff6670"
+  }
+]

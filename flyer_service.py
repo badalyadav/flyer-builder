@@ -362,6 +362,9 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
     ):
         raise ValidationError("A main sponsor label requires organic composition and a named main sponsor.")
     preserve_artwork = _boolean(sponsorship.get("preserveArtwork"), "Preserve original sponsor artwork", default=False)
+    complete_artwork = _boolean(sponsorship.get("useCompleteArtwork"), "Use complete sponsor image", default=False)
+    if complete_artwork and (not organic or sponsorship_mode != "named" or not sponsorship.get("artwork")):
+        raise ValidationError("A complete sponsor image requires organic composition and named sponsor artwork.")
     if preserve_artwork and (
         not include_vendors or not sponsorship.get("artwork") or len([row for row in sponsors if row["name"]]) != 1
     ):
@@ -459,6 +462,7 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
             "includeVendors": include_vendors,
             "mainSponsorLabel": main_sponsor_label,
             "preserveArtwork": preserve_artwork,
+            "useCompleteArtwork": complete_artwork,
             "artwork": sponsor_artwork,
             "heading": _text(sponsorship.get("heading"), "Sponsor heading", 80) or "Sponsored by",
             "phone": _text(sponsorship.get("phone"), "Sponsorship phone", 40, required=sponsorship_mode == "open"),
@@ -839,11 +843,21 @@ def build_prompt(request: FlyerRequest) -> str:
             "Platinum Vendors extra prominence only when that tier is supplied; omit empty tiers. "
             "Use each supplied logo once, preserving its lettering, proportions and brand colors; include "
             "optional business photos only when supplied. A logo already contains its business name: do not "
-            "repeat that name as a redundant caption. The sponsor reference is a brand source, not a finished "
-            "card to paste or recreate: use its logo/name, not its frame, black rectangle, advertisement copy "
-            "or contact details. Do not invent vendors, logos, sponsorship tiers or future-vendor placeholders. "
+            "repeat that name as a redundant caption. Do not invent vendors, logos, sponsorship tiers "
+            "or future-vendor placeholders. "
             "Only the exact QR codes are inserted afterward; all surrounding copy and design must be organic. "
         )
+        if not preserve_artwork:
+            vendor_direction += (
+                "The main sponsor reference is the COMPLETE approved image: preserve all its lettering, "
+                "taglines, contact line, original black background, proportions and edges. Do not crop, "
+                "extract only its top mark, remove its background or duplicate its copy elsewhere. "
+                "Blend the black into an organically illustrated dark central medallion or charcoal fabric "
+                "inset with subtle matching trim, not a hard black rectangle on a white strip. "
+                if request.content["sponsorship"]["useCompleteArtwork"] else
+                "The sponsor reference is a brand source, not a finished card to paste or recreate: "
+                "use its logo/name, not its frame, black rectangle, advertisement copy or contact details. "
+            )
         first_reference = 1 + int(request.include_logo) + int(bool(_qr_specs(request)))
         for index, (description, filename) in enumerate(_organic_artwork_references(request), first_reference):
             identity = hashlib.sha256((SPONSOR_ASSET_DIR / filename).read_bytes()).hexdigest()
@@ -855,10 +869,15 @@ def build_prompt(request: FlyerRequest) -> str:
         if request.content["sponsorship"]["includeVendors"] and not preserve_artwork:
             primary = next(row["name"] for row in request.content["sponsors"] if row["name"])
             heading = request.content["sponsorship"]["heading"]
+            placement = (
+                "centered above the supporting brands"
+                if request.content["sponsorship"]["useCompleteArtwork"] else
+                "at the left or centered above the supporting brands"
+            )
             vendor_direction += (
                 f"Use ONE shared '{heading}' heading spanning ALL supplied sponsor and vendor logos. "
-                f"{primary} is the main sponsor: place its logo FIRST in reading order, at the left or "
-                "centered above the supporting brands, with approximately 25% more visual area and slightly "
+                f"{primary} is the main sponsor: place its logo FIRST in reading order, {placement}, "
+                "with approximately 25% more visual area and slightly "
                 "greater prominence than each other logo. Preserve its original aspect ratio, not a stretched "
                 "or cropped mark. Follow with the other brands, each clearly readable and included under the "
                 "same shared heading. Do not attach this heading to just one logo, repeat it, or create a "
