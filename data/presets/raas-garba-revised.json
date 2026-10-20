@@ -1,0 +1,95 @@
+{
+  "id": "raas-garba-revised",
+  "name": "Raas Garba - Revised Vendor Showcase (Draft)",
+  "description": "Clean high-resolution Garba flyer: generous whitespace, $14 general and $12.75 group tickets, complete Haven of Heat Platinum artwork and seven exact original sponsor images with no AI redrawing. Draft: confirm the business name behind the Jewelry | Chaniya Choli monogram.",
+  "flyerType": "event",
+  "event": {
+    "title": "Raas Garba & Dandiya Night",
+    "subtitle": "with DJ Bhatiya & Special Laser Lights",
+    "category": "Community Garba celebration",
+    "description": "Everyone is warmly welcome! Join us for an evening of dance, festive shopping & community."
+  },
+  "occurrence": {
+    "dayLabel": "Saturday",
+    "startDate": "2026-10-24",
+    "endDate": "",
+    "startTime": "17:00",
+    "endTime": "21:00",
+    "recurrence": ""
+  },
+  "venue": {
+    "name": "Lake Washington High School",
+    "room": "",
+    "address": "12033 NE 80th St, Kirkland, WA 98033",
+    "accessibility": ""
+  },
+  "schedule": [],
+  "registration": {
+    "enabled": true,
+    "enclosed": true,
+    "heading": "Tickets & registration",
+    "url": "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+    "details": "Come dance & celebrate with us! Scan to book your entry."
+  },
+  "registrationFees": [
+    {"name": "General entry (age 10+)", "price": "$14", "details": ""},
+    {"name": "Group (5-10, age 10+)", "price": "$12.75", "details": "per person"},
+    {"name": "Children under 10", "price": "Free", "details": ""},
+    {"name": "Seniors (age 65+)", "price": "Free", "details": ""}
+  ],
+  "vendorRegistration": {
+    "enabled": true,
+    "enclosed": true,
+    "heading": "Diwali Bazaar vendors",
+    "url": "https://redmondhindutempleandculturalcenter.org/register-vendor/",
+    "details": "Bring your business to our festive Diwali market. Scan to reserve your stall!"
+  },
+  "vendors": [
+    {"name": "Tandoori Bites", "tier": "standard", "logo": "tandoori-bites.png", "image": ""},
+    {"name": "Seattle Samosa", "tier": "standard", "logo": "seattle-samosa.png", "image": ""},
+    {"name": "Satguru Jewellers", "tier": "standard", "logo": "satguru-jewellers-corrected-logo.png", "image": ""},
+    {"name": "RestoPros", "tier": "standard", "logo": "restopros-logo.png", "image": ""},
+    {"name": "Jewelry | Chaniya Choli", "tier": "standard", "logo": "jewelry-chaniya-choli-logo.png", "image": ""},
+    {"name": "RayArc Financial", "tier": "standard", "logo": "rayarc-financial-logo.png", "image": ""}
+  ],
+  "activities": [
+    {"title": "Vegetarian food", "details": ""},
+    {"title": "Diwali Bazaar", "details": "Gifts, fashion & decor"},
+    {"title": "Photo booth", "details": ""},
+    {"title": "Games & prizes", "details": "Best Dress, Couple, Kid & Dance"},
+    {"title": "Dandiya sticks - $5", "details": "At the event"}
+  ],
+  "eventFeatures": [],
+  "highlights": [],
+  "sponsorship": {
+    "mode": "named",
+    "includeVendors": true,
+    "mainSponsorLabel": "Platinum Sponsor",
+    "preserveArtwork": true,
+    "heading": "Proudly Sponsored By",
+    "artwork": "haven-of-heat-complete.png"
+  },
+  "sponsors": [{"name": "Haven of Heat"}],
+  "contacts": [
+    {"type": "Phone", "label": "Phone", "value": "425-766-3352"},
+    {"type": "Phone", "label": "Acharya Pandit Santosh Tripathi Ji", "value": "+1 (425) 429-0177"},
+    {"type": "Phone", "label": "Acharya Pandit Manoj Tripathi Ji", "value": "+1 (425) 389-5835"},
+    {"type": "Email", "label": "Email", "value": "rhtccinfo@gmail.com"}
+  ],
+  "contactsInFootnote": true,
+  "organicComposition": true,
+  "callsToAction": [],
+  "footer": "",
+  "visualSubject": "Create a CLEAN, refined, uncluttered Garba invitation, NOT a dense festival collage. Use a light warm-ivory field, one restrained accent from the requested palette, generous whitespace and clear typography. Keep at least one third of the event-artwork area visually quiet and untextured. No wall-to-wall marigolds, repetitive diyas, confetti, sparkles, heavy gold frames, peacock flourishes, extra slogans or decorative text. Use only one graceful dancing couple as the main illustration, contained in the upper third; a very subtle DJ/laser accent is enough, not a crowd, elaborate stage or temple skyline. Give the event title, date, time and full venue strong clean hierarchy without repetition. Include the warm welcome once. Use five small full-color image icons with concise captions, no medallions or icon frames: vegetarian food, shopping bag, camera, trophy and dandiya sticks. Dandiya sticks cost exactly $5. Preserve all supplied prize categories and eligibility rules. Tickets & registration and Diwali Bazaar vendors each need its own thin, elegant enclosing box, with its heading visibly printed and ample padding. These invitation boxes are designed organically, NOT pasted or mechanically typeset. Retain all ticket prices, age rules and both supplied invitation sentences. Use only one small illustrated festive stalls motif with a gift bag beside the Diwali market invitation, not a crowded bazaar scene. Fill the event-only canvas with this complete invitation; all content including the bottom of both registration boxes must fit inside its margins. Retain the two white QR slots inside those boxes, with attendee registration on the left and vendor registration on the right. Do not include any sponsor recognition, logos, sponsor heading, Platinum label or contact footer within this event artwork: those are assembled separately below it. Original sponsor-artwork handling outside this event canvas: keep the Chaniya Choli image exactly as supplied INCLUDING ITS EXISTING TILT; keep Haven of Heat's COMPLETE supplied image, tagline, contact line and all edges intact without cropping; use only the supplied RestoPros logo and name and omit its regional subtitle, services, phone number and business QR code; preserve the corrected Satguru Jewellers burgundy script, gold lotus and gold lettering, do not crop or squeeze it into a square. Never draw these brands yourself. The overall event illustration should feel welcoming and festive but airy, restrained and easy to read, coordinated with the requested palette rather than forcing every sample to maroon.",
+  "palette": "maroon-gold",
+  "layout": "balanced",
+  "outputSize": "large",
+  "generationSamples": [
+    {"palette": "maroon-gold", "layout": "balanced"},
+    {"palette": "saffron-sunrise", "layout": "hero-top"},
+    {"palette": "lotus-rose", "layout": "centered"},
+    {"palette": "sandalwood", "layout": "balanced"},
+    {"palette": "navratri-orange", "layout": "hero-top"},
+    {"palette": "navratri-yellow", "layout": "centered"}
+  ]
+}

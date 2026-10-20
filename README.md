@@ -48,6 +48,22 @@ The development server reloads after source-file changes. Browser edits are save
 locally; use **Clear saved edits** after changing a preset JSON file if older
 browser values are still shown.
 
+### If generation fails
+
+- **Failed to fetch / Server unavailable:** confirm the local Flask server is
+  running and the browser URL uses its port. Keep the server terminal open while
+  using Flyer Studio.
+- **API quota unavailable / no credits remaining:** check the API project's
+  credit balance, billing and spending limit. `credit_balance_exhausted`,
+  `insufficient_quota` and `billing_hard_limit_reached` are not temporary rate
+  limits; the app and batch generator do not retry them. Waiting or replacing the
+  key with another key from the same project will not restore exhausted credits.
+- **Temporary image rate limit:** the browser retries once after the server's
+  retry delay, then displays the error if the limit still applies.
+- **Artwork validation failure:** rejected model output is retained in
+  `.generated_cache/<prompt-hash>.rejected.png` for diagnosis, but is never served
+  as a successful flyer. Every final QR code must decode to its intended URL.
+
 ## Make changes to a flyer
 
 Choose a flyer under **Content → Flyer preset**, then edit any populated field.
@@ -81,6 +97,117 @@ fields:
   "subtitle": "with DJ Bhatiya & Special Laser Lights"
 }
 ```
+
+### Revised Raas Garba draft
+
+Select **Raas Garba - Revised Vendor Showcase (Draft)** to start fresh without
+changing the original preset. Its config is
+[`data/presets/raas-garba-revised.json`](data/presets/raas-garba-revised.json).
+It keeps the recorded date, venue, registration links, Haven of Heat sponsor,
+temple number and both Pandit Ji numbers. Activities use short captions with
+full-color image icons, including **Dandiya sticks - $5**.
+
+**Organic composition is enabled** (`"organicComposition": true`). The image
+model designs tickets, registration and contacts together with the artwork.
+The server does **not** paint ticket cards or contact bars onto this version.
+The revised preset also enables **Preserve original sponsor artwork**
+(`sponsorship.preserveArtwork: true`): a quiet ivory recognition area occupies
+approximately 72%-94% of the final canvas. The event-only illustration is
+generated at a separate aspect ratio and pasted above this area, without
+cropping or covering its content. The original sponsor images are proportionally fitted
+there without cropping, rotation, straightening, AI redrawing or duplicated
+captions. One shared heading and a main-sponsor label are typeset in that area.
+Only sponsor artwork and the two verified QR codes are composited afterward;
+the event-contact footnote is typeset below the sponsor area. Tickets and
+registration invitations remain organically designed.
+QR modules use whole-pixel scaling with a centered white quiet zone so that
+non-aligned slot sizes do not distort their module widths.
+Sponsor and vendor artwork are also supplied as separate image references.
+Turn off Preserve original sponsor artwork to let the model integrate those
+logos freely, but then review them for fidelity: AI reproduction is not exact.
+The preservation option requires the shared heading, exactly one named main
+sponsor and its artwork. Its two registration slots sit above the sponsor area,
+and the event-contact footnote goes below it. The original event-only artwork is
+retained in `.generated_cache/<promptHash>.artwork.png` for diagnosis and recovery.
+
+This preset defaults to **Large: 2112 x 2640 pixels** (`"outputSize": "large"`).
+Both **Generate one** and **Generate 6 samples**, as well as the shared Python
+payload builder, use this preset default. You can still select another output
+size manually under **Layout**.
+
+**Proudly Sponsored By** now covers all sponsor and vendor logos together
+(`"sponsorship": { "includeVendors": true, ... }`). The first non-empty name in
+`sponsors` is the main sponsor: Haven of Heat appears first with approximately
+extra visual prominence over each supporting brand. This shared-heading option
+requires named sponsorship and organic composition; turn it off to restore
+separate sponsor/vendor recognition.
+`sponsorship.mainSponsorLabel` optionally prints a label with the first named
+sponsor only; the revised preset uses **Platinum Sponsor** for Haven of Heat.
+The editor exposes this field under Sponsors. A label requires organic
+composition and a named main sponsor; it never gives the other brands that tier.
+
+Both registration sections enable `"enclosed": true`. The model draws their
+own coordinated ornamental boxes, not the server. Edit the event description,
+attendee registration details and vendor invitation to change the warm welcome
+and explanatory copy. The visual subject now asks for a light, uncluttered invitation with a single
+dancing couple, minimal ornament, generous whitespace and just one small
+market-stall illustration around the Diwali Bazaar invitation. Enclosure
+and shared-heading controls are also available in the editor.
+
+The seven current brands are **Haven of Heat**, **Tandoori Bites**, **Seattle
+Samosa**, **Satguru Jewellers**, **RestoPros**, **Jewelry | Chaniya Choli** and
+**RayArc Financial**. Current artwork lives in `static/assets/sponsors/` and the
+revised preset identifies the exact active files. Satguru now uses the supplied
+burgundy script/gold lotus mark, not the earlier uppercase wordmark.
+**Haven of Heat uses the entire supplied image** (`haven-of-heat-complete.png`),
+including its tagline and contact line, not a cropped brand mark. Satguru,
+RestoPros and RayArc use the approved extracted brand marks.
+The circular jewelry/chaniya choli image is retained exactly as supplied,
+**including its existing tilt**; its descriptive
+printed wording identifies it until its full business name is confirmed.
+Haven of Heat is the confirmed Platinum Sponsor; the six supporting brands
+remain `standard`. The design can spread these logos over two balanced rows,
+without empty placeholder boxes or additional invented Platinum assignments.
+The current local handoff is `generated-flyers/raas-garba-current/`, mirrored to
+the OneDrive `flyers/raas-garba-current/` folder. Each contains six PNGs in
+`flyers/`, a review preview, a config snapshot, a project ZIP and `logos/` with
+all seven current sponsor images plus the temple logo. `logos/supplied-originals/`
+preserves the supplied source images separately. Superseded Raas Garba export
+sets are removed after this replacement is verified; source presets, assets,
+tests and unrelated event exports are retained.
+
+**Before publishing:** confirm the full business name behind the circular
+jewelry/chaniya choli logo and any additional notes.
+The revised preset uses the confirmed fees: $14 general admission (age 10+), $12.75 per person for
+groups of 5-10 (age 10+), free for children under 10 and seniors age 65+.
+Edit these under **Attendee registration & tickets**.
+Haven of Heat's Platinum recognition is a sponsor label, not a vendor-stall tier.
+
+Under **Vendor showcase**, add confirmed businesses and select **Platinum
+Vendor** or **Vendor**. Put approved images in `static/assets/sponsors/` and enter
+their filenames (lowercase letters, digits and hyphens; PNG, JPG, JPEG or WebP).
+Each vendor needs a name and logo; a product/business photo is optional.
+The equivalent config entry is:
+
+```json
+"vendors": [
+  {
+    "name": "Approved business name",
+    "tier": "platinum",
+    "logo": "business-logo.png",
+    "image": "business-photo.jpg"
+  }
+]
+```
+
+Use `"tier": "standard"` for other vendors and `""` for an omitted photo.
+These are schema examples, not confirmed businesses or included assets.
+Up to 12 vendors are supported. Confirmed Platinum Vendors receive extra
+prominence; empty tiers are not printed. Changing an image invalidates the
+cached prompt. Vendor recognition is separate from the vendor-registration QR.
+With **Organic composition** off, the original protected-panel rendering remains
+available for older presets. Reselect the revised preset after reloading to
+replace earlier saved browser edits with the new composition and vendor list.
 
 ## Add a new event
 
@@ -330,9 +457,10 @@ sponsor card rather than preserving the original layouts:
 .\.venv\Scripts\python.exe .\scripts\generate_garba_sponsor_batch.py
 ```
 
-Current Garba tickets are $15 for general entry (age 10+), $12.75 per person
+The original preset used by this earlier script retains $15 for general entry (age 10+), $12.75 per person
 for groups of 5–10 (age 10+), and free for children under 10 and seniors age 65+.
 Early-bird tiers are no longer advertised.
+Use the revised preset in the browser for the updated $14 general entry price.
 
 This makes six paid image requests, with up to one additional attempt per design
 if QR validation fails. Optional `--layout-reference` accepts a reference image.

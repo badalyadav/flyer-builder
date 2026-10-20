@@ -644,6 +644,38 @@ class FlyerServiceTests(unittest.TestCase):
             {(145, 145)},
         )
 
+    def test_detects_scaled_high_resolution_slots_across_white_thresholds(self):
+        image = Image.new("RGB", (2112, 2640), "#4a1020")
+        image.paste((250, 250, 250), (113, 1812, 304, 1987))
+        image.paste("white", (120, 1812, 297, 1978))
+        image.paste((250, 250, 250), (1124, 1811, 1306, 1983))
+        self.assertEqual(
+            _detect_qr_slot_regions(image, 2),
+            [(120, 1812, 297, 1978), (1124, 1811, 1306, 1983)],
+        )
+        regions = _normalize_qr_slot_regions(image.size, _detect_qr_slot_regions(image, 2))
+        detector = cv2.QRCodeDetector()
+        for url, geometry in zip((
+            "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+            "https://redmondhindutempleandculturalcenter.org/register-vendor/",
+        ), regions):
+            left, top, right, bottom = geometry
+            image.paste(create_qr_image(url, right - left), (left, top))
+            decoded, _, _ = detector.detectAndDecode(np.asarray(image.crop(geometry)))
+            self.assertEqual(decoded, url)
+
+    def test_does_not_count_one_slot_twice_across_white_thresholds(self):
+        image = Image.new("RGB", (2112, 2640), "#4a1020")
+        image.paste("white", (120, 1812, 297, 1978))
+        with self.assertRaisesRegex(RuntimeError, "1 detectable white QR slots; 2"):
+            _detect_qr_slot_regions(image, 2)
+
+    def test_rejects_slots_below_the_pixel_floor(self):
+        image = Image.new("RGB", (1088, 1360), "#4a1020")
+        image.paste("white", (120, 1080, 215, 1175))
+        with self.assertRaisesRegex(RuntimeError, "0 detectable white QR slots"):
+            _detect_qr_slot_regions(image, 1)
+
     def test_qr_fills_slot_without_padding_beyond_quiet_zone(self):
         url = "https://redmondhindutempleandculturalcenter.org/register-attendee/"
         size = 141
@@ -666,6 +698,17 @@ class FlyerServiceTests(unittest.TestCase):
             cv2.cvtColor(pixels, cv2.COLOR_RGB2BGR)
         )
         self.assertEqual(decoded, url)
+
+    def test_vendor_qr_decodes_at_non_module_aligned_slot_size(self):
+        url = "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+        image = create_qr_image(url, 186)
+        self.assertEqual(image.size, (186, 186))
+        decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(np.asarray(image))
+        self.assertEqual(decoded, url)
+
+    def test_qr_rejects_sizes_too_small_for_its_modules(self):
+        with self.assertRaisesRegex(ValidationError, "QR image size must be at least"):
+            create_qr_image("https://example.org", 10)
 
     def test_logo_can_be_disabled_with_or_without_sponsorship(self):
         payload = valid_payload()

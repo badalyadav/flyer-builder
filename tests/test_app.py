@@ -2,12 +2,13 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import httpx2
 from openai import APIConnectionError, RateLimitError
 
 from app import app
+from scripts.generate_navratri_batch import generate_with_backoff
 
 
 class AppTests(unittest.TestCase):
@@ -74,7 +75,7 @@ class AppTests(unittest.TestCase):
         )
         ordered_preset_ids = [item["id"] for item in response.json["presets"]]
         presets = {item["id"]: item for item in response.json["presets"]}
-        self.assertEqual(len(presets), 34)
+        self.assertEqual(len(presets), 35)
         self.assertNotIn("navratri-dandiya", presets)
         self.assertEqual(presets["ganesh-utsav"]["event"]["title"], "Ganesh Utsav")
         visarjan = presets["ganpati-visarjan"]
@@ -846,10 +847,10 @@ class AppTests(unittest.TestCase):
                 for item in karwa_chauth["schedule"]
             ],
             [
-                ("16:00", "16:45", "Puja & Katha — Slot 1"),
-                ("17:00", "17:45", "Puja & Katha — Slot 2"),
-                ("18:00", "18:45", "Puja & Katha — Slot 3"),
-                ("19:00", "19:45", "Puja & Katha — Slot 4"),
+                ("15:00", "16:00", "Puja & Katha — Slot 1"),
+                ("16:00", "17:00", "Puja & Katha — Slot 2"),
+                ("18:00", "19:00", "Puja & Katha — Slot 3"),
+                ("19:00", "20:00", "Puja & Katha — Slot 4"),
             ],
         )
         self.assertEqual(
@@ -882,16 +883,37 @@ class AppTests(unittest.TestCase):
                     "label": "Email",
                     "value": "rhtccinfo@gmail.com",
                 },
+                {
+                    "type": "Phone",
+                    "label": "Acharya Pandit Santosh Tripathi Ji",
+                    "value": "+1 (425) 429-0177",
+                },
+                {
+                    "type": "Phone",
+                    "label": "Acharya Pandit Manoj Tripathi Ji",
+                    "value": "+1 (425) 389-5835",
+                },
             ],
         )
         self.assertEqual(karwa_chauth["callsToAction"], [])
+        self.assertEqual(
+            karwa_chauth["footer"],
+            "Join us for Samuhik Karwa Chauth Puja & Katha and seek the divine blessings "
+            "of Maa Parvati and Lord Shiva for marital harmony, longevity, and prosperity.",
+        )
         self.assertIn("richly festive Karwa Chauth invitation", karwa_chauth["visualSubject"])
-        self.assertIn("Lord Shiva and one Maa Parvati", karwa_chauth["visualSubject"])
-        self.assertIn("one graceful married Indian woman", karwa_chauth["visualSubject"])
+        self.assertIn("eight to ten distinct Indian married women", karwa_chauth["visualSubject"])
+        self.assertIn("one complete, clearly readable circle", karwa_chauth["visualSubject"])
+        self.assertIn("rotating and passing decorated puja thalis clockwise", karwa_chauth["visualSubject"])
+        self.assertIn("Lord Shiva, Maa Parvati, and Lord Ganesha", karwa_chauth["visualSubject"])
         self.assertIn("exactly four aligned session rows", karwa_chauth["visualSubject"])
-        self.assertIn("exactly once in the entire artwork", karwa_chauth["visualSubject"])
+        self.assertIn("moon must be centered inside the channi's circular opening", karwa_chauth["visualSubject"])
+        self.assertIn("at least 18% of the full flyer width", karwa_chauth["visualSubject"])
         self.assertIn("Moonrise: 7:24 PM", karwa_chauth["visualSubject"])
         self.assertIn("one mandatory, perfectly plain, solid-white square", karwa_chauth["visualSubject"])
+        self.assertIn("Acharya Pandit Santosh Tripathi Ji", karwa_chauth["visualSubject"])
+        self.assertIn("Acharya Pandit Manoj Tripathi Ji", karwa_chauth["visualSubject"])
+        self.assertIn("Do not show the removed phrase", karwa_chauth["visualSubject"])
         self.assertIn("Do not include any sponsorship call", karwa_chauth["visualSubject"])
         self.assertEqual(karwa_chauth["palette"], "sandalwood")
         self.assertEqual(karwa_chauth["layout"], "hero-top")
@@ -1091,24 +1113,42 @@ class AppTests(unittest.TestCase):
     def test_generate_reports_exhausted_api_quota(self, generate_artwork):
         request = httpx2.Request("POST", "https://api.openai.com/v1/images/edits")
         response = httpx2.Response(429, request=request)
-        generate_artwork.side_effect = RateLimitError(
-            "Quota exceeded",
-            response=response,
-            body={
-                "error": {
-                    "message": "You exceeded your current quota.",
-                    "code": "insufficient_quota",
-                }
-            },
+        for code in ("insufficient_quota", "billing_hard_limit_reached", "credit_balance_exhausted"):
+            with self.subTest(code=code):
+                generate_artwork.side_effect = RateLimitError(
+                    "Quota exceeded",
+                    response=response,
+                    body={
+                        "error": {
+                            "message": "You have no credits remaining.",
+                            "type": "insufficient_quota",
+                            "code": code,
+                        }
+                    },
+                )
+                with patch.dict(os.environ, {"OPENAI_API_KEY": "test-secret"}):
+                    result = self.client.post("/api/generate-flyer", json={})
+                self.assertEqual(result.status_code, 429)
+                self.assertEqual(result.json["errorCode"], code)
+                self.assertFalse(result.json["retryable"])
+                self.assertNotIn("Retry-After", result.headers)
+                self.assertNotIn("retryAfterSeconds", result.json)
+                self.assertIn("credit balance", result.json["error"])
+
+    def test_batch_does_not_retry_exhausted_credit_balance(self):
+        request = httpx2.Request("POST", "https://api.openai.com/v1/images/edits")
+        error = RateLimitError(
+            "You have no credits remaining.",
+            response=httpx2.Response(429, request=request),
+            body={"error": {"code": "credit_balance_exhausted", "type": "insufficient_quota"}},
         )
-
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-secret"}):
-            result = self.client.post("/api/generate-flyer", json={})
-
-        self.assertEqual(result.status_code, 429)
-        self.assertEqual(result.json["errorCode"], "insufficient_quota")
-        self.assertFalse(result.json["retryable"])
-        self.assertIn("credit balance", result.json["error"])
+        with patch("scripts.generate_navratri_batch.generate_flyer", side_effect=error) as generate_artwork, patch(
+            "scripts.generate_navratri_batch.time.sleep"
+        ) as sleep:
+            with self.assertRaises(RateLimitError):
+                generate_with_backoff({}, Mock(), Path("."), max_retries=1, fallback_delay=1)
+        generate_artwork.assert_called_once()
+        sleep.assert_not_called()
 
 
 if __name__ == "__main__":

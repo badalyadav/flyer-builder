@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=13">
-  <script defer src="{{ url_for('static', filename='app.js') }}?v=40"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=44"></script>
 </head>
 <body>
   <header class="topbar">
@@ -140,6 +140,10 @@
               <label>Heading<input data-field="content.registration.heading" maxlength="80"></label>
               <label class="span-2">Registration URL<input data-field="content.registration.url" type="url" maxlength="300"></label>
               <label class="span-2">Registration details<textarea data-field="content.registration.details" rows="2" maxlength="240"></textarea></label>
+              <label class="toggle-field span-2">
+                <input type="checkbox" data-field="content.registration.enclosed">
+                <span><strong>Illustrated enclosing box</strong><small>In organic composition, let the image model draw a coordinated ornamental enclosure around the invitation, prices and QR code.</small></span>
+              </label>
             </div>
             <div id="registrationFeeRows" class="preset-rows"></div>
           </div>
@@ -157,7 +161,24 @@
               <label>Heading<input data-field="content.vendorRegistration.heading" maxlength="80"></label>
               <label class="span-2">Vendor registration URL<input data-field="content.vendorRegistration.url" type="url" maxlength="300"></label>
               <label class="span-2">Vendor invitation<textarea data-field="content.vendorRegistration.details" rows="2" maxlength="240"></textarea></label>
+              <label class="toggle-field span-2">
+                <input type="checkbox" data-field="content.vendorRegistration.enclosed">
+                <span><strong>Illustrated enclosing box</strong><small>In organic composition, give the vendor invitation and QR code their own artwork-designed enclosure.</small></span>
+              </label>
             </div>
+          </div>
+
+          <div class="preset-section">
+            <div class="preset-heading">
+              <div><h2>Vendor showcase</h2><small>Confirmed businesses, separate from stall registration. Platinum Vendors receive extra prominence. Add up to 12 businesses; empty tiers are omitted.</small></div>
+              <button class="text-button" type="button" data-add-row="vendors">+ Add vendor</button>
+            </div>
+            <p class="catalog-help">Use approved logo and optional photo filenames from static/assets/sponsors (PNG, JPG, JPEG or WebP). With organic composition enabled, these images are supplied directly to the image model so it can integrate the brands into the flyer, without a pasted card strip. Review logo fidelity in the generated result.</p>
+            <label class="toggle-field">
+              <input type="checkbox" data-field="content.organicComposition">
+              <span><strong>Organic composition</strong><small>Let the image model design tickets, registration, vendor recognition and contacts together. No programmatically painted footer panels; only exact QR codes are inserted afterward.</small></span>
+            </label>
+            <div id="vendorRows" class="preset-rows"></div>
           </div>
 
           <div class="preset-section">
@@ -206,11 +227,24 @@
                       <option value="With support from"></option>
                     </datalist>
                   </label>
+                  <label class="toggle-field">
+                    <input type="checkbox" data-field="content.sponsorship.includeVendors">
+                    <span><strong>Shared heading for all sponsor and vendor logos</strong><small>Requires organic composition. The first sponsor listed is the main sponsor: its logo comes first and is slightly larger. All other brands share the same heading.</small></span>
+                  </label>
+                  <label>Main sponsor label
+                    <input data-field="content.sponsorship.mainSponsorLabel" maxlength="80" placeholder="Optional, e.g. Platinum Sponsor">
+                  </label>
+                  <p class="catalog-help">Requires organic composition. This label belongs only to the first named sponsor, not all the logos.</p>
+                  <label class="toggle-field">
+                    <input type="checkbox" data-field="content.sponsorship.preserveArtwork">
+                    <span><strong>Preserve original sponsor artwork</strong><small>Requires the shared heading and exactly one main sponsor with artwork. Reserves a calm recognition area and inserts the original images without cropping, straightening or AI redrawing. Tickets and contacts remain organically designed.</small></span>
+                  </label>
                   <div class="inline-action"><span>Sponsor names</span><button class="text-button" type="button" data-add-row="sponsors">+ Add another</button></div>
                   <div id="sponsorRows" class="preset-rows compact"></div>
-                  <label>Exact sponsor artwork
+                  <label>Sponsor artwork
                     <input data-field="content.sponsorship.artwork" maxlength="100" placeholder="Optional PNG filename from sponsor assets">
                   </label>
+                  <p class="catalog-help">Organic composition normally uses this as a brand reference. Preserve original sponsor artwork inserts the entire file exactly, including any ad copy. With organic composition off, the exact asset is placed in a protected panel.</p>
                 </div>
               </div>
 

@@ -50,6 +50,10 @@ def _load_presets() -> list[dict[str, Any]]:
             raise CatalogError(f"{path.name} is missing required preset fields.")
         if preset["flyerType"] not in {"event", "recurring", "multi-day", "information"}:
             raise CatalogError(f"{path.name} has an unsupported flyerType.")
+        if "outputSize" in preset and (
+            not isinstance(preset["outputSize"], str) or preset["outputSize"] not in {"standard", "large"}
+        ):
+            raise CatalogError(f"{path.name} outputSize must be standard or large.")
         samples = preset.get("generationSamples")
         if samples is not None and (
             not isinstance(samples, list)

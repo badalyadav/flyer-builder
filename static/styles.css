@@ -307,6 +307,8 @@ select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(150, 63, 
 .eventFeatures-row { grid-template-columns: .8fr 1fr 1.5fr auto; }
 .registrationFees-row { grid-template-columns: 1fr .55fr 1.3fr auto; }
 .activities-row { grid-template-columns: .8fr 1.8fr auto; }
+.vendors-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vendors-row .row-remove { grid-column: 1 / -1; justify-self: end; }
 .sponsors-row { grid-template-columns: minmax(0, 1fr) auto; }
 .callsToAction-row { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
 .registration-controls {

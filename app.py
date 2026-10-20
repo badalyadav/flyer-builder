@@ -14,6 +14,7 @@ from werkzeug.exceptions import BadRequest, RequestEntityTooLarge, UnsupportedMe
 from flyer_catalog import CatalogError, load_flyer_catalog
 from flyer_service import (
     MODEL,
+    NON_RETRYABLE_QUOTA_CODES,
     OUTPUT_SIZES,
     PROMPT_VERSION,
     QUALITY,
@@ -31,7 +32,6 @@ app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
 CACHE_DIR = Path(__file__).resolve().parent / ".generated_cache"
 PROMPT_HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
 DOWNLOAD_NAME_PATTERN = re.compile(r"[\w-]{1,180}")
-NON_RETRYABLE_QUOTA_CODES = {"billing_hard_limit_reached", "insufficient_quota"}
 
 
 def _filename_part(value: object, fallback: str) -> str:

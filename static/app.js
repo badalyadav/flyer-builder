@@ -83,6 +83,7 @@ const defaultState = {
     eventFeatures: [],
     registration: {
       enabled: false,
+      enclosed: false,
       heading: "Attendee registration",
       url: "",
       details: "",
@@ -90,14 +91,19 @@ const defaultState = {
     registrationFees: [],
     vendorRegistration: {
       enabled: false,
+      enclosed: false,
       heading: "Diwali Bazaar vendors",
       url: "",
       details: "",
     },
     activities: [],
+    vendors: [],
     highlights: [],
     sponsorship: {
       mode: "open",
+      includeVendors: false,
+      mainSponsorLabel: "",
+      preserveArtwork: false,
       heading: "Sponsored by",
       phone: "+1 (425) 766-3352",
       qrUrl: "https://link.clover.com/urlshortener/wbsJ3y",
@@ -111,6 +117,7 @@ const defaultState = {
     footer: "",
     includeDetailsInFooter: false,
     contactsInFootnote: false,
+    organicComposition: false,
   },
   visualSubject: "Lord Ganesha surrounded by marigolds and glowing diyas",
   palette: "maroon-gold",
@@ -311,6 +318,7 @@ function applyPreset(id) {
   state.content.registrationFees = clone(preset.registrationFees || []);
   state.content.vendorRegistration = clone(preset.vendorRegistration || defaultState.content.vendorRegistration);
   state.content.activities = clone(preset.activities || []);
+  state.content.vendors = clone(preset.vendors || []);
   state.content.highlights = clone(preset.highlights || []);
   state.content.venue = clone(preset.venue || catalog.organization.venue);
   state.content.contacts = clone(preset.contacts || catalog.organization.contacts);
@@ -318,9 +326,12 @@ function applyPreset(id) {
   state.content.footer = preset.footer || "";
   state.content.includeDetailsInFooter = Boolean(preset.includeDetailsInFooter);
   state.content.contactsInFootnote = Boolean(preset.contactsInFootnote);
+  state.content.organicComposition = Boolean(preset.organicComposition);
   const presetSponsorship = clone(preset.sponsorship || {});
   state.content.sponsorship = {
     ...clone(catalog.organization.sponsorship),
+    mainSponsorLabel: "",
+    preserveArtwork: false,
     ...presetSponsorship,
     mode: presetSponsorship.mode || catalog.organization.sponsorship.mode || "open",
   };
@@ -329,12 +340,14 @@ function applyPreset(id) {
   state.visualSubject = preset.visualSubject;
   state.palette = preset.palette;
   state.layout = preset.layout;
+  if (preset.outputSize) state.outputSize = preset.outputSize;
   state.sampleCombinations = clone(preset.generationSamples || []);
   $("#flyerPreset").value = state.presetId;
   syncContentControls();
   renderOccurrenceControls();
   buildPaletteChoices();
   buildLayoutChoices();
+  buildOutputSizeChoices();
   updateSelectionSummary();
   updateCatalogHelp();
   promptInputChanged();
@@ -466,6 +479,7 @@ function renderRepeaters() {
     ["Publicity copy", "details", { multiline: true, maxLength: 180 }],
   ]);
   renderRegistration();
+  renderVendors();
   renderSponsorship();
   renderSimpleRows("highlights", "#highlightRows", [
     ["Label", "label", {}], ["Value", "value", { multiline: true, maxLength: 180 }],
@@ -511,6 +525,36 @@ function renderContacts() {
   renderSimpleRows("contacts", "#contactRows", [
     ["Label", "label", {}], ["Value", "value", {}],
   ]);
+}
+
+function renderVendors() {
+  state.content.vendors ||= [];
+  const container = $("#vendorRows");
+  container.replaceChildren();
+  state.content.vendors.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "preset-row simple-row vendors-row";
+    const tierLabel = document.createElement("label");
+    tierLabel.textContent = "Vendor tier";
+    const tier = document.createElement("select");
+    [["standard", "Vendor"], ["platinum", "Platinum Vendor"]].forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      tier.append(option);
+    });
+    tier.value = item.tier || "standard";
+    tier.addEventListener("input", () => updateRow("vendors", index, "tier", tier.value));
+    tierLabel.append(tier);
+    row.append(
+      createInput("Business name", item.name, value => updateRow("vendors", index, "name", value), { maxLength: 60 }),
+      tierLabel,
+      createInput("Logo filename", item.logo, value => updateRow("vendors", index, "logo", value), { maxLength: 100, placeholder: "business-logo.png" }),
+      createInput("Photo filename (optional)", item.image, value => updateRow("vendors", index, "image", value), { maxLength: 100, placeholder: "business-photo.jpg" }),
+      removeButton("Remove vendor", () => removeRow("vendors", index)),
+    );
+    container.append(row);
+  });
 }
 
 function renderSponsorship() {
@@ -622,6 +666,7 @@ function addRow(key) {
     eventFeatures: { section: "Event attractions", title: "Feature", details: "" },
     registrationFees: { name: "Adult", price: "", details: "" },
     activities: { title: "Activity", details: "" },
+    vendors: { name: "", tier: "standard", logo: "", image: "" },
     highlights: { label: "Highlight", value: "" },
     sponsors: { name: "" },
     contacts: { type: "Other", label: "Contact", value: "" },
@@ -633,6 +678,7 @@ function addRow(key) {
     eventFeatures: 24,
     registrationFees: 12,
     activities: 16,
+    vendors: 12,
     highlights: 8,
     sponsors: 12,
     contacts: 8,

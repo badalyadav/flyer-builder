@@ -20,16 +20,16 @@
   "schedule": [
     {
       "date": "",
-      "startTime": "16:00",
-      "endTime": "16:45",
+      "startTime": "15:00",
+      "endTime": "16:00",
       "title": "Puja & Katha — Slot 1",
       "section": "Puja & Katha Timings",
       "description": ""
     },
     {
       "date": "",
-      "startTime": "17:00",
-      "endTime": "17:45",
+      "startTime": "16:00",
+      "endTime": "17:00",
       "title": "Puja & Katha — Slot 2",
       "section": "Puja & Katha Timings",
       "description": ""
@@ -37,7 +37,7 @@
     {
       "date": "",
       "startTime": "18:00",
-      "endTime": "18:45",
+      "endTime": "19:00",
       "title": "Puja & Katha — Slot 3",
       "section": "Puja & Katha Timings",
       "description": ""
@@ -45,7 +45,7 @@
     {
       "date": "",
       "startTime": "19:00",
-      "endTime": "19:45",
+      "endTime": "20:00",
       "title": "Puja & Katha — Slot 4",
       "section": "Puja & Katha Timings",
       "description": ""
@@ -82,11 +82,21 @@
       "type": "Email",
       "label": "Email",
       "value": "rhtccinfo@gmail.com"
+    },
+    {
+      "type": "Phone",
+      "label": "Acharya Pandit Santosh Tripathi Ji",
+      "value": "+1 (425) 429-0177"
+    },
+    {
+      "type": "Phone",
+      "label": "Acharya Pandit Manoj Tripathi Ji",
+      "value": "+1 (425) 389-5835"
     }
   ],
   "callsToAction": [],
-  "footer": "करवा चौथ की हार्दिक शुभकामनाएँ",
-  "visualSubject": "Create a richly festive Karwa Chauth invitation closely inspired by the supplied reference flyer. Use a symmetrical carved antique-gold temple frame, jewel-toned floral garlands, hanging brass bells, lotus blossoms, leafy side borders, glowing diyas, a warm ivory information field, and deep bridal-red panels with polished gold trim. Keep Redmond Hindu Temple & Cultural Center prominent and phone-readable in a red header at the top, with the compact official logo placed separately without reducing the organizer-name size. In the upper hero scene, show one dignified Lord Shiva and one Maa Parvati seated affectionately together on the left and center, rendered respectfully in a polished traditional Indian devotional illustration style. On the right, show one graceful married Indian woman in a red sari holding a decorated puja thali and raising a traditional sieve toward exactly one luminous full moon. The moon must appear exactly once in the entire artwork; align the sieve naturally toward that same moon and do not create a second moon, reflection, halo disc, sun, or moon-like circle. Use a luminous riverfront temple skyline at night behind them. Do not duplicate any deity, woman, face, limb, sacred attribute, sieve, thali, or moon. Give Karwa Chauth Vrat & Samuhik Puja and its Hindi subtitle a large centered deep-red-and-gold title plaque directly below the hero artwork. Show Wednesday, October 28, 2026 clearly in its own ornamental date panel. Include the supplied short devotional description beneath the date. Create one prominent ivory-and-gold panel titled Karwa Chauth — Puja & Katha Timings containing exactly four aligned session rows and no others: Slot 1, 4:00 PM – 4:45 PM; Slot 2, 5:00 PM – 5:45 PM; Slot 3, 6:00 PM – 6:45 PM; Slot 4, 7:00 PM – 7:45 PM. Display Moonrise: 7:24 PM in a distinct high-contrast line near the timing panel, followed by Chandra Darshan & Arghya / चंद्र दर्शन एवं अर्घ्य. Create a horizontal deep-red Book your spot band near the bottom. Preserve one mandatory, perfectly plain, solid-white square at the far lower right of that band for the protected registration QR; leave the entire square empty and unobstructed, keep all text and ornament outside it, and surround it on all four sides with a continuous deep-red gutter. Do not recolor, decorate, crop, cover, resize, round, or remove this white square, and do not draw any QR-like pattern. Include the venue and supplied contacts in a structured footer, followed by the supplied Hindi blessing. Do not include any sponsorship call, sponsor heading, sponsor name, or sponsorship QR code. Keep all essential dates, times, moonrise details, and contact text phone-readable; reduce ornament before shrinking essential text.",
+  "footer": "Join us for Samuhik Karwa Chauth Puja & Katha and seek the divine blessings of Maa Parvati and Lord Shiva for marital harmony, longevity, and prosperity.",
+  "visualSubject": "Create a richly festive Karwa Chauth invitation closely inspired by the approved ornate reference style. Use a symmetrical carved antique-gold temple frame, jewel-toned floral garlands, hanging brass bells, lotus blossoms, leafy side borders, glowing diyas, a warm ivory information field, and deep bridal-red panels with polished gold trim. Keep Redmond Hindu Temple & Cultural Center prominent and phone-readable in a red header at the top, with the compact official logo placed separately without reducing the organizer-name size. In the upper hero scene, clearly show a communal Samuhik Karwa Chauth Puja from a gently elevated three-quarter perspective: eight to ten distinct Indian married women seated cross-legged in one complete, clearly readable circle around a shared ceremonial altar. They must be actively rotating and passing decorated puja thalis clockwise from hand to hand, with several thalis visibly at different points around the circle and natural reaching gestures that make the ritual unmistakable; do not portray them as merely posing. Give every woman a distinct face, age, skin tone, hairstyle, sari or lehenga color, textile pattern, jewelry, body type, pose, and hand gesture. At the center, include a compact devotional arrangement with small respectful murti images of Lord Shiva, Maa Parvati, and Lord Ganesha, decorated earthen karwa pots, diyas, flowers, roli, rice, sweets, and a small lota. Keep all central sacred items subordinate to the women and the circular thali-rotation action. Use warm temple lighting and an intimate community-puja setting; do not show a moon or sieve in the main hero scene, and do not show a lone woman, deity portrait dominating the scene, crowd outside the circle, duplicated person, repeated face, extra limb, floating hand, or disconnected thali. Give Karwa Chauth Vrat & Samuhik Puja and its Hindi subtitle a large centered deep-red-and-gold title plaque directly below the hero artwork. Show Wednesday, October 28, 2026 clearly in its own ornamental date panel. Include the supplied short devotional description beneath the date. Create one prominent ivory-and-gold panel titled Karwa Chauth — Puja & Katha Timings containing exactly four aligned session rows and no others: Slot 1, 3:00 PM – 4:00 PM; Slot 2, 4:00 PM – 5:00 PM; Slot 3, 6:00 PM – 7:00 PM; Slot 4, 7:00 PM – 8:00 PM. Beside the timing panel, create a distinct Chandra Darshan vignette showing one graceful married Indian woman in a red sari in side profile, holding one traditional channi while carrying a small puja thali. Exactly one luminous moon must be centered inside the channi's circular opening and visibly seen through its mesh. No part of the moon may appear beside or outside the channi, and there must be no second moon, sun, reflection, halo disc, or moon-like circle anywhere else in the flyer. Display Moonrise: 7:24 PM prominently with the vignette, followed by Chandra Darshan & Arghya / चंद्र दर्शन एवं अर्घ्य. Create a horizontal deep-red Book your spot band near the bottom. Preserve one mandatory, perfectly plain, solid-white square at the far lower right of that band for the protected registration QR. Make this square conspicuously large—at least 18% of the full flyer width and equal in width and height—with a continuous deep-red gutter on all four sides. Leave the entire square empty and unobstructed and keep all text and ornament outside it. Do not recolor, decorate, crop, cover, resize, round, or remove this white square, and do not draw any QR-like pattern. Include the venue and supplied contacts in a structured footer. Show both priest contacts exactly as supplied: Acharya Pandit Santosh Tripathi Ji — +1 (425) 429-0177 and Acharya Pandit Manoj Tripathi Ji — +1 (425) 389-5835; do not omit, merge, abbreviate, or alter either name or number. Replace the former Hindi greeting with this exact invitation line in a readable footer panel: Join us for Samuhik Karwa Chauth Puja & Katha and seek the divine blessings of Maa Parvati and Lord Shiva for marital harmony, longevity, and prosperity. Do not show the removed phrase करवा चौथ की हार्दिक शुभकामनाएँ anywhere. Do not include any sponsorship call, sponsor heading, sponsor name, or sponsorship QR code. Keep all essential dates, times, moonrise details, invitation copy, and contact text phone-readable; reduce ornament before shrinking essential text.",
   "palette": "sandalwood",
   "layout": "hero-top"
 }

@@ -14,7 +14,7 @@ ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
 
 from flyer_catalog import load_flyer_catalog
-from flyer_service import compile_prompt, generate_flyer
+from flyer_service import NON_RETRYABLE_QUOTA_CODES, compile_prompt, generate_flyer
 
 DEITIES = (
     "shailaputri",
@@ -27,7 +27,6 @@ DEITIES = (
     "mahagauri",
     "siddhidatri",
 )
-NON_RETRYABLE_QUOTA_CODES = {"billing_hard_limit_reached", "insufficient_quota"}
 
 
 def build_payload(preset: dict[str, Any], organization: dict[str, Any]) -> dict[str, Any]:
@@ -57,6 +56,7 @@ def build_payload(preset: dict[str, Any], organization: dict[str, Any]) -> dict[
         "registration": preset.get("registration", {}),
         "registrationFees": preset.get("registrationFees", []),
         "vendorRegistration": preset.get("vendorRegistration", {}),
+        "vendors": preset.get("vendors", []),
         "activities": preset.get("activities", []),
         "highlights": preset.get("highlights", []),
         "sponsorship": sponsorship,
@@ -66,6 +66,7 @@ def build_payload(preset: dict[str, Any], organization: dict[str, Any]) -> dict[
         "footer": preset.get("footer", ""),
         "includeDetailsInFooter": bool(preset.get("includeDetailsInFooter")),
         "contactsInFootnote": bool(preset.get("contactsInFootnote")),
+        "organicComposition": bool(preset.get("organicComposition")),
     }
     return {
         "content": content,
@@ -73,7 +74,7 @@ def build_payload(preset: dict[str, Any], organization: dict[str, Any]) -> dict[
         "visualSubject": preset["visualSubject"],
         "palette": preset["palette"],
         "layout": preset["layout"],
-        "outputSize": "standard",
+        "outputSize": preset.get("outputSize", "standard"),
         "includeLogo": True,
     }
 

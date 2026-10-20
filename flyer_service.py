@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import re
+from contextlib import ExitStack
 from dataclasses import dataclass
 from datetime import date, time
 from io import BytesIO
@@ -27,6 +28,9 @@ PROMPT_VERSION = "flyer-intent-catalog-v26"
 LOGO_PATH = Path(__file__).resolve().parent / "static" / "assets" / "orig-rhtcc-logo.jpg"
 SPONSOR_ASSET_DIR = LOGO_PATH.parent / "sponsors"
 MAX_QR_CATEGORIES = 4
+NON_RETRYABLE_QUOTA_CODES = {
+    "billing_hard_limit_reached", "insufficient_quota", "credit_balance_exhausted",
+}
 
 PALETTE_DIRECTIONS = {
     "maroon-gold": (
@@ -297,6 +301,36 @@ def _validate_simple_rows(value: Any, name: str, maximum: int, fields: dict[str,
     return rows
 
 
+def _validate_vendors(value: Any) -> list[dict[str, str]]:
+    vendors = []
+    for index, item in enumerate(_list(value, "Vendors", 12), 1):
+        row = _object(item, f"Vendor {index}")
+        vendor = {
+            "name": _text(row.get("name"), f"Vendor {index} name", 60, required=True),
+            "tier": _text(row.get("tier"), f"Vendor {index} tier", 20) or "standard",
+            "logo": _text(row.get("logo"), f"Vendor {index} logo", 100, required=True),
+            "image": _text(row.get("image"), f"Vendor {index} image", 100),
+        }
+        if vendor["tier"] not in {"platinum", "standard"}:
+            raise ValidationError(f"Vendor {index} tier must be platinum or standard.")
+        for field in ("logo", "image"):
+            filename = vendor[field]
+            if not filename:
+                continue
+            if not re.fullmatch(r"[a-z0-9][a-z0-9-]*\.(png|jpg|jpeg|webp)", filename):
+                raise ValidationError(f"Vendor {index} {field} must be a PNG, JPG, JPEG or WebP filename from the sponsor assets folder.")
+            path = SPONSOR_ASSET_DIR / filename
+            if not path.is_file():
+                raise ValidationError(f"Vendor {index} {field} does not exist: {filename}.")
+            try:
+                with Image.open(path) as asset:
+                    asset.verify()
+            except (OSError, ValueError) as error:
+                raise ValidationError(f"Vendor {index} {field} is not a readable image: {filename}.") from error
+        vendors.append(vendor)
+    return vendors
+
+
 def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
     content = _object(value, "Content")
     event = _object(content.get("event"), "Event")
@@ -314,6 +348,24 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
     sponsorship_mode = _text(sponsorship.get("mode"), "Sponsorship mode", 10) or "none"
     if sponsorship_mode not in {"none", "open", "named"}:
         raise ValidationError("The sponsorship mode is not supported.")
+    organic = _boolean(content.get("organicComposition"), "Organic composition", default=False)
+    include_vendors = _boolean(sponsorship.get("includeVendors"), "Shared sponsor heading", default=False)
+    sponsors = _validate_simple_rows(content.get("sponsors", []), "Sponsors", 12, {"name": 100})
+    if include_vendors:
+        if sponsorship_mode != "named" or not organic:
+            raise ValidationError("A shared sponsor heading requires named sponsorship and organic composition.")
+        if not any(row["name"] for row in sponsors):
+            raise ValidationError("Add the main sponsor first before enabling a shared sponsor heading.")
+    main_sponsor_label = _text(sponsorship.get("mainSponsorLabel"), "Main sponsor label", 80)
+    if main_sponsor_label and (
+        sponsorship_mode != "named" or not organic or not any(row["name"] for row in sponsors)
+    ):
+        raise ValidationError("A main sponsor label requires organic composition and a named main sponsor.")
+    preserve_artwork = _boolean(sponsorship.get("preserveArtwork"), "Preserve original sponsor artwork", default=False)
+    if preserve_artwork and (
+        not include_vendors or not sponsorship.get("artwork") or len([row for row in sponsors if row["name"]]) != 1
+    ):
+        raise ValidationError("Original sponsor artwork requires a shared heading, one main sponsor and its artwork.")
     sponsor_artwork = _text(sponsorship.get("artwork"), "Sponsor artwork", 100)
     if sponsor_artwork:
         if sponsorship_mode != "named":
@@ -367,6 +419,7 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
         ),
         "registration": {
             "enabled": registration_enabled,
+            "enclosed": _boolean(registration.get("enclosed"), "Enclose attendee registration", default=False),
             "heading": _text(registration.get("heading"), "Registration heading", 80)
             or "Attendee registration",
             "url": _https_url(
@@ -384,6 +437,7 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
         ),
         "vendorRegistration": {
             "enabled": vendor_registration_enabled,
+            "enclosed": _boolean(vendor_registration.get("enclosed"), "Enclose vendor registration", default=False),
             "heading": _text(vendor_registration.get("heading"), "Vendor registration heading", 80)
             or "Diwali Bazaar vendors",
             "url": _https_url(
@@ -402,12 +456,16 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
         "highlights": _validate_simple_rows(content.get("highlights", []), "Highlights", 8, {"label": 60, "value": 180}),
         "sponsorship": {
             "mode": sponsorship_mode,
+            "includeVendors": include_vendors,
+            "mainSponsorLabel": main_sponsor_label,
+            "preserveArtwork": preserve_artwork,
             "artwork": sponsor_artwork,
             "heading": _text(sponsorship.get("heading"), "Sponsor heading", 80) or "Sponsored by",
             "phone": _text(sponsorship.get("phone"), "Sponsorship phone", 40, required=sponsorship_mode == "open"),
             "qrUrl": _text(sponsorship.get("qrUrl"), "Sponsorship QR destination", 240, required=sponsorship_mode == "open"),
         },
-        "sponsors": _validate_simple_rows(content.get("sponsors", []), "Sponsors", 12, {"name": 100}),
+        "sponsors": sponsors,
+        "vendors": _validate_vendors(content.get("vendors", [])),
         "contacts": _validate_simple_rows(content.get("contacts", []), "Contacts", 8, {"type": 30, "label": 60, "value": 180}),
         "callsToAction": _validate_simple_rows(
             content.get("callsToAction", []),
@@ -424,6 +482,7 @@ def _validate_content(value: Any, *, flyer_type: str) -> dict[str, Any]:
         "contactsInFootnote": _boolean(
             content.get("contactsInFootnote"), "Place contacts in footnote", default=False,
         ),
+        "organicComposition": organic,
     }
 
 
@@ -614,15 +673,17 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
         )
     )
     sponsorship = content["sponsorship"]
+    if not sponsorship["includeVendors"]:
+        for tier, heading in (("platinum", "Platinum Vendors"), ("standard", "Vendors")):
+            sections.append(_section(heading, [row["name"] for row in content["vendors"] if row["tier"] == tier]))
     sponsorship_lines: list[str] = []
     if sponsorship["mode"] == "open":
         sponsorship_lines = ["Become a sponsor", "Scan to donate", f"Call {sponsorship['phone']}"]
     elif sponsorship["mode"] == "named":
-        sponsorship_lines = [sponsorship["heading"]] + [
-            row["name"]
-            for row in content["sponsors"]
-            if row["name"]
-        ]
+        names = [row["name"] for row in content["sponsors"] if row["name"]]
+        if sponsorship["includeVendors"]:
+            names.extend(row["name"] for row in content["vendors"])
+        sponsorship_lines = [sponsorship["heading"], sponsorship["mainSponsorLabel"], *dict.fromkeys(names)]
     contact_lines = [
         f"{row['label'] or row['type']}: {row['value']}"
         for row in content["contacts"]
@@ -632,6 +693,9 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
             and _is_phone_contact(row, sponsorship["phone"])
         )
     ]
+    if sponsorship["preserveArtwork"]:
+        sponsorship_lines = []
+        contact_lines = []
     action_lines = [
         " | ".join(part for part in (row["label"], row["value"], row["note"]) if part)
         for row in content["callsToAction"]
@@ -658,7 +722,24 @@ def _format_content(content: dict[str, Any], flyer_type: str) -> str:
     return "\n\n".join(section for section in sections if section)
 
 
+def _organic_artwork_references(request: FlyerRequest) -> list[tuple[str, str]]:
+    if not request.content["organicComposition"]:
+        return []
+    references = []
+    artwork = request.content["sponsorship"]["artwork"]
+    if artwork:
+        names = ", ".join(row["name"] for row in request.content["sponsors"] if row["name"])
+        references.append((f"Sponsor brand: {names}", artwork))
+    for vendor in request.content["vendors"]:
+        for field in ("logo", "image"):
+            if vendor[field]:
+                references.append((f"{vendor['tier']} vendor {vendor['name']} {field}", vendor[field]))
+    return references
+
+
 def build_prompt(request: FlyerRequest) -> str:
+    organic = request.content["organicComposition"]
+    preserve_artwork = request.content["sponsorship"]["preserveArtwork"]
     category = request.content["event"]["category"]
     category_direction = f"\nTone: {category}." if category else ""
     flyer_intent = FLYER_TYPE_DIRECTIONS[request.flyer_type]
@@ -671,6 +752,14 @@ def build_prompt(request: FlyerRequest) -> str:
     footnote_direction = ""
     if request.content["contactsInFootnote"]:
         footnote_direction = (
+            "Do not draw any contact footnote: exact event contacts are typeset separately below the "
+            "sponsor artwork after this event illustration is generated. "
+            if preserve_artwork else
+            "Weave the Event contact footnote naturally into the flyer's closing composition with legible "
+            "typography and the same artwork, texture and ornament as the rest of the flyer. Keep it visually "
+            "distinct from business branding, without a solid contact bar or a separate rectangular panel. "
+            "Preserve every supplied contact name and value exactly once. "
+            if organic else
             "Place the Event contact footnote only in the bottom 8% of the canvas, below all sponsor and "
             "registration panels. Preserve every supplied contact name and value exactly once. Keep priest "
             "and temple contacts entirely separate from sponsor branding; never put them alongside or inside "
@@ -698,7 +787,7 @@ def build_prompt(request: FlyerRequest) -> str:
             f"{sponsorship_placement}"
         )
     artwork = request.content["sponsorship"]["artwork"]
-    if artwork:
+    if artwork and not organic:
         region = _sponsor_artwork_region(request)
         artwork_hash = hashlib.sha256((SPONSOR_ASSET_DIR / artwork).read_bytes()).hexdigest()
         sponsorship_direction += (
@@ -719,6 +808,97 @@ def build_prompt(request: FlyerRequest) -> str:
             "captions above y=970/1360. Preserve the band's exact geometry; no ticket text or footnote may "
             "flow into the sponsor card. Keep decorative artwork and background signs entirely text-free. "
         )
+    vendor_direction = ""
+    if organic:
+        vendor_direction = (
+            "ORGANIC COMPOSITION WITH ORIGINAL BRAND ARTWORK: design the event illustration, tickets, "
+            "prices, two registration invitations and event contacts organically with generous negative space. "
+            "Only the sponsor recognition area and QR codes are protected and reapplied exactly by the server. "
+            "Do NOT draw, rewrite, straighten, crop, stylize or repeat ANY sponsor logo, brand name, sponsor "
+            "heading or Platinum label elsewhere. The supplied brand references are for context only; the "
+            "original pixels, including the Chaniya Choli logo's existing tilt and the COMPLETE Haven of Heat "
+            "advertisement, will be placed unchanged except proportional resizing BELOW this image. "
+            f"You are generating ONLY the event artwork at {_original_artwork_canvas_size(request)} pixels. "
+            "Fill this supplied canvas with a complete event invitation, with generous breathing room. "
+            "Include both complete registration boxes and all ticket rules INSIDE the canvas with safe margins. "
+            "Do not reserve space for logos, sponsor headings, labels or contacts: those are assembled "
+            "separately BELOW this artwork, never over it. Do not add any sponsor or contact copy yourself. "
+            "Design the attendee invitation around the LEFT QR slot, vendor invitation around the RIGHT slot. "
+            if preserve_artwork else
+            "ORGANIC COMPOSITION: design the entire flyer as one original, continuous illustrated composition. "
+            "Tickets, prices, registration invitations, sponsor recognition, vendor logos and contact copy "
+            "must be designed by you with the same typography, material, lighting, ornament and visual rhythm "
+            "as the dancers and festival artwork. There are NO pre-typeset ticket, sponsor, vendor or contact "
+            "panels, no fixed lower information band and no vendor-card grid. Do not imitate a dashboard, "
+            "spreadsheet, three-column footer, pasted advertisement strip or plain rectangular cards. "
+            "Use elegant lettering, small illustrated details, textile-inspired dividers and negative space "
+            "rather than plain utility cards. Arrange the actual vendor logos as a generous, harmonized bazaar "
+            "recognition area within the artwork, not as tiny icons or a mechanically appended strip. "
+            "Allow the recognition area to expand naturally when more vendors are supplied; rebalance the "
+            "whole composition rather than shrinking every logo into the same fixed box. Give confirmed "
+            "Platinum Vendors extra prominence only when that tier is supplied; omit empty tiers. "
+            "Use each supplied logo once, preserving its lettering, proportions and brand colors; include "
+            "optional business photos only when supplied. A logo already contains its business name: do not "
+            "repeat that name as a redundant caption. The sponsor reference is a brand source, not a finished "
+            "card to paste or recreate: use its logo/name, not its frame, black rectangle, advertisement copy "
+            "or contact details. Do not invent vendors, logos, sponsorship tiers or future-vendor placeholders. "
+            "Only the exact QR codes are inserted afterward; all surrounding copy and design must be organic. "
+        )
+        first_reference = 1 + int(request.include_logo) + int(bool(_qr_specs(request)))
+        for index, (description, filename) in enumerate(_organic_artwork_references(request), first_reference):
+            identity = hashlib.sha256((SPONSOR_ASSET_DIR / filename).read_bytes()).hexdigest()
+            vendor_direction += (
+                f"Post-processing asset ONLY, NOT visible copy: {description} ({filename}); identity: {identity}. "
+                if preserve_artwork else
+                f"Reference image {index}: {description} ({filename}); asset identity: {identity}. "
+            )
+        if request.content["sponsorship"]["includeVendors"] and not preserve_artwork:
+            primary = next(row["name"] for row in request.content["sponsors"] if row["name"])
+            heading = request.content["sponsorship"]["heading"]
+            vendor_direction += (
+                f"Use ONE shared '{heading}' heading spanning ALL supplied sponsor and vendor logos. "
+                f"{primary} is the main sponsor: place its logo FIRST in reading order, at the left or "
+                "centered above the supporting brands, with approximately 25% more visual area and slightly "
+                "greater prominence than each other logo. Preserve its original aspect ratio, not a stretched "
+                "or cropped mark. Follow with the other brands, each clearly readable and included under the "
+                "same shared heading. Do not attach this heading to just one logo, repeat it, or create a "
+                "separate Vendors recognition heading. Vendor registration remains a separate invitation. "
+            )
+        main_sponsor_label = request.content["sponsorship"]["mainSponsorLabel"]
+        if main_sponsor_label and not preserve_artwork:
+            primary = next(row["name"] for row in request.content["sponsors"] if row["name"])
+            vendor_direction += (
+                f"Print the exact label '{main_sponsor_label}' directly with {primary}'s logo ONLY. "
+                "It identifies that main sponsor, not the whole sponsor group. Do not apply this label "
+                "to any other brand or replace the shared sponsor heading with it. "
+            )
+        for key, label in (("registration", "Tickets & registration"), ("vendorRegistration", "Diwali Bazaar vendors")):
+            registration = request.content[key]
+            if registration["enabled"] and registration["enclosed"]:
+                vendor_direction += (
+                    f"Give '{registration['heading'] or label}' its own distinct enclosing box, designed by "
+                    "you as part of the artwork: an elegant, complete ornamental border with warm textured "
+                    "fill, coordinated typography and a clear association between its explanatory invitation "
+                    "and QR slot. Keep the ticket fees inside the attendee box only. These are artist-designed "
+                    "enclosures, NOT prepainted cards or a post-processing overlay. "
+                )
+    vendor_regions = _vendor_showcase_regions(request)
+    if vendor_regions:
+        vendor_direction = (
+            f"The vendor showcase is already typeset and protected in these pixel rectangles: "
+            f"{[(heading, bounds) for heading, _, bounds in vendor_regions]}. "
+            f"Finish ALL main artwork, activity image icons and captions above y={vendor_regions[0][2][1]}. "
+            "Keep Platinum Vendors first with larger cards, followed by Vendors. Preserve every supplied "
+            "logo and business photo without redrawing, cropping, recoloring or replacing them. "
+            "The server reapplies these exact cards after generation. Do not repeat vendor names or logos "
+            "outside this band, invent vendors or benefits, or confuse recognition with vendor registration. "
+            "Keep the pre-embedded QR slots at their exact original coordinates. "
+        )
+        for vendor in request.content["vendors"]:
+            for field in ("logo", "image"):
+                if vendor[field]:
+                    identity = hashlib.sha256((SPONSOR_ASSET_DIR / vendor[field]).read_bytes()).hexdigest()
+                    vendor_direction += f"Vendor {vendor['name']} {field} asset identity: {identity}. "
     qr_specs = _qr_specs(request)
     if qr_specs:
         slot_count = len(qr_specs)
@@ -776,6 +956,7 @@ def build_prompt(request: FlyerRequest) -> str:
         f"Subject: {request.visual_subject}.\n{LAYOUT_DIRECTIONS[request.layout]} "
         f"{logo_direction}"
         f"{sponsorship_direction}"
+        f"{vendor_direction}"
         f"{footnote_direction}"
         f"{registration_direction}"
         f"{feature_direction}"
@@ -833,7 +1014,16 @@ def create_qr_image(url: str, size: int = 492) -> Image.Image:
     code.add_data(url)
     code.make(fit=True)
     rendered = code.make_image(fill_color="black", back_color="white").convert("RGB")
-    return rendered.resize((size, size), Image.Resampling.NEAREST)
+    scale = size // rendered.width
+    if scale < 1:
+        raise ValidationError(f"QR image size must be at least {rendered.width} pixels.")
+    rendered = rendered.resize(
+        (rendered.width * scale, rendered.height * scale), Image.Resampling.NEAREST,
+    )
+    image = Image.new("RGB", (size, size), "white")
+    offset = (size - rendered.width) // 2
+    image.paste(rendered, (offset, offset))
+    return image
 
 
 def _png_stream(image: Image.Image, name: str) -> BytesIO:
@@ -842,6 +1032,93 @@ def _png_stream(image: Image.Image, name: str) -> BytesIO:
     stream.name = name
     stream.seek(0)
     return stream
+
+
+def _original_artwork_region(request: FlyerRequest) -> tuple[int, int, int, int]:
+    width, height = OUTPUT_SIZES[request.output_size]
+    return (0, int(height * 0.72) // 16 * 16, width, round(height * 0.94))
+
+
+def _original_artwork_canvas_size(request: FlyerRequest) -> tuple[int, int]:
+    _, top, width, _ = _original_artwork_region(request)
+    return width, top
+
+
+def _original_artwork_qr_regions(request: FlyerRequest) -> list[tuple[int, int, int, int]]:
+    return _qr_template_regions(_original_artwork_canvas_size(request), len(_qr_specs(request))) if _qr_specs(request) else []
+
+
+def _original_artwork_slots(request: FlyerRequest) -> list[tuple[str, tuple[int, int, int, int]]]:
+    width, height = OUTPUT_SIZES[request.output_size]
+    _, top, _, bottom = _original_artwork_region(request)
+    margin, gap = round(width * 0.025), round(width * 0.02)
+    heading_height = round(height * 0.025)
+    label_height = round(height * 0.02)
+    body_top = top + heading_height + gap
+    main_right = round(width * 0.34)
+    slots = [(request.content["sponsorship"]["artwork"], (
+        margin, body_top + label_height, main_right, bottom - gap,
+    ))]
+    vendors = request.content["vendors"]
+    if not vendors:
+        return slots
+    columns = min(3, len(vendors))
+    rows = (len(vendors) + columns - 1) // columns
+    cell_width = (width - margin - main_right - gap) / columns
+    cell_height = (bottom - gap - body_top) / rows
+    for index, vendor in enumerate(vendors):
+        left = round(main_right + gap + index % columns * cell_width)
+        y = round(body_top + index // columns * cell_height)
+        filenames = [vendor[key] for key in ("logo", "image") if vendor[key]]
+        for asset_index, filename in enumerate(filenames):
+            asset_width = (cell_width - gap) / len(filenames)
+            slots.append((filename, (
+                round(left + asset_index * asset_width), y,
+                round(left + (asset_index + 1) * asset_width), round(y + cell_height - gap),
+            )))
+    return slots
+
+
+def _paste_original_artwork(image: Image.Image, request: FlyerRequest) -> None:
+    left, top, right, bottom = _original_artwork_region(request)
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((left, top, right - 1, bottom - 1), fill="#fffdf8")
+
+    def heading(value: str, center_x: int, y: int, maximum_width: int, size: int) -> None:
+        for point_size in range(size, 7, -1):
+            for filename in ("arialbd.ttf", "DejaVuSans-Bold.ttf"):
+                try:
+                    font = ImageFont.truetype(filename, point_size)
+                    break
+                except OSError:
+                    continue
+            else:
+                raise RuntimeError("A supported font is required for original sponsor artwork.")
+            if draw.textlength(value, font=font) <= maximum_width:
+                draw.text((center_x, y), value, font=font, anchor="mt", fill="#592a24")
+                return
+        raise RuntimeError(f"Sponsor heading does not fit: {value}")
+
+    heading(request.content["sponsorship"]["heading"], image.width // 2,
+            top + round(image.height * 0.005), round(image.width * 0.9), round(image.height * 0.016))
+    slots = _original_artwork_slots(request)
+    _, (main_left, main_top, main_right, _) = slots[0]
+    label = request.content["sponsorship"]["mainSponsorLabel"]
+    if label:
+        heading(label, (main_left + main_right) // 2, main_top - round(image.height * 0.018),
+                main_right - main_left, round(image.height * 0.011))
+    for filename, (x, y, x2, y2) in slots:
+        with Image.open(SPONSOR_ASSET_DIR / filename) as opened:
+            asset = opened.convert("RGBA")
+        fitted = ImageOps.contain(asset, (x2 - x, y2 - y), Image.Resampling.LANCZOS)
+        image.paste(fitted, (x + (x2 - x - fitted.width) // 2, y + (y2 - y - fitted.height) // 2), fitted)
+    draw.rectangle((0, bottom, image.width - 1, image.height - 1), fill="#fffdf8")
+    contacts = request.content["contacts"]
+    line_height = (image.height - bottom) / max(len(contacts), 1)
+    for index, contact in enumerate(contacts):
+        value = f"{contact['label'] or contact['type']}: {contact['value']}"
+        heading(value, image.width // 2, round(bottom + index * line_height + line_height * 0.15),
+                round(image.width * 0.94), min(round(image.height * 0.011), round(line_height * 0.7)))
 
 
 def _qr_template_regions(
@@ -884,7 +1161,7 @@ def _sponsor_artwork_region(request: FlyerRequest) -> tuple[int, int, int, int]:
 
 def _paste_sponsor_artwork(image: Image.Image, request: FlyerRequest) -> None:
     artwork = request.content["sponsorship"]["artwork"]
-    if not artwork:
+    if not artwork or request.content["organicComposition"]:
         return
     left, top, right, bottom = _sponsor_artwork_region(request)
     with Image.open(SPONSOR_ASSET_DIR / artwork) as opened:
@@ -897,9 +1174,100 @@ def _paste_sponsor_artwork(image: Image.Image, request: FlyerRequest) -> None:
 def _has_protected_information_panel(request: FlyerRequest) -> bool:
     content = request.content
     return bool(
-        content["sponsorship"]["artwork"] and content["contactsInFootnote"]
+        not content["organicComposition"]
+        and content["sponsorship"]["artwork"] and content["contactsInFootnote"]
         and content["registration"]["enabled"] and content["vendorRegistration"]["enabled"]
     )
+
+
+def _vendor_showcase_regions(
+    request: FlyerRequest,
+) -> list[tuple[str, list[dict[str, str]], tuple[int, int, int, int]]]:
+    if request.content["organicComposition"]:
+        return []
+    groups = [
+        (heading, [row for row in request.content["vendors"] if row["tier"] == tier], card_height)
+        for tier, heading, card_height in (("platinum", "Platinum Vendors", 140), ("standard", "Vendors", 110))
+    ]
+    top = 960 - sum(32 + ((len(rows) + 3) // 4) * card_height for _, rows, card_height in groups if rows)
+    width, height = OUTPUT_SIZES[request.output_size]
+    regions = []
+    for heading, rows, card_height in groups:
+        if not rows:
+            continue
+        bottom = top + 32 + ((len(rows) + 3) // 4) * card_height
+        bounds = (
+            round(28 * width / 1088), round(top * height / 1360),
+            round(1060 * width / 1088), round(bottom * height / 1360),
+        )
+        regions.append((heading, rows, bounds))
+        top = bottom
+    return regions
+
+
+def _paint_vendor_showcase(image: Image.Image, request: FlyerRequest) -> None:
+    draw = ImageDraw.Draw(image)
+    scale = image.height / 1360
+    gap = max(1, round(8 * scale))
+
+    def label(value: str, bounds: tuple[int, int, int, int], size: int) -> None:
+        left, top, right, bottom = bounds
+        for point_size in range(round(size * scale), round(12 * scale) - 1, -1):
+            for filename in ("arialbd.ttf", "DejaVuSans-Bold.ttf"):
+                try:
+                    font = ImageFont.truetype(filename, point_size)
+                    break
+                except OSError:
+                    continue
+            else:
+                raise RuntimeError("A supported font is required to render vendor cards.")
+            lines, line = [], ""
+            for word in value.split():
+                candidate = f"{line} {word}" if line else word
+                if line and draw.textlength(candidate, font=font) > right - left:
+                    lines.append(line)
+                    line = word
+                else:
+                    line = candidate
+            rendered = "\n".join([*lines, line])
+            bbox = draw.multiline_textbbox((0, 0), rendered, font=font, spacing=1, align="center")
+            text_width, text_height = bbox[2] - bbox[0], bbox[3] - bbox[1]
+            if text_width <= right - left and text_height <= bottom - top:
+                draw.multiline_text(
+                    (left + (right - left - text_width) / 2 - bbox[0], top + (bottom - top - text_height) / 2 - bbox[1]),
+                    rendered, font=font, spacing=1, align="center", fill="#3d2119",
+                )
+                return
+        raise RuntimeError(f"Vendor card text does not fit: {value}")
+
+    for heading, vendors, bounds in _vendor_showcase_regions(request):
+        left, top, right, bottom = bounds
+        draw.rectangle((left, top, right - 1, bottom - 1), fill="#fff3d0")
+        heading_bottom = top + round(32 * scale)
+        label(heading, (left, top, right, heading_bottom), 22)
+        columns = min(4, len(vendors))
+        rows = (len(vendors) + columns - 1) // columns
+        card_width = (right - left) / columns
+        card_height = (bottom - heading_bottom) / rows
+        for index, vendor in enumerate(vendors):
+            x = round(left + index % columns * card_width) + gap
+            y = round(heading_bottom + index // columns * card_height) + gap
+            x2 = round(left + (index % columns + 1) * card_width) - gap
+            y2 = round(heading_bottom + (index // columns + 1) * card_height) - gap
+            draw.rounded_rectangle((x, y, x2, y2), radius=gap, fill="#fffaf0", outline="#d4ad68")
+            name_bottom = y + round(34 * scale)
+            label(vendor["name"], (x + gap, y, x2 - gap, name_bottom), 18)
+            filenames = [vendor[field] for field in ("logo", "image") if vendor[field]]
+            slot_width = (x2 - x - gap) // len(filenames)
+            for slot, filename in enumerate(filenames):
+                with Image.open(SPONSOR_ASSET_DIR / filename) as opened:
+                    asset = ImageOps.exif_transpose(opened).convert("RGBA")
+                fitted = ImageOps.contain(asset, (slot_width - gap, y2 - name_bottom - gap), Image.Resampling.LANCZOS)
+                position = (
+                    x + gap + slot * slot_width + (slot_width - gap - fitted.width) // 2,
+                    name_bottom + (y2 - name_bottom - fitted.height) // 2,
+                )
+                image.paste(fitted, position, fitted)
 
 
 def _paint_information_panel(image: Image.Image, request: FlyerRequest) -> None:
@@ -1009,6 +1377,9 @@ def _build_qr_template(request: FlyerRequest) -> tuple[BytesIO, BytesIO]:
     regions = _qr_template_regions(
         size, len(specs), reserve_footnote=request.content["contactsInFootnote"],
     ) if specs else []
+    if request.content["sponsorship"]["preserveArtwork"]:
+        size = _original_artwork_canvas_size(request)
+        regions = _original_artwork_qr_regions(request)
     image = Image.new("RGBA", size, TEMPLATE_BACKGROUNDS[request.palette])
     mask = Image.new("RGBA", size, (255, 255, 255, 0))
     mask_draw = ImageDraw.Draw(mask)
@@ -1024,9 +1395,13 @@ def _build_qr_template(request: FlyerRequest) -> tuple[BytesIO, BytesIO]:
         left, top, right, bottom = geometry
         image_draw.rectangle((left, top, right - 1, bottom - 1), fill=(255, 255, 255, 255))
         mask_draw.rectangle((left, top, right - 1, bottom - 1), fill=(255, 255, 255, 255))
-    if request.content["sponsorship"]["artwork"]:
+    if request.content["sponsorship"]["artwork"] and not request.content["organicComposition"]:
         _paste_sponsor_artwork(image, request)
         left, top, right, bottom = _sponsor_artwork_region(request)
+        mask_draw.rectangle((left, top, right - 1, bottom - 1), fill=(255, 255, 255, 255))
+    if not request.content["organicComposition"]:
+        _paint_vendor_showcase(image, request)
+    for _, _, (left, top, right, bottom) in _vendor_showcase_regions(request):
         mask_draw.rectangle((left, top, right - 1, bottom - 1), fill=(255, 255, 255, 255))
     return _png_stream(image, "qr-slot-template.png"), _png_stream(mask, "qr-slot-mask.png")
 
@@ -1039,7 +1414,7 @@ def _detect_qr_slot_regions(
         raise RuntimeError(f"Between 1 and {MAX_QR_CATEGORIES} QR categories are required.")
     rgb = np.asarray(image.convert("RGB"))
     target_size = image.width * 0.13
-    minimum_size = round(image.width * 0.09)
+    minimum_size = max(96, round(target_size * 0.5))
     maximum_size = round(image.width * 0.20)
     candidates: list[tuple[float, tuple[int, int, int, int]]] = []
     for white_threshold in (252, 245):
@@ -1048,7 +1423,6 @@ def _detect_qr_slot_regions(
             white_mask,
             connectivity=8,
         )
-        candidates.clear()
         for component_index in range(1, component_count):
             x, y, width, height, area = stats[component_index]
             if y < image.height * 0.5:
@@ -1063,12 +1437,17 @@ def _detect_qr_slot_regions(
                 continue
             size_error = abs(width - target_size) + abs(height - target_size)
             score = size_error + (1 - fill_ratio) * target_size
-            candidates.append(
-                (
-                    float(score),
-                    (int(x), int(y), int(x + width), int(y + height)),
-                )
-            )
+            geometry = (int(x), int(y), int(x + width), int(y + height))
+            duplicate = False
+            for _, (left, top, right, bottom) in candidates:
+                overlap_width = max(0, min(geometry[2], right) - max(geometry[0], left))
+                overlap_height = max(0, min(geometry[3], bottom) - max(geometry[1], top))
+                smaller_area = min(int(width * height), (right - left) * (bottom - top))
+                if overlap_width * overlap_height > smaller_area * 0.5:
+                    duplicate = True
+                    break
+            if not duplicate:
+                candidates.append((float(score), geometry))
         if len(candidates) >= expected_count:
             break
     if len(candidates) < expected_count:
@@ -1114,9 +1493,13 @@ def _normalize_qr_slot_regions(
 
 def _composite_and_verify_qr_template(image_bytes: bytes, request: FlyerRequest) -> bytes:
     specs = _qr_specs(request)
-    if not specs:
+    organic = request.content["organicComposition"]
+    preserve_artwork = request.content["sponsorship"]["preserveArtwork"]
+    if organic and not specs and not preserve_artwork:
         return image_bytes
-    expected_size = OUTPUT_SIZES[request.output_size]
+    if not specs and not request.content["vendors"] and not request.content["sponsorship"]["artwork"]:
+        return image_bytes
+    expected_size = _original_artwork_canvas_size(request) if preserve_artwork else OUTPUT_SIZES[request.output_size]
     with Image.open(BytesIO(image_bytes)) as source:
         if source.size != expected_size:
             raise RuntimeError(
@@ -1125,14 +1508,29 @@ def _composite_and_verify_qr_template(image_bytes: bytes, request: FlyerRequest)
             )
         source.load()
         image = source.convert("RGB")
-    if _has_protected_information_panel(request):
+    if preserve_artwork:
+        qr_regions = _normalize_qr_slot_regions(image.size, _detect_qr_slot_regions(image, len(specs))) if specs else []
+        canvas = Image.new("RGB", OUTPUT_SIZES[request.output_size], "#fffdf8")
+        canvas.paste(image, (0, 0))
+        image = canvas
+        _paste_original_artwork(image, request)
+    elif _has_protected_information_panel(request):
         _paint_information_panel(image, request)
         qr_regions = _qr_template_regions(image.size, len(specs), reserve_footnote=True)
-    else:
+    elif request.content["vendors"] and not organic:
+        qr_regions = _qr_template_regions(
+            image.size, len(specs), reserve_footnote=request.content["contactsInFootnote"],
+        ) if specs else []
+    elif specs:
         qr_regions = _normalize_qr_slot_regions(
             image.size,
             _detect_qr_slot_regions(image, len(specs)),
         )
+    else:
+        qr_regions = []
+    if not organic:
+        _paste_sponsor_artwork(image, request)
+        _paint_vendor_showcase(image, request)
     for (_, url), geometry in zip(specs, qr_regions, strict=True):
         left, top, right, _ = geometry
         image.paste(create_qr_image(url, right - left), (left, top))
@@ -1164,18 +1562,29 @@ def generate_flyer(
     if cached:
         image_data = base64.b64encode(cache_path.read_bytes()).decode("ascii")
     else:
-        with LOGO_PATH.open("rb") as logo:
-            references = [logo] if request.include_logo else []
+        with ExitStack() as stack:
+            references = [stack.enter_context(LOGO_PATH.open("rb"))] if request.include_logo else []
+            references.extend(
+                stack.enter_context((SPONSOR_ASSET_DIR / filename).open("rb"))
+                for _, filename in _organic_artwork_references(request)
+                if not request.content["sponsorship"]["preserveArtwork"]
+            )
             arguments: dict[str, Any] = {
                 "image": references,
                 "model": MODEL,
                 "prompt": compiled["prompt"],
-                "size": requested_size,
+                "size": (
+                    "x".join(str(value) for value in _original_artwork_canvas_size(request))
+                    if request.content["sponsorship"]["preserveArtwork"] else requested_size
+                ),
                 "quality": QUALITY,
                 "output_format": "png",
                 "n": 1,
             }
-            if qr_specs or request.content["sponsorship"]["artwork"]:
+            if qr_specs or request.content["sponsorship"]["preserveArtwork"] or (
+                not request.content["organicComposition"]
+                and (request.content["sponsorship"]["artwork"] or request.content["vendors"])
+            ):
                 template, mask = _build_qr_template(request)
                 arguments["image"] = [template, *references]
                 arguments["mask"] = mask
@@ -1189,8 +1598,14 @@ def generate_flyer(
         if not image_data:
             raise RuntimeError("OpenAI returned no image data.")
         image_bytes = base64.b64decode(image_data, validate=True)
-        image_bytes = _composite_and_verify_qr_template(image_bytes, request)
-        if request.content["sponsorship"]["artwork"]:
+        if request.content["sponsorship"]["preserveArtwork"]:
+            (cache_dir / f"{compiled['promptHash']}.artwork.png").write_bytes(image_bytes)
+        try:
+            image_bytes = _composite_and_verify_qr_template(image_bytes, request)
+        except RuntimeError:
+            (cache_dir / f"{compiled['promptHash']}.rejected.png").write_bytes(image_bytes)
+            raise
+        if request.content["sponsorship"]["artwork"] and not request.content["organicComposition"]:
             with Image.open(BytesIO(image_bytes)) as opened:
                 image = opened.convert("RGB")
             if image.size != OUTPUT_SIZES[request.output_size]:
