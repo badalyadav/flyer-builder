@@ -55,7 +55,8 @@ test("revised Garba vendor tiers and assets survive preset selection without lea
   assert.equal(context.state.content.registration.enclosed, true);
   assert.equal(context.state.content.vendorRegistration.enclosed, true);
   assert.equal(context.state.content.sponsorship.includeVendors, true);
-  assert.equal(context.state.content.sponsorship.mainSponsorLabel, "Platinum Sponsor");
+  assert.equal(context.state.content.sponsorship.mainSponsorLabel, "");
+  assert.equal(context.state.content.sponsorship.heading, "Sponsored By");
   assert.equal(context.state.content.sponsorship.preserveArtwork, false);
   assert.equal(context.state.content.sponsorship.useCompleteArtwork, true);
   vm.runInContext('state.content.vendors[0].name = "Edited business"', context);

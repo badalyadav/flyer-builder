@@ -85,7 +85,8 @@ class GarbaRevisionTests(unittest.TestCase):
         self.assertEqual(self.preset["sponsorship"]["artwork"], "prepared-haven-of-heat.png")
         self.assertFalse(self.preset["sponsorship"]["preserveArtwork"])
         self.assertTrue(self.preset["sponsorship"]["useCompleteArtwork"])
-        self.assertEqual(self.preset["sponsorship"]["mainSponsorLabel"], "Platinum Sponsor")
+        self.assertEqual(self.preset["sponsorship"]["mainSponsorLabel"], "")
+        self.assertEqual(self.preset["sponsorship"]["heading"], "Sponsored By")
         self.assertEqual(
             [row["name"] for row in self.preset["vendors"]],
             ["Tandoori Bites", "Seattle Samosa", "Satguru Jewellers", "RestoPros",
@@ -320,7 +321,10 @@ class GarbaRevisionTests(unittest.TestCase):
         self.assertTrue(request.content["vendorRegistration"]["enclosed"])
         prompt = compile_prompt(self.payload)["prompt"]
         visible = prompt.split("VISIBLE COPY:\n", 1)[1].split("\n\nSTYLE:", 1)[0]
-        self.assertEqual(visible.count("Proudly Sponsored By"), 1)
+        self.assertEqual(visible.count("Sponsored By"), 1)
+        self.assertNotIn("Proudly", prompt)
+        self.assertNotIn("Platinum", visible)
+        self.assertNotIn("Platinum", self.preset["visualSubject"])
         self.assertNotIn("[Vendors]", visible)
         names = ["Haven of Heat", "Tandoori Bites", "Seattle Samosa", "Satguru Jewellers", "RestoPros",
                  "Jewelry | Chaniya Choli", "RayArc Financial"]
@@ -335,10 +339,8 @@ class GarbaRevisionTests(unittest.TestCase):
         self.assertNotIn("use its logo/name, not its frame", prompt)
         self.assertIn("MODERATE visual density", prompt)
         self.assertIn("WHITE INTERIOR", prompt)
-        self.assertEqual(visible.count("Platinum Sponsor"), 1)
-        self.assertLess(visible.index("Platinum Sponsor"), visible.index("Haven of Heat"))
-        self.assertIn("label 'Platinum Sponsor' directly with Haven of Heat's logo ONLY", prompt)
-        self.assertIn("ONE shared 'Proudly Sponsored By' heading", prompt)
+        self.assertIn("Do not add any sponsor-tier label or badge", prompt)
+        self.assertIn("ONE shared 'Sponsored By' heading", prompt)
         self.assertEqual(prompt.count("its own distinct enclosing box"), 2)
         self.assertIn("Everyone is warmly welcome!", visible)
         self.assertIn("festive Diwali market", visible)
@@ -359,6 +361,14 @@ class GarbaRevisionTests(unittest.TestCase):
                 validate_request({**self.payload, "content": {**self.payload["content"], field: value}})
 
     def test_main_sponsor_label_validation_and_legacy_default(self):
+        labeled = {
+            **self.payload,
+            "content": {**self.payload["content"], "sponsorship": {
+                **self.payload["content"]["sponsorship"], "mainSponsorLabel": "Platinum Sponsor",
+            }},
+        }
+        labeled_prompt = compile_prompt(labeled)["prompt"]
+        self.assertIn("label 'Platinum Sponsor' directly with Haven of Heat's logo ONLY", labeled_prompt)
         original = build_payload(self.presets["raas-garba-dandiya-night"], self.catalog["organization"])
         self.assertEqual(validate_request(original).content["sponsorship"]["mainSponsorLabel"], "")
         self.assertNotIn("Platinum Sponsor", compile_prompt(original)["prompt"])
@@ -376,6 +386,7 @@ class GarbaRevisionTests(unittest.TestCase):
                     **self.payload,
                     "content": {**self.payload["content"], **changes, "sponsorship": {
                         **self.payload["content"]["sponsorship"], "includeVendors": False,
+                        "mainSponsorLabel": "Platinum Sponsor",
                     }},
                 })
 

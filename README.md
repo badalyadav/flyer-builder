@@ -131,14 +131,14 @@ Both **Generate one** and **Generate 6 samples**, as well as the shared Python
 payload builder, use this preset default. You can still select another output
 size manually under **Layout**.
 
-**Proudly Sponsored By** now covers all sponsor and vendor logos together
+**Sponsored By** covers all sponsor and vendor logos together
 (`"sponsorship": { "includeVendors": true, ... }`). The first non-empty name in
 `sponsors` is the main sponsor: Haven of Heat is centered with approximately
 25% more visual prominence than each supporting brand. This shared-heading option
 requires named sponsorship and organic composition; turn it off to restore
 separate sponsor/vendor recognition.
 `sponsorship.mainSponsorLabel` optionally prints a label with the first named
-sponsor only; the revised preset uses **Platinum Sponsor** for Haven of Heat.
+sponsor only; the revised preset leaves it empty, with no sponsor-tier caption.
 The editor exposes this field under Sponsors. A label requires organic
 composition and a named main sponsor; it never gives the other brands that tier.
 
@@ -162,9 +162,9 @@ The revised preset selects the `prepared-*` assets: Satguru's extracted script,
 gold lettering/lotus/flourishes; the transparent supporting marks; and Chaniya
 Choli with **its original tilt and opaque white interior**. Its descriptive
 printed wording identifies it until its full business name is confirmed.
-Haven of Heat is the confirmed Platinum Sponsor; the six supporting brands
-remain `standard`. The design can spread these logos over two balanced rows,
-without empty placeholder boxes or additional invented Platinum assignments.
+Haven of Heat keeps its centered, larger presence without a printed tier label;
+the six supporting brands remain `standard`. The design can spread these logos
+over two balanced rows, without empty placeholder boxes or invented tier captions.
 The current local handoff is `generated-flyers/raas-garba-current/`, mirrored to
 the OneDrive `flyers/raas-garba-current/` folder. Each contains six PNGs in
 `flyers/`, a review preview, a config snapshot, a project ZIP and `logos/` with
@@ -172,6 +172,8 @@ all seven current sponsor images plus the temple logo. `logos/supplied-originals
 preserves the supplied source images separately. The original standalone organic
 flyer remains in `generated-flyers/raas-garba-revised/`; this generation does not
 remove any existing exports, source presets, assets or unrelated event files.
+The current six retain their approved artwork: only the sponsor heading and
+tier-caption areas were edited to show **Sponsored By** with no tier label.
 
 **Before publishing:** confirm the full business name behind the circular
 jewelry/chaniya choli logo and any additional notes.

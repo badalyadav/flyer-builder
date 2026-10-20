@@ -3,78 +3,210 @@
     "palette": "maroon-gold",
     "layout": "balanced",
     "file": "flyers/raas-garba-01-maroon-gold-balanced.png",
-    "promptHash": "aa91f62fd75358b299d7cb926a4c65c3831aa129e18e1b0944b66f28dab82702",
+    "promptHash": "c223e3ffab4e71d0d251e8bb708f6efec00e0da252e513e3388520011d83877e",
     "width": 2112,
     "height": 2640,
     "verifiedQrUrls": [
       "https://redmondhindutempleandculturalcenter.org/register-attendee/",
       "https://redmondhindutempleandculturalcenter.org/register-vendor/"
     ],
-    "sha256": "9beee1570403ba5530febbfa568e42289c392c7d57c9e51456a2789e39f13c85"
+    "sha256": "d82f1873688a2b1af88d6b132a9a851e271dcad9ab48b897e7fb5aef890316ec",
+    "sourcePromptHash": "aa91f62fd75358b299d7cb926a4c65c3831aa129e18e1b0944b66f28dab82702",
+    "sourceSha256": "9beee1570403ba5530febbfa568e42289c392c7d57c9e51456a2789e39f13c85",
+    "revision": {
+      "date": "2026-10-20",
+      "method": "Masked text edit; original pixels preserved outside the two sponsor-text regions.",
+      "heading": "Sponsored By",
+      "mainSponsorLabel": "",
+      "editedRegions": [
+        [
+          807,
+          1875,
+          1310,
+          1945
+        ],
+        [
+          888,
+          1945,
+          1221,
+          2017
+        ]
+      ]
+    }
   },
   {
     "palette": "saffron-sunrise",
     "layout": "hero-top",
     "file": "flyers/raas-garba-02-saffron-sunrise-hero-top.png",
-    "promptHash": "bf83e6a655ad8a82774d8fe71165996260f9d675e2b2042a8ba2379d1f1a617f",
+    "promptHash": "e3b43bfd42a7b0dac4f4b671c0ee67cd17d5d8bbe1dd333e121c84c3a3c44f24",
     "width": 2112,
     "height": 2640,
     "verifiedQrUrls": [
       "https://redmondhindutempleandculturalcenter.org/register-attendee/",
       "https://redmondhindutempleandculturalcenter.org/register-vendor/"
     ],
-    "sha256": "f52d862e1d6dc3d3c799b0356b2c820308052921ecdf2da4023d0c640f9b52ca"
+    "sha256": "2aa559f70a5b6966ee8c2af66483dc4ee4d8710772ca2b11d95aa01946b7fb7a",
+    "sourcePromptHash": "bf83e6a655ad8a82774d8fe71165996260f9d675e2b2042a8ba2379d1f1a617f",
+    "sourceSha256": "f52d862e1d6dc3d3c799b0356b2c820308052921ecdf2da4023d0c640f9b52ca",
+    "revision": {
+      "date": "2026-10-20",
+      "method": "Masked text edit; original pixels preserved outside the two sponsor-text regions.",
+      "heading": "Sponsored By",
+      "mainSponsorLabel": "",
+      "editedRegions": [
+        [
+          817,
+          1868,
+          1299,
+          1941
+        ],
+        [
+          893,
+          1955,
+          1192,
+          2016
+        ]
+      ]
+    }
   },
   {
     "palette": "lotus-rose",
     "layout": "centered",
     "file": "flyers/raas-garba-03-lotus-rose-centered.png",
-    "promptHash": "6a4e4c9022d37dc02b7bcd3f7b115b27c42d8547cd8fd48fb720874a7d2c76cf",
+    "promptHash": "78838698de1033bb8684df528f5a85e085f079131d5e31b4059bb897977fab63",
     "width": 2112,
     "height": 2640,
     "verifiedQrUrls": [
       "https://redmondhindutempleandculturalcenter.org/register-attendee/",
       "https://redmondhindutempleandculturalcenter.org/register-vendor/"
     ],
-    "sha256": "c2a50a30d96a9f263fe3959537ba908706ac01a5f88399a9b14347f7c9b62577"
+    "sha256": "8dca69a0c1eb6595e142a1e1ed3cd9ec7cc160514702ccda8b14ed8b132496d0",
+    "sourcePromptHash": "6a4e4c9022d37dc02b7bcd3f7b115b27c42d8547cd8fd48fb720874a7d2c76cf",
+    "sourceSha256": "c2a50a30d96a9f263fe3959537ba908706ac01a5f88399a9b14347f7c9b62577",
+    "revision": {
+      "date": "2026-10-20",
+      "method": "Masked text edit; original pixels preserved outside the two sponsor-text regions.",
+      "heading": "Sponsored By",
+      "mainSponsorLabel": "",
+      "editedRegions": [
+        [
+          817,
+          1814,
+          1295,
+          1880
+        ],
+        [
+          934,
+          1903,
+          1180,
+          1958
+        ]
+      ]
+    }
   },
   {
     "palette": "sandalwood",
     "layout": "balanced",
     "file": "flyers/raas-garba-04-sandalwood-balanced.png",
-    "promptHash": "b4455fa0adb7da68fc17457f2618168eff77083271b5111bfe0fb1206becd134",
+    "promptHash": "de9a04ebc46621f162aa5bfd1a8b8080652b9e16b9082aa5c092553a7d1906bf",
     "width": 2112,
     "height": 2640,
     "verifiedQrUrls": [
       "https://redmondhindutempleandculturalcenter.org/register-attendee/",
       "https://redmondhindutempleandculturalcenter.org/register-vendor/"
     ],
-    "sha256": "62723ae72110f33267f663fdac188938205ca995e5dfb1fdd87e2343f6b01a07"
+    "sha256": "5eac9035fc01149b04c71c6edb41ad4998947d0ca211c441d6fa07387c83e9da",
+    "sourcePromptHash": "b4455fa0adb7da68fc17457f2618168eff77083271b5111bfe0fb1206becd134",
+    "sourceSha256": "62723ae72110f33267f663fdac188938205ca995e5dfb1fdd87e2343f6b01a07",
+    "revision": {
+      "date": "2026-10-20",
+      "method": "Masked text edit; original pixels preserved outside the two sponsor-text regions.",
+      "heading": "Sponsored By",
+      "mainSponsorLabel": "",
+      "editedRegions": [
+        [
+          792,
+          1799,
+          1325,
+          1868
+        ],
+        [
+          882,
+          1878,
+          1222,
+          1944
+        ]
+      ]
+    }
   },
   {
     "palette": "navratri-orange",
     "layout": "hero-top",
     "file": "flyers/raas-garba-05-navratri-orange-hero-top.png",
-    "promptHash": "4811f161610049233f58ec85d80049e6022b806bc5ec8eb188d3cb7015931355",
+    "promptHash": "1f4d63950430456fedd405dfcf64f362e849648b18fb56620829bb011c89797c",
     "width": 2112,
     "height": 2640,
     "verifiedQrUrls": [
       "https://redmondhindutempleandculturalcenter.org/register-attendee/",
       "https://redmondhindutempleandculturalcenter.org/register-vendor/"
     ],
-    "sha256": "55c843fa5df3f98c9e7c5f13b797b795f348d5229db2992e629824e0411f1019"
+    "sha256": "66065fe78c2a494e5884f57d5272a2971c18b3465d59e0c52c998791003397b0",
+    "sourcePromptHash": "4811f161610049233f58ec85d80049e6022b806bc5ec8eb188d3cb7015931355",
+    "sourceSha256": "55c843fa5df3f98c9e7c5f13b797b795f348d5229db2992e629824e0411f1019",
+    "revision": {
+      "date": "2026-10-20",
+      "method": "Masked text edit; original pixels preserved outside the two sponsor-text regions.",
+      "heading": "Sponsored By",
+      "mainSponsorLabel": "",
+      "editedRegions": [
+        [
+          792,
+          1800,
+          1344,
+          1883
+        ],
+        [
+          909,
+          1879,
+          1240,
+          1949
+        ]
+      ]
+    }
   },
   {
     "palette": "navratri-yellow",
     "layout": "centered",
     "file": "flyers/raas-garba-06-navratri-yellow-centered.png",
-    "promptHash": "1df22da7a0f82841f1e7e838636da8bee891ef663b9abb9c64f45766e0bad8cb",
+    "promptHash": "deb10ea55c88c70f7daccece9cec67862ac6993274a9d12a77c318ebb7fa944c",
     "width": 2112,
     "height": 2640,
     "verifiedQrUrls": [
       "https://redmondhindutempleandculturalcenter.org/register-attendee/",
       "https://redmondhindutempleandculturalcenter.org/register-vendor/"
     ],
-    "sha256": "9de296cb2f5f94b51e54623ac3bb108ae2494e49bdae887c4fc7e9f0e1ff6670"
+    "sha256": "70963f055e7bc163c9c83224ad297e64bb5f38994e915ea2e36766b30fc78318",
+    "sourcePromptHash": "1df22da7a0f82841f1e7e838636da8bee891ef663b9abb9c64f45766e0bad8cb",
+    "sourceSha256": "9de296cb2f5f94b51e54623ac3bb108ae2494e49bdae887c4fc7e9f0e1ff6670",
+    "revision": {
+      "date": "2026-10-20",
+      "method": "Masked text edit; original pixels preserved outside the two sponsor-text regions.",
+      "heading": "Sponsored By",
+      "mainSponsorLabel": "",
+      "editedRegions": [
+        [
+          809,
+          1785,
+          1305,
+          1857
+        ],
+        [
+          851,
+          1859,
+          1261,
+          1940
+        ]
+      ]
+    }
   }
 ]
