@@ -67,6 +67,8 @@ def build_payload(preset: dict[str, Any], organization: dict[str, Any]) -> dict[
         "includeDetailsInFooter": bool(preset.get("includeDetailsInFooter")),
         "contactsInFootnote": bool(preset.get("contactsInFootnote")),
         "organicComposition": bool(preset.get("organicComposition")),
+        "qrCodeScale": preset.get("qrCodeScale", 1),
+        "organizerLogoScale": preset.get("organizerLogoScale", 1),
     }
     return {
         "content": content,

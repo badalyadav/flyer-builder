@@ -104,7 +104,10 @@ const defaultState = {
       includeVendors: false,
       mainSponsorLabel: "",
       preserveArtwork: false,
+      preserveBrandAssets: false,
       useCompleteArtwork: false,
+      equalSponsorProminence: false,
+      surroundMainSponsors: false,
       heading: "Sponsored by",
       phone: "+1 (425) 766-3352",
       qrUrl: "https://link.clover.com/urlshortener/wbsJ3y",
@@ -119,6 +122,8 @@ const defaultState = {
     includeDetailsInFooter: false,
     contactsInFootnote: false,
     organicComposition: false,
+    qrCodeScale: 1,
+    organizerLogoScale: 1,
   },
   visualSubject: "Lord Ganesha surrounded by marigolds and glowing diyas",
   palette: "maroon-gold",
@@ -328,12 +333,17 @@ function applyPreset(id) {
   state.content.includeDetailsInFooter = Boolean(preset.includeDetailsInFooter);
   state.content.contactsInFootnote = Boolean(preset.contactsInFootnote);
   state.content.organicComposition = Boolean(preset.organicComposition);
+  state.content.qrCodeScale = preset.qrCodeScale ?? 1;
+  state.content.organizerLogoScale = preset.organizerLogoScale ?? 1;
   const presetSponsorship = clone(preset.sponsorship || {});
   state.content.sponsorship = {
     ...clone(catalog.organization.sponsorship),
     mainSponsorLabel: "",
     preserveArtwork: false,
+    preserveBrandAssets: false,
     useCompleteArtwork: false,
+    equalSponsorProminence: false,
+    surroundMainSponsors: false,
     ...presetSponsorship,
     mode: presetSponsorship.mode || catalog.organization.sponsorship.mode || "open",
   };
@@ -399,7 +409,8 @@ function bindStaticFields() {
     if (control.type === "checkbox") control.checked = Boolean(getPath(control.dataset.field));
     else control.value = getPath(control.dataset.field) || "";
     control.addEventListener("input", () => {
-      setPath(control.dataset.field, control.type === "checkbox" ? control.checked : control.value);
+      setPath(control.dataset.field, control.type === "checkbox" ? control.checked
+        : control.type === "number" ? control.valueAsNumber : control.value);
       if (control.dataset.field === "content.sponsorship.mode") {
         removeSponsoredPhoneContact();
         renderSponsorship();
@@ -488,6 +499,7 @@ function renderRepeaters() {
   ]);
   renderSimpleRows("sponsors", "#sponsorRows", [
     ["Sponsor name", "name", {}],
+    ["Logo filename", "logo", { placeholder: "Optional approved logo from sponsor assets", maxLength: 100 }],
   ]);
   renderContacts();
   renderSimpleRows("callsToAction", "#actionRows", [
@@ -670,7 +682,7 @@ function addRow(key) {
     activities: { title: "Activity", details: "" },
     vendors: { name: "", tier: "standard", logo: "", image: "" },
     highlights: { label: "Highlight", value: "" },
-    sponsors: { name: "" },
+    sponsors: { name: "", logo: "" },
     contacts: { type: "Other", label: "Contact", value: "" },
     callsToAction: { label: "Register", value: "", note: "" },
   };

@@ -69,7 +69,7 @@ SPONSOR_DIRECTION = (
     "sponsor/vendor row, with all four event contact lines supplied in the copy. "
     "Place the current ticket tiers in the lower-left registration column, and the "
     "vendor invitation in the lower-right column. Keep all six Event Highlights, "
-    "including DJ Bhatiya and the exact dandiya sticks price of $5, above that strip. "
+    "including DJ Bhatia and the exact dandiya sticks price of $5, above that strip. "
     "Keep both protected white QR squares unchanged and isolated by dark gutters. "
 )
 
@@ -177,7 +177,7 @@ def generate_variant(index: int, preset: dict, organization: dict, output_dir: P
     if reference:
         prompt += (
             "\nThe final reference image demonstrates the desired lower-center sponsor "
-            "placement only. Use the current VISIBLE COPY, including DJ Bhatiya, both "
+            "placement only. Use the current VISIBLE COPY, including DJ Bhatia, both "
             "priest contacts, all six highlights, and $5 dandiya sticks; do not copy "
             "outdated wording, prices, or absent details from the layout reference."
         )

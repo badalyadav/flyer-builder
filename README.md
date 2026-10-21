@@ -76,7 +76,7 @@ browser.
 2. Change **Event title** from `Raas Garba & Dandiya Night` to
    `Raas Garba Night 2026`.
 3. Change **Subtitle** from `with DJ & Special Laser Lights` to
-   `with DJ Bhatiya & Special Laser Lights`.
+   `with DJ Bhatia & Special Laser Lights`.
 4. Review the result under **Prompt**, then select **Generate one**.
 
 Before:
@@ -94,7 +94,7 @@ fields:
 ```json
 "event": {
   "title": "Raas Garba Night 2026",
-  "subtitle": "with DJ Bhatiya & Special Laser Lights"
+  "subtitle": "with DJ Bhatia & Special Laser Lights"
 }
 ```
 
@@ -120,10 +120,10 @@ non-aligned slot sizes do not distort their module widths.
 Prepared sponsor and vendor artwork are supplied as separate image references.
 Review their fidelity: organic AI reproduction is not pixel-exact.
 **Use complete sponsor image** (`sponsorship.useCompleteArtwork: true`) keeps
-Haven of Heat's complete black-background image as the main sponsor reference,
-including its tagline and contact line. It requests central placement above the
-supporting brands and a coordinated dark textile inset/medallion to blend the
-black into the artwork. This option requires organic composition and named
+the complete main-sponsor references, including their backgrounds and copy.
+Haven of Heat retains its black background; Personal Touch retains its dark
+teal background and "Your Care, Our Calling" tagline. Coordinated dark insets
+blend both into the artwork. This option requires organic composition and named
 sponsor artwork; older presets default to using just the brand mark.
 
 This preset defaults to **Large: 2112 x 2640 pixels** (`"outputSize": "large"`).
@@ -133,8 +133,18 @@ size manually under **Layout**.
 
 **Sponsored By** covers all sponsor and vendor logos together
 (`"sponsorship": { "includeVendors": true, ... }`). The first non-empty name in
-`sponsors` is the main sponsor: Haven of Heat is centered with approximately
-25% more visual prominence than each supporting brand. This shared-heading option
+`sponsors` is the main sponsor by default. With
+`sponsorship.equalSponsorProminence: true`, all named sponsors become a centered,
+side-by-side pair/group with equal prominence above the supporting brands.
+With `sponsorship.surroundMainSponsors: true`, supporting logos instead surround
+the compact central pair/group on both sides and below; this requires equal
+sponsor prominence. The revised preset now leaves it off: the two main sponsors
+sit at the upper center, with all seven supporting brands compactly grouped below.
+The revised preset uses Personal Touch on the left and Haven of Heat beside it
+on the right, each
+approximately 25% more prominent than a supporting logo. Each sponsor can select
+an optional `logo` filename; the first sponsor can use `sponsorship.artwork`.
+Every co-main sponsor requires artwork. This shared-heading option
 requires named sponsorship and organic composition; turn it off to restore
 separate sponsor/vendor recognition.
 `sponsorship.mainSponsorLabel` optionally prints a label with the first named
@@ -151,29 +161,106 @@ generous whitespace, legible text and fewer competing decorations. The Diwali
 invitation retains small market illustrations rather than a dense collage. Enclosure
 and shared-heading controls are also available in the editor.
 
-The seven current brands are **Haven of Heat**, **Tandoori Bites**, **Seattle
+The revised preset sets `qrCodeScale: 1.2`: both registration QR slots have
+20% larger **side lengths** (44% more area), including their white quiet zones.
+The template, slot detection and batch/editor payloads use this setting.
+`organizerLogoScale: 0.8` reduces the temple mark, not Sanatan LLC.
+Both scales are editable under Artwork; older presets default to `1`.
+The legacy fixed information-panel layout rejects enlarged QR codes rather than
+overwriting its ticket columns; use organic composition for larger codes there.
+
+The nine current brands are **Haven of Heat**, **Personal Touch**, **Tandoori Bites**, **Seattle
 Samosa**, **Satguru Jewellers**, **RestoPros**, **Jewelry | Chaniya Choli** and
-**RayArc Financial**. Current artwork lives in `static/assets/sponsors/` and the
+**RayArc Financial** and **Sanatan LLC**. Current artwork lives in `static/assets/sponsors/` and the
 revised preset identifies the exact active files. Satguru now uses the supplied
 burgundy script/gold lotus mark, not the earlier uppercase wordmark.
-**Haven of Heat uses the entire supplied black-background image**
-(`prepared-haven-of-heat.png`), including its tagline and contact line.
+**Haven of Heat uses the approved matching-height black card**
+(`prepared-haven-of-heat.png`), including its primary tagline and enlarged
+website, phone and email. `haven-of-heat-approved-card.png` is the input to the
+logo-preparation script, so rerunning it preserves the reviewed card.
 The revised preset selects the `prepared-*` assets: Satguru's extracted script,
 gold lettering/lotus/flourishes; the transparent supporting marks; and Chaniya
 Choli with **its original tilt and opaque white interior**. Its descriptive
 printed wording identifies it until its full business name is confirmed.
-Haven of Heat keeps its centered, larger presence without a printed tier label;
-the six supporting brands remain `standard`. The design can spread these logos
+RestoPros' blue lettering and outline are darkened 35% for contrast, without
+changing its orange flame, geometry or transparency; the supplied original is preserved.
+Haven of Heat and Personal Touch share the main-sponsor presence without printed
+tier labels; the seven supporting brands remain `standard`. Sanatan LLC's supplied
+gold ashtadal logo appears last in the supporting row, separate from the temple's
+organizer logo. The design can spread these logos
 over two balanced rows, without empty placeholder boxes or invented tier captions.
-The current local handoff is `generated-flyers/raas-garba-current/`, mirrored to
-the OneDrive `flyers/raas-garba-current/` folder. Each contains six PNGs in
+The current local handoff is `generated-flyers/raas-garba-regenerated/`, mirrored to
+the OneDrive `flyers/raas-garba-regenerated/` folder. Each contains six PNGs in
 `flyers/`, a review preview, a config snapshot, a project ZIP and `logos/` with
-all seven current sponsor images plus the temple logo. `logos/supplied-originals/`
-preserves the supplied source images separately. The original standalone organic
-flyer remains in `generated-flyers/raas-garba-revised/`; this generation does not
-remove any existing exports, source presets, assets or unrelated event files.
-The current six retain their approved artwork: only the sponsor heading and
-tier-caption areas were edited to show **Sponsored By** with no tier label.
+all nine sponsor images plus the temple logo. `logos/supplied-originals/`
+preserves the supplied source images separately. Superseded Garba export folders
+and loose OneDrive Garba review batches have been retired. Source presets,
+prepared/original logo assets and unrelated event exports are retained.
+The sponsor composition is model-directed: Personal Touch and Haven of Heat form
+the upper-center pair, with the seven supporting logos filling the space beneath
+and around their lower edges. The compositor fits real silhouettes proportionally between the generated sponsor
+heading and contact footnote, rather than letting fixed coordinates cover native
+lettering. Main sponsors retain equal prominence and their original reading order.
+Their complete original artwork and dark backgrounds remain the reference.
+The prompt asks for a small localized charcoal/teal wash behind the pair,
+not full-width fabric, isolated drop-shadow tiles or ornate frames.
+It explicitly rejects a separate pale sponsor rectangle and straight horizontal seam.
+The model should blend registration, sponsors and contacts through continuous
+paper texture, lighting and restrained textile transitions, with localized light
+ground behind supporting lettering and a subtle shared tonal wash around the dark
+main cards. Use the full flyer as context rather than painting an isolated footer.
+No background tiles, geometric remapping or software-painted background strips
+are used. Exact logo artwork and machine-generated QR codes retain their fidelity.
+
+For a clean revised generation, use the revised preset's six `generationSamples`
+with `generate_flyer(..., force=True)`. Its subtitle is
+`with DJ Bhatia & Special Laser Lights`. The organic prompt requires native,
+consistent typography and rejects correction patches or highlighted replacement
+words. Generate from the canonical prompt and brand references, not from a
+previous flyer or a localized text-edit mask. In this organic path, the model
+renders the entire event composition, including every line of text, from scratch.
+The revised preset enables `sponsorship.preserveBrandAssets`: prepared logos and
+functional QR codes are inserted at native recognition/registration openings after
+generation. The model must not redraw brand lettering; only original prepared
+logo artwork is fitted into the measured native heading/footnote boundaries.
+Freestanding dark wordmarks require light ground; self-contained badges retain
+their original opaque interiors.
+The QR guide reserves generous scan space. Final code squares must meet the
+configured minimum (330 pixels for this revised large preset). Near-white native
+openings are normalized to equal size; expansion is limited to 10% and an edge
+guard rejects nearby text or ornament before placing any code.
+Each exact code fills the detected square, with only its required quiet border.
+Prepared-brand QR rendering scales the whole module matrix to the full allocated
+square with nearest-neighbor edges, avoiding the surplus white padding caused by
+centering a smaller integer-multiple image. Legacy QR rendering remains unchanged.
+All surrounding texture, sponsor blending, typography and
+lighting are painted by the model together; no event text or background is patched
+afterward. Disable that option only when model-rendered, reference-guided logos
+are acceptable instead of exact prepared artwork.
+Prepared-brand mode supplies a fresh schematic guide made from the current event
+config to keep the hero, concise activity row, registration, sponsor footprints
+and compact two-row contacts from colliding. The guide uses readable dark ink on
+light paper, not low-contrast text on the palette's dark background.
+The guide is not a prior flyer and its text is not
+restored into the generated result. Sponsor images and names are withheld from
+the image model to prevent redrawn duplicates; the original assets are used only
+by the exact final logo compositor.
+For organic compositions with brand references, the QR guide places registration
+squares above the sponsor area rather than competing with the logos at the
+bottom. The canonical prompt includes those exact square coordinates.
+
+The latest two-logo review is in
+`design-assets/raas-garba-logos/review-two-main-sponsors/`, mirrored into the
+OneDrive logo folder. Both review cards are **1024 x 682 pixels**. Haven of Heat
+uses its original house/heat symbol, wordmark, primary slogan, website, phone and
+email on a dark vertical card, excluding the advertisement QR and right-hand
+panel. The secondary "science of heat and cold" slogan is omitted so the original
+contact artwork can be enlarged across two rows, with a little more top margin.
+Text is extracted, not retyped; the symbol is enlarged uniformly and
+low-level background compression specks are cleaned. Personal Touch retains the
+complete latest supplied image byte-for-byte. Both originals,
+a side-by-side preview and a checksum manifest are included. These review files
+are also the installed main-sponsor cards used in the flyer layouts.
 
 **Before publishing:** confirm the full business name behind the circular
 jewelry/chaniya choli logo and any additional notes.
@@ -199,6 +286,9 @@ are removed where appropriate, with soft-edge decontamination:
 - **Haven of Heat:** keep the complete previously supplied black-background
   image byte-for-byte, including all copy. No new replacement attachment was
   available for this revision.
+- **Personal Touch:** keep the entire supplied dark teal image byte-for-byte.
+- **Sanatan LLC:** keep the supplied gold/ivory artwork and its existing
+  transparent exterior byte-for-byte; do not remove its ivory center.
 - **Chaniya Choli:** remove only the exterior background. Keep its original
   white interior, circular border, lettering and tilt; do not straighten it.
 - **Satguru Jewellers:** extract the original script, gold lettering, lotus,
@@ -310,7 +400,7 @@ Example prompts:
 ```text
 In data/presets/raas-garba-dandiya-night.json, change the event title to
 "Raas Garba Night 2026" and the subtitle to
-"with DJ Bhatiya & Special Laser Lights". Preserve every other field.
+"with DJ Bhatia & Special Laser Lights". Preserve every other field.
 ```
 
 ```text
@@ -389,11 +479,15 @@ cached image for the exact current prompt.
 
 ![Generate one flyer or six sample options](docs/images/generate-six-options.png)
 
-### Garba flyers with Haven of Heat
+### Historical single-sponsor Garba tools
 
-The Garba preset names Haven of Heat under **Proudly Sponsored By**.
+The following older commands target the original single-sponsor preset, not the
+current revised nine-brand flyer. Their historical export folders have been
+removed. Pixel-preserving commands require the original exports restored from Git
+history; they are not the workflow for the fresh revised set described above.
+The old source preset and tools remain available for compatibility.
 
-#### Fresh balanced-copy flyers (current direction)
+#### Earlier fresh balanced-copy flyers
 
 ```powershell
 .\.venv\Scripts\python.exe .\scripts\generate_garba_sponsor_batch.py --fresh-from-preset
@@ -474,9 +568,9 @@ This command makes no image API requests and leaves the original files untouched
 It saves the six PNGs, a preview sheet, and a ZIP to
 `generated-flyers/raas-garba-dandiya-night/original-layouts-with-sponsor/`.
 
-The browser's **Generate 6 samples** button generates new compositions; it does
-not lock approved layouts or guarantee exact sponsor branding. Use the command
-above when those properties must remain unchanged.
+The historical preset's **Generate 6 samples** button generates new compositions
+rather than locking approved layouts. For current revised flyers, use the revised
+preset with **Preserve prepared brand assets**, not these old update commands.
 
 #### Earlier fresh-design batch
 

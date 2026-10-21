@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=13">
-  <script defer src="{{ url_for('static', filename='app.js') }}?v=45"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}?v=49"></script>
 </head>
 <body>
   <header class="topbar">
@@ -229,15 +229,27 @@
                   </label>
                   <label class="toggle-field">
                     <input type="checkbox" data-field="content.sponsorship.includeVendors">
-                    <span><strong>Shared heading for all sponsor and vendor logos</strong><small>Requires organic composition. The first sponsor listed is the main sponsor: its logo comes first and is slightly larger. All other brands share the same heading.</small></span>
+                    <span><strong>Shared heading for all sponsor and vendor logos</strong><small>Requires organic composition. The first sponsor is larger by default; enable equal prominence below to recognize multiple co-main sponsors. All supporting brands share the same heading.</small></span>
                   </label>
                   <label>Main sponsor label
                     <input data-field="content.sponsorship.mainSponsorLabel" maxlength="80" placeholder="Optional, e.g. Platinum Sponsor">
                   </label>
                   <p class="catalog-help">Requires organic composition. This label belongs only to the first named sponsor, not all the logos.</p>
                   <label class="toggle-field">
+                    <input type="checkbox" data-field="content.sponsorship.equalSponsorProminence">
+                    <span><strong>Equal prominence for named sponsors</strong><small>Place all named sponsors side by side with equal prominence. Requires organic composition, a shared heading and artwork for each sponsor. The first sponsor can use the Sponsor artwork field below.</small></span>
+                  </label>
+                  <label class="toggle-field">
+                    <input type="checkbox" data-field="content.sponsorship.surroundMainSponsors">
+                    <span><strong>Surround main sponsors with supporting logos</strong><small>Center the compact main-sponsor pair/group and arrange supporting logos on both sides and below. Requires equal sponsor prominence.</small></span>
+                  </label>
+                  <label class="toggle-field">
+                    <input type="checkbox" data-field="content.sponsorship.preserveBrandAssets">
+                    <span><strong>Keep prepared logos exact</strong><small>Generate all event text and backgrounds together, leaving native space for unchanged original logos inserted afterward. Requires organic composition, equal main-sponsor prominence and supporting logos below the main group. Only logos and verified QR codes are composited; event text is never patched.</small></span>
+                  </label>
+                  <label class="toggle-field">
                     <input type="checkbox" data-field="content.sponsorship.useCompleteArtwork">
-                    <span><strong>Use complete sponsor image</strong><small>In organic composition, keep the whole main-sponsor image including its background and copy. Center it above supporting brands and coordinate its dark backing with the artwork.</small></span>
+                    <span><strong>Use complete sponsor image</strong><small>In organic composition, keep complete main-sponsor images including their backgrounds and copy. Center the sponsor or co-main group and coordinate the backing with the artwork.</small></span>
                   </label>
                   <label class="toggle-field">
                     <input type="checkbox" data-field="content.sponsorship.preserveArtwork">
@@ -324,6 +336,8 @@
               <input data-field="includeLogo" type="checkbox">
               <span><strong>Include official organizer logo</strong><small>Disable this temporarily for a logo-free flyer.</small></span>
             </label>
+            <label>Organizer logo scale (1 = standard)<input data-field="content.organizerLogoScale" type="number" min="0.5" max="1.5" step="0.05"></label>
+            <label>QR code scale (1.2 = 20% larger sides)<input data-field="content.qrCodeScale" type="number" min="1" max="1.4" step="0.05"></label>
           </div>
         </section>
 

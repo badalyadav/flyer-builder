@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 from flyer_catalog import load_flyer_catalog
+from flyer_service import create_qr_image
 from scripts.update_garba_originals import (
     BANNER_PATH,
     BRAND_CROP,
@@ -17,7 +18,6 @@ from scripts.update_garba_originals import (
     SIMPLIFIED_BRAND_ORIGIN,
     SIMPLIFIED_BRAND_WIDTH,
     SIMPLIFIED_QR_REGIONS,
-    SOURCE_DIR,
     SPONSOR_PANEL,
     WARM_THEMES,
     brand_lockup,
@@ -34,10 +34,20 @@ class GarbaOriginalLayoutTests(unittest.TestCase):
         catalog = load_flyer_catalog()
         cls.preset = next(p for p in catalog["presets"] if p["id"] == "raas-garba-dandiya-night")
 
+    def original_image(self, design: OriginalDesign) -> Image.Image:
+        image = Image.new("RGB", (1088, 1360), "#6f1d2c")
+        draw = ImageDraw.Draw(image)
+        draw.rectangle((80, 160, 1008, 760), fill="#e7b750")
+        for key, (left, top, right, _) in zip(
+            ("registration", "vendorRegistration"), design.qr_regions, strict=True,
+        ):
+            image.paste(create_qr_image(self.preset[key]["url"], right - left), (left, top))
+        return image
+
     def test_all_six_change_only_two_declared_panels(self):
         for design in DESIGNS:
             with self.subTest(design=design.filename):
-                with Image.open(SOURCE_DIR / design.filename) as opened:
+                with self.original_image(design) as opened:
                     source = opened.convert("RGB")
                 before = source.tobytes()
                 updated = update_original(source, design, self.preset)
@@ -67,7 +77,7 @@ class GarbaOriginalLayoutTests(unittest.TestCase):
     def test_every_layout_keeps_all_contacts_and_current_prices(self):
         for design in DESIGNS:
             with self.subTest(design=design.filename):
-                with Image.open(SOURCE_DIR / design.filename) as source:
+                with self.original_image(design) as source:
                     with patch.object(ImageDraw.ImageDraw, "text", autospec=True) as drawn:
                         update_original(source, design, self.preset)
                 text = "\n".join(call.args[2] for call in drawn.call_args_list)
@@ -92,7 +102,7 @@ class GarbaOriginalLayoutTests(unittest.TestCase):
     def test_six_simplified_versions_keep_the_same_stacked_artwork_and_exact_logos(self):
         self.assertEqual(len(WARM_THEMES), 6)
         self.assertEqual(len({theme[0] for theme in WARM_THEMES}), 6)
-        with Image.open(SOURCE_DIR / DESIGNS[0].filename) as source:
+        with self.original_image(DESIGNS[0]) as source:
             before = source.tobytes()
             l, t, r, b = HERO_PANEL
             hero = ImageOps.fit(source.crop(HERO_CROP).convert("RGB"), (r - l, b - t), Image.Resampling.LANCZOS)
@@ -116,7 +126,7 @@ class GarbaOriginalLayoutTests(unittest.TestCase):
         self.assertLessEqual(organizer.width / 1088, 0.09)
 
     def test_simplified_copy_is_concise_and_event_contacts_are_not_with_sponsor(self):
-        with Image.open(SOURCE_DIR / DESIGNS[0].filename) as source:
+        with self.original_image(DESIGNS[0]) as source:
             with patch.object(ImageDraw.ImageDraw, "text", autospec=True) as drawn:
                 render_simplified(source, self.preset, WARM_THEMES[0])
         all_text = "\n".join(call.args[2] for call in drawn.call_args_list)

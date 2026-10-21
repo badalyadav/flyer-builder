@@ -1,0 +1,193 @@
+{
+  "content": {
+    "organizers": [
+      {
+        "name": "Redmond Hindu Temple & Culture Center"
+      }
+    ],
+    "event": {
+      "title": "Raas Garba & Dandiya Night",
+      "subtitle": "with DJ Bhatia & Special Laser Lights",
+      "category": "Community Garba celebration",
+      "description": "Everyone is warmly welcome!"
+    },
+    "occurrence": {
+      "dayLabel": "Saturday",
+      "startDate": "2026-10-24",
+      "endDate": "",
+      "startTime": "17:00",
+      "endTime": "21:00",
+      "recurrence": ""
+    },
+    "venue": {
+      "name": "Lake Washington High School",
+      "room": "",
+      "address": "12033 NE 80th St, Kirkland, WA 98033",
+      "accessibility": ""
+    },
+    "schedule": [],
+    "dayDetails": [],
+    "eventFeatures": [],
+    "registration": {
+      "enabled": true,
+      "enclosed": true,
+      "heading": "Tickets & registration",
+      "url": "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "details": "Dance & celebrate! Scan to book your entry."
+    },
+    "registrationFees": [
+      {
+        "name": "General entry (age 10+)",
+        "price": "$14",
+        "details": ""
+      },
+      {
+        "name": "Group (5-10, age 10+)",
+        "price": "$12.75",
+        "details": "per person"
+      },
+      {
+        "name": "Children under 10",
+        "price": "Free",
+        "details": ""
+      },
+      {
+        "name": "Seniors (age 65+)",
+        "price": "Free",
+        "details": ""
+      }
+    ],
+    "vendorRegistration": {
+      "enabled": true,
+      "enclosed": true,
+      "heading": "Diwali Bazaar vendors",
+      "url": "https://redmondhindutempleandculturalcenter.org/register-vendor/",
+      "details": "Join our festive Diwali market! Scan to reserve your business stall."
+    },
+    "vendors": [
+      {
+        "name": "Tandoori Bites",
+        "tier": "standard",
+        "logo": "prepared-tandoori-bites.png",
+        "image": ""
+      },
+      {
+        "name": "Seattle Samosa",
+        "tier": "standard",
+        "logo": "prepared-seattle-samosa.png",
+        "image": ""
+      },
+      {
+        "name": "Satguru Jewellers",
+        "tier": "standard",
+        "logo": "prepared-satguru-jewellers.png",
+        "image": ""
+      },
+      {
+        "name": "RestoPros",
+        "tier": "standard",
+        "logo": "prepared-restopros.png",
+        "image": ""
+      },
+      {
+        "name": "Jewelry | Chaniya Choli",
+        "tier": "standard",
+        "logo": "prepared-jewelry-chaniya-choli.png",
+        "image": ""
+      },
+      {
+        "name": "RayArc Financial",
+        "tier": "standard",
+        "logo": "prepared-rayarc-financial.png",
+        "image": ""
+      },
+      {
+        "name": "Sanatan LLC",
+        "tier": "standard",
+        "logo": "prepared-sanatan-llc.png",
+        "image": ""
+      }
+    ],
+    "activities": [
+      {
+        "title": "Vegetarian food",
+        "details": ""
+      },
+      {
+        "title": "Diwali Bazaar",
+        "details": "Gifts, fashion & decor"
+      },
+      {
+        "title": "Photo booth",
+        "details": ""
+      },
+      {
+        "title": "Games & prizes",
+        "details": "Best Dress, Couple, Kid & Dance"
+      },
+      {
+        "title": "Dandiya sticks - $5",
+        "details": "At the event"
+      }
+    ],
+    "highlights": [],
+    "sponsorship": {
+      "mode": "named",
+      "heading": "Sponsored By",
+      "phone": "+1 (425) 766-3352",
+      "qrUrl": "https://link.clover.com/urlshortener/wbsJ3y",
+      "includeVendors": true,
+      "mainSponsorLabel": "",
+      "preserveArtwork": false,
+      "preserveBrandAssets": true,
+      "useCompleteArtwork": true,
+      "equalSponsorProminence": true,
+      "surroundMainSponsors": false,
+      "artwork": "prepared-personal-touch.png"
+    },
+    "sponsors": [
+      {
+        "name": "Personal Touch"
+      },
+      {
+        "name": "Haven of Heat",
+        "logo": "prepared-haven-of-heat.png"
+      }
+    ],
+    "contacts": [
+      {
+        "type": "Phone",
+        "label": "Phone",
+        "value": "425-766-3352"
+      },
+      {
+        "type": "Phone",
+        "label": "Acharya Pandit Santosh Tripathi Ji",
+        "value": "+1 (425) 429-0177"
+      },
+      {
+        "type": "Phone",
+        "label": "Acharya Pandit Manoj Tripathi Ji",
+        "value": "+1 (425) 389-5835"
+      },
+      {
+        "type": "Email",
+        "label": "Email",
+        "value": "rhtccinfo@gmail.com"
+      }
+    ],
+    "callsToAction": [],
+    "footer": "",
+    "includeDetailsInFooter": false,
+    "contactsInFootnote": true,
+    "organicComposition": true,
+    "qrCodeScale": 1.2,
+    "organizerLogoScale": 0.8
+  },
+  "flyerType": "event",
+  "visualSubject": "Generate a FRESH full-canvas Raas Garba invitation with MODERATE visual density: festive, balanced and uncluttered. Render with DJ Bhatia & Special Laser Lights as native final subtitle typography, never a highlighted correction or replacement-text patch. Generate all event copy, paper, ribbon, light and illustration together. Use a dancing couple, subtle DJ/laser backdrop, restrained marigolds, diyas and graceful outer border. Keep the temple organizer mark small. Preserve all supplied facts and contacts. Include five concise full-color activity icons for food, shopping, camera, prizes and $5 dandiya sticks. Give Tickets & registration and Diwali Bazaar vendors distinct artist-designed enclosures with warm invitations, readable fees, eligibility and full-size square QR openings. Keep registration headings above the QR squares and every price and invitation outside them. No extra QR mat, oversized empty margin, drawn QR pattern or extra scan box. Render ONE shared Sponsored By heading above continuous light ivory recognition ground. Use ONLY a small localized soft teal-and-charcoal tonal wash at the upper center of that ground, confined to the middle 40% of the flyer width. NO full-width dark textile, drape, sweeping fabric band or dark background across the lower recognition ground. NO ornamental frames, gold braid, scallops, individual shadow boxes or new advertisement panels; do not add a sponsor-tier label. Keep a clearer near-white background below with no flowers, rules or ornaments through readable lettering. NO straight horizontal seam, detached pale rectangle, empty logo cards, placeholders or mechanically appended footer. Do not invent any business names or logos. Generate the complete priest and temple contact footnote natively in two compact rows at the bottom, comfortably inside the border and distinct from business branding.",
+  "palette": "maroon-gold",
+  "layout": "balanced",
+  "outputSize": "large",
+  "includeLogo": true
+}

@@ -1,13 +1,13 @@
 {
   "id": "raas-garba-revised",
   "name": "Raas Garba - Revised Vendor Showcase (Draft)",
-  "description": "Festive but balanced high-resolution Garba flyer: $14 general and $12.75 group tickets, complete Haven of Heat image centered and larger under Sponsored By without a tier label, six supporting prepared logos and organically illustrated invitations. Draft: confirm the business name behind the Jewelry | Chaniya Choli monogram.",
+  "description": "Fresh full-canvas generation with DJ Bhatia and naturally blended main sponsors. Festive but balanced high-resolution Garba flyer: $14 general and $12.75 group tickets, Personal Touch and Haven of Heat side by side as equally prominent main sponsors under Sponsored By without tier labels, seven supporting logos including Sanatan LLC. Draft: confirm the business name behind the Jewelry | Chaniya Choli monogram.",
   "flyerType": "event",
   "event": {
     "title": "Raas Garba & Dandiya Night",
-    "subtitle": "with DJ Bhatiya & Special Laser Lights",
+    "subtitle": "with DJ Bhatia & Special Laser Lights",
     "category": "Community Garba celebration",
-    "description": "Everyone is warmly welcome! Join us for an evening of dance, festive shopping & community."
+    "description": "Everyone is warmly welcome!"
   },
   "occurrence": {
     "dayLabel": "Saturday",
@@ -29,7 +29,7 @@
     "enclosed": true,
     "heading": "Tickets & registration",
     "url": "https://redmondhindutempleandculturalcenter.org/register-attendee/",
-    "details": "Come dance & celebrate with us! Scan to book your entry."
+    "details": "Dance & celebrate! Scan to book your entry."
   },
   "registrationFees": [
     {"name": "General entry (age 10+)", "price": "$14", "details": ""},
@@ -42,7 +42,7 @@
     "enclosed": true,
     "heading": "Diwali Bazaar vendors",
     "url": "https://redmondhindutempleandculturalcenter.org/register-vendor/",
-    "details": "Bring your business to our festive Diwali market. Scan to reserve your stall!"
+    "details": "Join our festive Diwali market! Scan to reserve your business stall."
   },
   "vendors": [
     {"name": "Tandoori Bites", "tier": "standard", "logo": "prepared-tandoori-bites.png", "image": ""},
@@ -50,7 +50,8 @@
     {"name": "Satguru Jewellers", "tier": "standard", "logo": "prepared-satguru-jewellers.png", "image": ""},
     {"name": "RestoPros", "tier": "standard", "logo": "prepared-restopros.png", "image": ""},
     {"name": "Jewelry | Chaniya Choli", "tier": "standard", "logo": "prepared-jewelry-chaniya-choli.png", "image": ""},
-    {"name": "RayArc Financial", "tier": "standard", "logo": "prepared-rayarc-financial.png", "image": ""}
+    {"name": "RayArc Financial", "tier": "standard", "logo": "prepared-rayarc-financial.png", "image": ""},
+    {"name": "Sanatan LLC", "tier": "standard", "logo": "prepared-sanatan-llc.png", "image": ""}
   ],
   "activities": [
     {"title": "Vegetarian food", "details": ""},
@@ -66,11 +67,17 @@
     "includeVendors": true,
     "mainSponsorLabel": "",
     "preserveArtwork": false,
+    "preserveBrandAssets": true,
     "useCompleteArtwork": true,
+    "equalSponsorProminence": true,
+    "surroundMainSponsors": false,
     "heading": "Sponsored By",
-    "artwork": "prepared-haven-of-heat.png"
+    "artwork": "prepared-personal-touch.png"
   },
-  "sponsors": [{"name": "Haven of Heat"}],
+  "sponsors": [
+    {"name": "Personal Touch"},
+    {"name": "Haven of Heat", "logo": "prepared-haven-of-heat.png"}
+  ],
   "contacts": [
     {"type": "Phone", "label": "Phone", "value": "425-766-3352"},
     {"type": "Phone", "label": "Acharya Pandit Santosh Tripathi Ji", "value": "+1 (425) 429-0177"},
@@ -79,9 +86,11 @@
   ],
   "contactsInFootnote": true,
   "organicComposition": true,
+  "qrCodeScale": 1.2,
+  "organizerLogoScale": 0.8,
   "callsToAction": [],
   "footer": "",
-  "visualSubject": "Design a festive, richly illustrated Raas Garba invitation with MODERATE visual density: less busy than an edge-to-edge festival collage, but definitely NOT a plain minimalist poster. Keep the celebratory dancing couple, flowing colorful Indian attire, a tasteful subtle DJ/laser backdrop, warm marigold accents and a few diyas. Limit decoration to selected corners and a graceful border, leaving generous whitespace between information groups. Avoid repeated rows of lamps, dense flower walls, confetti, crowded temple skylines, heavy gold filigree everywhere or extra slogans. Use the requested palette naturally. Give the title, date, time and full venue strong hierarchy and include the warm welcome once. Include five small full-color image icons with concise captions: vegetarian food, festive shopping, camera, trophy and decorated dandiya sticks. Dandiya sticks cost exactly $5; retain all prize categories and ticket eligibility rules. Tickets & registration must have its own artist-designed enclosing box with its heading, welcoming copy, clearly grouped $14 general and $12.75 group prices, both free-entry rules, and attendee QR. Diwali Bazaar vendors must have a separate coordinated enclosing box with its heading, invitation and vendor QR, supported by one or two small illustrated festive stalls, gifts or diyas rather than a cluttered shopping scene. The complete lower half must be organically illustrated in the same composition, NOT a plain appended strip, software-painted footer, mechanical grid or blank sponsor panel. Under ONE shared Sponsored By heading, include ALL SEVEN actual brands. Put Haven of Heat in the CENTER of the recognition area, centered above the six supporting logos, roughly 25% larger in visual presence than each other brand. Do not add any sponsor-tier label or badge. Retain its COMPLETE approved black-background reference including its tagline and contact line, with no cropping or background removal. Make the black feel intentional by blending the surrounding artwork into a small charcoal/near-black textile inset or softly edged dark medallion with restrained gold detailing; do not put an isolated hard black advertisement on a white rectangle. Keep all copy legible and the full Haven image comfortably spaced. Arrange Tandoori Bites, Seattle Samosa, Satguru Jewellers, RestoPros, Jewelry | Chaniya Choli and RayArc Financial evenly around or below it in two breathable rows, without duplication or invented captions. Use the prepared transparent-background assets. For Chaniya Choli preserve the exact original tilt, circular border and WHITE INTERIOR, not a transparent center. For Satguru preserve the extracted burgundy script, gold Jewellers lettering, lotus, heart and flourishes without the old portrait, cream background or outer advertisement frame; do not crop or squeeze it into a square. Use only the supplied RestoPros logo and name; omit its regional subtitle, services, phone number and business QR code. Keep priest and temple event contacts readable and separate at the bottom, not inside sponsor branding. Preserve each logo's design and proportions, allowing the recognition area enough room instead of shrinking all seven into tiny icons.",
+  "visualSubject": "Generate a FRESH full-canvas Raas Garba invitation with MODERATE visual density: festive, balanced and uncluttered. Render with DJ Bhatia & Special Laser Lights as native final subtitle typography, never a highlighted correction or replacement-text patch. Generate all event copy, paper, ribbon, light and illustration together. Use a dancing couple, subtle DJ/laser backdrop, restrained marigolds, diyas and graceful outer border. Keep the temple organizer mark small. Preserve all supplied facts and contacts. Include five concise full-color activity icons for food, shopping, camera, prizes and $5 dandiya sticks. Give Tickets & registration and Diwali Bazaar vendors distinct artist-designed enclosures with warm invitations, readable fees, eligibility and full-size square QR openings. Keep registration headings above the QR squares and every price and invitation outside them. No extra QR mat, oversized empty margin, drawn QR pattern or extra scan box. Render ONE shared Sponsored By heading above continuous light ivory recognition ground. Use ONLY a small localized soft teal-and-charcoal tonal wash at the upper center of that ground, confined to the middle 40% of the flyer width. NO full-width dark textile, drape, sweeping fabric band or dark background across the lower recognition ground. NO ornamental frames, gold braid, scallops, individual shadow boxes or new advertisement panels; do not add a sponsor-tier label. Keep a clearer near-white background below with no flowers, rules or ornaments through readable lettering. NO straight horizontal seam, detached pale rectangle, empty logo cards, placeholders or mechanically appended footer. Do not invent any business names or logos. Generate the complete priest and temple contact footnote natively in two compact rows at the bottom, comfortably inside the border and distinct from business branding.",
   "palette": "maroon-gold",
   "layout": "balanced",
   "outputSize": "large",

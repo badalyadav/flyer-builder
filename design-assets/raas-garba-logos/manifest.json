@@ -1,17 +1,31 @@
 [
   {
-    "name": "Haven of Heat - original black background retained",
+    "name": "Haven of Heat - approved matching-height black card",
     "file": "prepared/haven-of-heat.png",
     "original": "originals/haven-of-heat.png",
-    "sourceAsset": "haven-of-heat-complete.png",
-    "width": 986,
-    "height": 410,
+    "sourceAsset": "haven-of-heat-approved-card.png",
+    "width": 1024,
+    "height": 682,
     "backgroundRemoved": null,
     "transparentPixels": 0,
     "partialAlphaPixels": 0,
-    "sourceSha256": "55fbdcfd9b3a5818d9967da86c58fd2f52a89dc1d6d48babbb3499daf985ed51",
-    "preparedSha256": "55fbdcfd9b3a5818d9967da86c58fd2f52a89dc1d6d48babbb3499daf985ed51",
-    "note": "Complete original image and black background retained byte-for-byte."
+    "sourceSha256": "ae6084222b7062eb3a951dc433ca703caa022a93e1733fe69e2429c9099b8e94",
+    "preparedSha256": "ae6084222b7062eb3a951dc433ca703caa022a93e1733fe69e2429c9099b8e94",
+    "note": "Approved 1024x682 review card retained byte-for-byte, with primary slogan and enlarged website, phone and email. Original extraction provenance is in review-two-main-sponsors/manifest.json."
+  },
+  {
+    "name": "Personal Touch - original dark teal background retained",
+    "file": "prepared/personal-touch.png",
+    "original": "originals/personal-touch.png",
+    "sourceAsset": "personal-touch-original.png",
+    "width": 1024,
+    "height": 682,
+    "backgroundRemoved": null,
+    "transparentPixels": 0,
+    "partialAlphaPixels": 0,
+    "sourceSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+    "preparedSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+    "note": "Complete original image, background and existing transparency retained byte-for-byte."
   },
   {
     "name": "Tandoori Bites",
@@ -66,8 +80,8 @@
     "transparentPixels": 316850,
     "partialAlphaPixels": 11923,
     "sourceSha256": "256c96cc5b890f238ebec92def5bbbd0ee93bf6e7eb0a2f846bd60c05c043363",
-    "preparedSha256": "17848b1b04cc6ad5d23f583cf7c1ccdd4b48fa180afe6692a28e1ac90273b694",
-    "note": "Plain matte removed; no crop, rotation, resizing or AI redraw."
+    "preparedSha256": "0ff2ebb21dd7425c451888dd1e0e6998d4a187150e9bd13fb9a44b8c3b8a1a9f",
+    "note": "Plain matte removed; no crop, rotation, resizing or AI redraw. Blue lettering and outline darkened 35%; orange flame, dimensions and alpha retained."
   },
   {
     "name": "Jewelry | Chaniya Choli - white interior and original tilt",
@@ -96,5 +110,19 @@
     "sourceSha256": "685b80f02c07353e68e8741d4ba113bb9fcd98603ff178c60da920621664f407",
     "preparedSha256": "e258c105aa38cbea0c298f34e494c715fd44713f27533234a90aaa49c53c848c",
     "note": "Plain matte removed; no crop, rotation, resizing or AI redraw."
+  },
+  {
+    "name": "Sanatan LLC - original artwork and transparency retained",
+    "file": "prepared/sanatan-llc.png",
+    "original": "originals/sanatan-llc.png",
+    "sourceAsset": "sanatan-llc-original.png",
+    "width": 768,
+    "height": 768,
+    "backgroundRemoved": null,
+    "transparentPixels": 264149,
+    "partialAlphaPixels": 3798,
+    "sourceSha256": "9dc53fba21c5043dfd37efd5c11dc2693f619cd9472edb9b4f679f68ea3a2594",
+    "preparedSha256": "9dc53fba21c5043dfd37efd5c11dc2693f619cd9472edb9b4f679f68ea3a2594",
+    "note": "Complete original image, background and existing transparency retained byte-for-byte."
   }
 ]

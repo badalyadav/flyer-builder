@@ -14,7 +14,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "static" / "assets" / "sponsors"
 LOGOS = [
-    ("haven-of-heat", "Haven of Heat - original black background retained", "haven-of-heat-complete.png", None, 0, 0),
+    ("haven-of-heat", "Haven of Heat - approved matching-height black card", "haven-of-heat-approved-card.png", None, 0, 0),
+    ("personal-touch", "Personal Touch - original dark teal background retained", "personal-touch-original.png", None, 0, 0),
     ("tandoori-bites", "Tandoori Bites", "tandoori-bites.png", "black", 0, 12),
     ("seattle-samosa", "Seattle Samosa", "seattle-samosa.png", "black", 6, 24),
     ("satguru-jewellers", "Satguru Jewellers - lettering, lotus and flourishes",
@@ -23,6 +24,7 @@ LOGOS = [
     ("jewelry-chaniya-choli", "Jewelry | Chaniya Choli - white interior and original tilt",
      "jewelry-chaniya-choli-logo.png", "exterior-white", 20, 42),
     ("rayarc-financial", "RayArc Financial", "rayarc-financial-logo.png", "white", 4, 28),
+    ("sanatan-llc", "Sanatan LLC - original artwork and transparency retained", "sanatan-llc-original.png", None, 0, 0),
 ]
 
 
@@ -39,6 +41,14 @@ def remove_plain_background(image: Image.Image, background: str, low: int, high:
     rgb[partial] = (rgb[partial] - matte * (1 - coverage[partial, None])) / coverage[partial, None]
     pixels[:, :, :3] = np.clip(np.rint(rgb), 0, 255).astype(np.uint8)
     pixels[:, :, 3] = np.rint(pixels[:, :, 3] * coverage).astype(np.uint8)
+    return Image.fromarray(pixels)
+
+
+def darken_restopros_blue(image: Image.Image) -> Image.Image:
+    pixels = np.array(image.convert("RGBA"))
+    rgb = pixels[:, :, :3].astype(np.int16)
+    blue = (rgb[:, :, 2] > rgb[:, :, 0] + 16) & (rgb[:, :, 2] > rgb[:, :, 1] + 8)
+    pixels[blue, :3] = np.rint(rgb[blue] * .65).astype(np.uint8)
     return Image.fromarray(pixels)
 
 
@@ -140,7 +150,15 @@ def prepare_pack(output: Path) -> None:
             note = "Plain matte removed; no crop, rotation, resizing or AI redraw."
         else:
             prepared = original.copy()
-            note = "Complete original image and black background retained byte-for-byte."
+            note = (
+                "Approved 1024x682 review card retained byte-for-byte, with primary slogan and enlarged "
+                "website, phone and email. Original extraction provenance is in review-two-main-sponsors/manifest.json."
+                if slug == "haven-of-heat" else
+                "Complete original image, background and existing transparency retained byte-for-byte."
+            )
+        if slug == "restopros":
+            prepared = darken_restopros_blue(prepared)
+            note += " Blue lettering and outline darkened 35%; orange flame, dimensions and alpha retained."
         if prepared.size != original.size:
             raise RuntimeError(f"Logo dimensions changed: {name}")
         original_path = output / "originals" / f"{slug}.png"

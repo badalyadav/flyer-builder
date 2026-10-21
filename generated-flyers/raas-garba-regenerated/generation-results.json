@@ -1,0 +1,926 @@
+[
+  {
+    "palette": "maroon-gold",
+    "layout": "balanced",
+    "file": "flyers/raas-garba-01-maroon-gold-balanced.png",
+    "width": 2112,
+    "height": 2640,
+    "sha256": "416ec1266aa01b56d4896a5a4c4ba1ebbf15bf8290439cdb847fe8b791f9d145",
+    "promptHash": "2c88a969801c45f12a5423d10e103f48f97c100b0972893850b5f3570f4bdbaf",
+    "promptVersion": "flyer-intent-catalog-v34",
+    "model": "gpt-image-2.5-sunburst",
+    "quality": "high",
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "qrCodeScale": 1.2,
+    "organizerLogoScale": 0.8,
+    "method": "Fresh full-canvas generation through canonical generate_flyer(force=True), supplied only a fresh config-derived schematic and official temple reference. The model generates all event text, typography and background together. Original prepared logos are proportionally fitted between the detected native sponsor heading and contact footnote. Exact QR codes fill their native openings at a minimum 330-pixel square size; at most 10% size normalization is allowed only when an edge guard confirms no nearby text or artwork would be covered. No previous flyer reference, localized text-correction mask, retyped event text or background patch. Only original prepared logo assets and functional QR pixels are composited afterward.",
+    "nativeArtworkSha256": "6340a21aa345cb0840a8cf4d915318cf2ff8158e708c4f920896f1bdfb684fe0",
+    "nativeSourcePromptHash": "ea6a6b3e3dd4a1f6e33c18993a69cebbe8c1583961ede90fcb22181178fdf02c",
+    "nativeRecognitionBounds": [
+      2044,
+      2470
+    ],
+    "brandPlacements": [
+      {
+        "asset": "prepared-personal-touch.png",
+        "sourceSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+        "bounds": [
+          678,
+          2044,
+          1038,
+          2284
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-haven-of-heat.png",
+        "sourceSha256": "ae6084222b7062eb3a951dc433ca703caa022a93e1733fe69e2429c9099b8e94",
+        "bounds": [
+          1074,
+          2044,
+          1434,
+          2284
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-tandoori-bites.png",
+        "sourceSha256": "bfa0c7d799456ba0b27415d4c61262b1214fac489c4fdda941919b2b0b738b44",
+        "bounds": [
+          177,
+          2295,
+          358,
+          2469
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-seattle-samosa.png",
+        "sourceSha256": "f10ca95bbae95bc74f2e09d3147a42ca275140bdd87b1e61288b218c614a2f60",
+        "bounds": [
+          377,
+          2295,
+          551,
+          2469
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-satguru-jewellers.png",
+        "sourceSha256": "9a57856301eaeb9af6aa7cbfc2738f93cc760bebd6a17b754813f7bece20f8eb",
+        "bounds": [
+          570,
+          2295,
+          886,
+          2469
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-restopros.png",
+        "sourceSha256": "0ff2ebb21dd7425c451888dd1e0e6998d4a187150e9bd13fb9a44b8c3b8a1a9f",
+        "bounds": [
+          905,
+          2295,
+          1184,
+          2469
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-jewelry-chaniya-choli.png",
+        "sourceSha256": "7e2ccee4f16d6bdd8239f581f1d74cdf559a3ffa5520e540d4ce46d2323e5a77",
+        "bounds": [
+          1203,
+          2295,
+          1374,
+          2469
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-rayarc-financial.png",
+        "sourceSha256": "e258c105aa38cbea0c298f34e494c715fd44713f27533234a90aaa49c53c848c",
+        "bounds": [
+          1393,
+          2295,
+          1741,
+          2469
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-sanatan-llc.png",
+        "sourceSha256": "9dc53fba21c5043dfd37efd5c11dc2693f619cd9472edb9b4f679f68ea3a2594",
+        "bounds": [
+          1760,
+          2295,
+          1934,
+          2469
+        ],
+        "exactOpaquePixelsVerified": true
+      }
+    ],
+    "qrBounds": [
+      [
+        132,
+        1564,
+        475,
+        1907
+      ],
+      [
+        1218,
+        1582,
+        1561,
+        1925
+      ]
+    ],
+    "nativeEventTextAndBackgroundPixelsUnchanged": true,
+    "nativeSourceReused": "ea6a6b3e3dd4a1f6e33c18993a69cebbe8c1583961ede90fcb22181178fdf02c.artwork.png",
+    "qrPixelsFillAllocatedSpace": true,
+    "quietZoneModules": 4,
+    "brandFidelity": "Exact prepared logos proportionally fitted from unchanged original assets, not model-redrawn lettering.",
+    "eventSubtitle": "with DJ Bhatia & Special Laser Lights",
+    "nativeCopyOcrVerified": {
+      "djBhatia": true,
+      "revisedPrices": true,
+      "freeAdmissionRules": true,
+      "eventDateAndAddress": true,
+      "allTempleAndPriestPhones": true,
+      "templeEmail": true
+    }
+  },
+  {
+    "palette": "saffron-sunrise",
+    "layout": "hero-top",
+    "file": "flyers/raas-garba-02-saffron-sunrise-hero-top.png",
+    "width": 2112,
+    "height": 2640,
+    "sha256": "b9e64c0897592b727fa4ef4ddaef58a6a3d73022c5c2ff5dc30a3a81745fcc42",
+    "promptHash": "cd10ae58c5571989dd1d90ffbd4edf16d714449d442d50b45276519e09d537ae",
+    "promptVersion": "flyer-intent-catalog-v34",
+    "model": "gpt-image-2.5-sunburst",
+    "quality": "high",
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "qrCodeScale": 1.2,
+    "organizerLogoScale": 0.8,
+    "method": "Fresh full-canvas generation through canonical generate_flyer(force=True), supplied only a fresh config-derived schematic and official temple reference. The model generates all event text, typography and background together. Original prepared logos are proportionally fitted between the detected native sponsor heading and contact footnote. Exact QR codes fill their native openings at a minimum 330-pixel square size; at most 10% size normalization is allowed only when an edge guard confirms no nearby text or artwork would be covered. No previous flyer reference, localized text-correction mask, retyped event text or background patch. Only original prepared logo assets and functional QR pixels are composited afterward.",
+    "nativeArtworkSha256": "799a4c2a8765b41480f95aa6e5d258b41a1a24794d7c4f9320a05694d0bb1297",
+    "nativeSourcePromptHash": "8b59b5f278fe3de1fa9cd2b0eb0c1bc7aba512838bd09f2a618f9ff758406cf7",
+    "nativeRecognitionBounds": [
+      2073,
+      2417
+    ],
+    "brandPlacements": [
+      {
+        "asset": "prepared-personal-touch.png",
+        "sourceSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+        "bounds": [
+          750,
+          2073,
+          1038,
+          2265
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-haven-of-heat.png",
+        "sourceSha256": "ae6084222b7062eb3a951dc433ca703caa022a93e1733fe69e2429c9099b8e94",
+        "bounds": [
+          1074,
+          2073,
+          1362,
+          2265
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-tandoori-bites.png",
+        "sourceSha256": "bfa0c7d799456ba0b27415d4c61262b1214fac489c4fdda941919b2b0b738b44",
+        "bounds": [
+          338,
+          2276,
+          484,
+          2416
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-seattle-samosa.png",
+        "sourceSha256": "f10ca95bbae95bc74f2e09d3147a42ca275140bdd87b1e61288b218c614a2f60",
+        "bounds": [
+          503,
+          2276,
+          643,
+          2416
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-satguru-jewellers.png",
+        "sourceSha256": "9a57856301eaeb9af6aa7cbfc2738f93cc760bebd6a17b754813f7bece20f8eb",
+        "bounds": [
+          662,
+          2276,
+          916,
+          2416
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-restopros.png",
+        "sourceSha256": "0ff2ebb21dd7425c451888dd1e0e6998d4a187150e9bd13fb9a44b8c3b8a1a9f",
+        "bounds": [
+          935,
+          2276,
+          1159,
+          2416
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-jewelry-chaniya-choli.png",
+        "sourceSha256": "7e2ccee4f16d6bdd8239f581f1d74cdf559a3ffa5520e540d4ce46d2323e5a77",
+        "bounds": [
+          1178,
+          2276,
+          1315,
+          2416
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-rayarc-financial.png",
+        "sourceSha256": "e258c105aa38cbea0c298f34e494c715fd44713f27533234a90aaa49c53c848c",
+        "bounds": [
+          1334,
+          2276,
+          1614,
+          2416
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-sanatan-llc.png",
+        "sourceSha256": "9dc53fba21c5043dfd37efd5c11dc2693f619cd9472edb9b4f679f68ea3a2594",
+        "bounds": [
+          1633,
+          2276,
+          1773,
+          2416
+        ],
+        "exactOpaquePixelsVerified": true
+      }
+    ],
+    "qrBounds": [
+      [
+        218,
+        1582,
+        563,
+        1927
+      ],
+      [
+        1277,
+        1584,
+        1622,
+        1929
+      ]
+    ],
+    "nativeEventTextAndBackgroundPixelsUnchanged": true,
+    "nativeSourceReused": "8b59b5f278fe3de1fa9cd2b0eb0c1bc7aba512838bd09f2a618f9ff758406cf7.artwork.png",
+    "qrPixelsFillAllocatedSpace": true,
+    "quietZoneModules": 4,
+    "brandFidelity": "Exact prepared logos proportionally fitted from unchanged original assets, not model-redrawn lettering.",
+    "eventSubtitle": "with DJ Bhatia & Special Laser Lights",
+    "nativeCopyOcrVerified": {
+      "djBhatia": true,
+      "revisedPrices": true,
+      "freeAdmissionRules": true,
+      "eventDateAndAddress": true,
+      "allTempleAndPriestPhones": true,
+      "templeEmail": true
+    }
+  },
+  {
+    "palette": "lotus-rose",
+    "layout": "centered",
+    "file": "flyers/raas-garba-03-lotus-rose-centered.png",
+    "width": 2112,
+    "height": 2640,
+    "sha256": "d3b2e1f9c723ca94ab4fdb71afa2b52d8b0f148635816dbc0982d716b6eeef19",
+    "promptHash": "fb279f4d8bc839ed7e6a1e699593c43adee462f0afd71e784a9c651a237e4d0c",
+    "promptVersion": "flyer-intent-catalog-v34",
+    "model": "gpt-image-2.5-sunburst",
+    "quality": "high",
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "qrCodeScale": 1.2,
+    "organizerLogoScale": 0.8,
+    "method": "Fresh full-canvas generation through canonical generate_flyer(force=True), supplied only a fresh config-derived schematic and official temple reference. The model generates all event text, typography and background together. Original prepared logos are proportionally fitted between the detected native sponsor heading and contact footnote. Exact QR codes fill their native openings at a minimum 330-pixel square size; at most 10% size normalization is allowed only when an edge guard confirms no nearby text or artwork would be covered. No previous flyer reference, localized text-correction mask, retyped event text or background patch. Only original prepared logo assets and functional QR pixels are composited afterward.",
+    "nativeArtworkSha256": "dbffc028a690a7662dbd0e755eb1ce08fe5e9c2ec23b80969cadfdc2cf0e7ad9",
+    "nativeSourcePromptHash": "300a1592c0139ae0416612483ab5da3c9a366133866a14388caaeccb5e32167a",
+    "nativeRecognitionBounds": [
+      2033,
+      2421
+    ],
+    "brandPlacements": [
+      {
+        "asset": "prepared-personal-touch.png",
+        "sourceSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+        "bounds": [
+          711,
+          2033,
+          1038,
+          2251
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-haven-of-heat.png",
+        "sourceSha256": "ae6084222b7062eb3a951dc433ca703caa022a93e1733fe69e2429c9099b8e94",
+        "bounds": [
+          1074,
+          2033,
+          1401,
+          2251
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-tandoori-bites.png",
+        "sourceSha256": "bfa0c7d799456ba0b27415d4c61262b1214fac489c4fdda941919b2b0b738b44",
+        "bounds": [
+          253,
+          2262,
+          418,
+          2420
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-seattle-samosa.png",
+        "sourceSha256": "f10ca95bbae95bc74f2e09d3147a42ca275140bdd87b1e61288b218c614a2f60",
+        "bounds": [
+          437,
+          2262,
+          595,
+          2420
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-satguru-jewellers.png",
+        "sourceSha256": "9a57856301eaeb9af6aa7cbfc2738f93cc760bebd6a17b754813f7bece20f8eb",
+        "bounds": [
+          614,
+          2262,
+          901,
+          2420
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-restopros.png",
+        "sourceSha256": "0ff2ebb21dd7425c451888dd1e0e6998d4a187150e9bd13fb9a44b8c3b8a1a9f",
+        "bounds": [
+          920,
+          2262,
+          1173,
+          2420
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-jewelry-chaniya-choli.png",
+        "sourceSha256": "7e2ccee4f16d6bdd8239f581f1d74cdf559a3ffa5520e540d4ce46d2323e5a77",
+        "bounds": [
+          1192,
+          2262,
+          1347,
+          2420
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-rayarc-financial.png",
+        "sourceSha256": "e258c105aa38cbea0c298f34e494c715fd44713f27533234a90aaa49c53c848c",
+        "bounds": [
+          1366,
+          2262,
+          1682,
+          2420
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-sanatan-llc.png",
+        "sourceSha256": "9dc53fba21c5043dfd37efd5c11dc2693f619cd9472edb9b4f679f68ea3a2594",
+        "bounds": [
+          1701,
+          2262,
+          1859,
+          2420
+        ],
+        "exactOpaquePixelsVerified": true
+      }
+    ],
+    "qrBounds": [
+      [
+        140,
+        1558,
+        486,
+        1904
+      ],
+      [
+        1135,
+        1557,
+        1481,
+        1903
+      ]
+    ],
+    "nativeEventTextAndBackgroundPixelsUnchanged": true,
+    "nativeSourceReused": "300a1592c0139ae0416612483ab5da3c9a366133866a14388caaeccb5e32167a.artwork.png",
+    "qrPixelsFillAllocatedSpace": true,
+    "quietZoneModules": 4,
+    "brandFidelity": "Exact prepared logos proportionally fitted from unchanged original assets, not model-redrawn lettering.",
+    "eventSubtitle": "with DJ Bhatia & Special Laser Lights",
+    "nativeCopyOcrVerified": {
+      "djBhatia": true,
+      "revisedPrices": true,
+      "freeAdmissionRules": true,
+      "eventDateAndAddress": true,
+      "allTempleAndPriestPhones": true,
+      "templeEmail": true
+    }
+  },
+  {
+    "palette": "sandalwood",
+    "layout": "balanced",
+    "file": "flyers/raas-garba-04-sandalwood-balanced.png",
+    "width": 2112,
+    "height": 2640,
+    "sha256": "0ae927b739f5d457f91568f3afb96edaf242faf48df2bb584868c673c8ecc821",
+    "promptHash": "043b062253f7bea53f3fa511f35adf1bf79d326ef97331c3640451a66cce5ed3",
+    "promptVersion": "flyer-intent-catalog-v34",
+    "model": "gpt-image-2.5-sunburst",
+    "quality": "high",
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "qrCodeScale": 1.2,
+    "organizerLogoScale": 0.8,
+    "method": "Fresh full-canvas generation through canonical generate_flyer(force=True), supplied only a fresh config-derived schematic and official temple reference. The model generates all event text, typography and background together. Original prepared logos are proportionally fitted between the detected native sponsor heading and contact footnote. Exact QR codes fill their native openings at a minimum 330-pixel square size; at most 10% size normalization is allowed only when an edge guard confirms no nearby text or artwork would be covered. No previous flyer reference, localized text-correction mask, retyped event text or background patch. Only original prepared logo assets and functional QR pixels are composited afterward.",
+    "nativeArtworkSha256": "5cf2363dc4ed0f7a1a35af8b92dd1af7bbe4bdc68c0737ff75c411b985eb90a6",
+    "nativeSourcePromptHash": "4ad792d7ec144efc1f754f753afcca110ba4d9901a4282b59c2b11e8ed895cd6",
+    "nativeRecognitionBounds": [
+      2004,
+      2424
+    ],
+    "brandPlacements": [
+      {
+        "asset": "prepared-personal-touch.png",
+        "sourceSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+        "bounds": [
+          684,
+          2004,
+          1038,
+          2240
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-haven-of-heat.png",
+        "sourceSha256": "ae6084222b7062eb3a951dc433ca703caa022a93e1733fe69e2429c9099b8e94",
+        "bounds": [
+          1074,
+          2004,
+          1428,
+          2240
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-tandoori-bites.png",
+        "sourceSha256": "bfa0c7d799456ba0b27415d4c61262b1214fac489c4fdda941919b2b0b738b44",
+        "bounds": [
+          187,
+          2251,
+          366,
+          2423
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-seattle-samosa.png",
+        "sourceSha256": "f10ca95bbae95bc74f2e09d3147a42ca275140bdd87b1e61288b218c614a2f60",
+        "bounds": [
+          385,
+          2251,
+          557,
+          2423
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-satguru-jewellers.png",
+        "sourceSha256": "9a57856301eaeb9af6aa7cbfc2738f93cc760bebd6a17b754813f7bece20f8eb",
+        "bounds": [
+          576,
+          2251,
+          888,
+          2423
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-restopros.png",
+        "sourceSha256": "0ff2ebb21dd7425c451888dd1e0e6998d4a187150e9bd13fb9a44b8c3b8a1a9f",
+        "bounds": [
+          907,
+          2251,
+          1183,
+          2423
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-jewelry-chaniya-choli.png",
+        "sourceSha256": "7e2ccee4f16d6bdd8239f581f1d74cdf559a3ffa5520e540d4ce46d2323e5a77",
+        "bounds": [
+          1202,
+          2251,
+          1371,
+          2423
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-rayarc-financial.png",
+        "sourceSha256": "e258c105aa38cbea0c298f34e494c715fd44713f27533234a90aaa49c53c848c",
+        "bounds": [
+          1390,
+          2251,
+          1734,
+          2423
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-sanatan-llc.png",
+        "sourceSha256": "9dc53fba21c5043dfd37efd5c11dc2693f619cd9472edb9b4f679f68ea3a2594",
+        "bounds": [
+          1753,
+          2251,
+          1925,
+          2423
+        ],
+        "exactOpaquePixelsVerified": true
+      }
+    ],
+    "qrBounds": [
+      [
+        149,
+        1515,
+        508,
+        1874
+      ],
+      [
+        1179,
+        1516,
+        1538,
+        1875
+      ]
+    ],
+    "nativeEventTextAndBackgroundPixelsUnchanged": true,
+    "nativeSourceReused": "4ad792d7ec144efc1f754f753afcca110ba4d9901a4282b59c2b11e8ed895cd6.artwork.png",
+    "qrPixelsFillAllocatedSpace": true,
+    "quietZoneModules": 4,
+    "brandFidelity": "Exact prepared logos proportionally fitted from unchanged original assets, not model-redrawn lettering.",
+    "eventSubtitle": "with DJ Bhatia & Special Laser Lights",
+    "nativeCopyOcrVerified": {
+      "djBhatia": true,
+      "revisedPrices": true,
+      "freeAdmissionRules": true,
+      "eventDateAndAddress": true,
+      "allTempleAndPriestPhones": true,
+      "templeEmail": true
+    }
+  },
+  {
+    "palette": "navratri-orange",
+    "layout": "hero-top",
+    "file": "flyers/raas-garba-05-navratri-orange-hero-top.png",
+    "width": 2112,
+    "height": 2640,
+    "sha256": "063be3dbf2ac95544ad590e14c84cafee0ab325d2891ff237cb6195f790645ab",
+    "promptHash": "10b0f3a1dbfa3e4f63fa6dde0a92414a582b648338ff1753235d18bb691fa05b",
+    "promptVersion": "flyer-intent-catalog-v34",
+    "model": "gpt-image-2.5-sunburst",
+    "quality": "high",
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "qrCodeScale": 1.2,
+    "organizerLogoScale": 0.8,
+    "method": "Fresh full-canvas generation through canonical generate_flyer(force=True), supplied only a fresh config-derived schematic and official temple reference. The model generates all event text, typography and background together. Original prepared logos are proportionally fitted between the detected native sponsor heading and contact footnote. Exact QR codes fill their native openings at a minimum 330-pixel square size; at most 10% size normalization is allowed only when an edge guard confirms no nearby text or artwork would be covered. No previous flyer reference, localized text-correction mask, retyped event text or background patch. Only original prepared logo assets and functional QR pixels are composited afterward.",
+    "nativeArtworkSha256": "ca9ee4e81fef8276a32c9e59093d4d4bf940705e67029b0e3990435920ebf51a",
+    "nativeSourcePromptHash": "aa381563520b1453feb19b053893fe9cbf21676357303efb76d57a536988ac53",
+    "nativeRecognitionBounds": [
+      2089,
+      2454
+    ],
+    "brandPlacements": [
+      {
+        "asset": "prepared-personal-touch.png",
+        "sourceSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+        "bounds": [
+          732,
+          2089,
+          1038,
+          2293
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-haven-of-heat.png",
+        "sourceSha256": "ae6084222b7062eb3a951dc433ca703caa022a93e1733fe69e2429c9099b8e94",
+        "bounds": [
+          1074,
+          2089,
+          1380,
+          2293
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-tandoori-bites.png",
+        "sourceSha256": "bfa0c7d799456ba0b27415d4c61262b1214fac489c4fdda941919b2b0b738b44",
+        "bounds": [
+          295,
+          2304,
+          450,
+          2453
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-seattle-samosa.png",
+        "sourceSha256": "f10ca95bbae95bc74f2e09d3147a42ca275140bdd87b1e61288b218c614a2f60",
+        "bounds": [
+          469,
+          2304,
+          618,
+          2453
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-satguru-jewellers.png",
+        "sourceSha256": "9a57856301eaeb9af6aa7cbfc2738f93cc760bebd6a17b754813f7bece20f8eb",
+        "bounds": [
+          637,
+          2304,
+          908,
+          2453
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-restopros.png",
+        "sourceSha256": "0ff2ebb21dd7425c451888dd1e0e6998d4a187150e9bd13fb9a44b8c3b8a1a9f",
+        "bounds": [
+          927,
+          2304,
+          1166,
+          2453
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-jewelry-chaniya-choli.png",
+        "sourceSha256": "7e2ccee4f16d6bdd8239f581f1d74cdf559a3ffa5520e540d4ce46d2323e5a77",
+        "bounds": [
+          1185,
+          2304,
+          1331,
+          2453
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-rayarc-financial.png",
+        "sourceSha256": "e258c105aa38cbea0c298f34e494c715fd44713f27533234a90aaa49c53c848c",
+        "bounds": [
+          1350,
+          2304,
+          1648,
+          2453
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-sanatan-llc.png",
+        "sourceSha256": "9dc53fba21c5043dfd37efd5c11dc2693f619cd9472edb9b4f679f68ea3a2594",
+        "bounds": [
+          1667,
+          2304,
+          1816,
+          2453
+        ],
+        "exactOpaquePixelsVerified": true
+      }
+    ],
+    "qrBounds": [
+      [
+        128,
+        1642,
+        458,
+        1972
+      ],
+      [
+        1208,
+        1642,
+        1538,
+        1972
+      ]
+    ],
+    "nativeEventTextAndBackgroundPixelsUnchanged": true,
+    "nativeSourceReused": "aa381563520b1453feb19b053893fe9cbf21676357303efb76d57a536988ac53.artwork.png",
+    "qrPixelsFillAllocatedSpace": true,
+    "quietZoneModules": 4,
+    "brandFidelity": "Exact prepared logos proportionally fitted from unchanged original assets, not model-redrawn lettering.",
+    "eventSubtitle": "with DJ Bhatia & Special Laser Lights",
+    "nativeCopyOcrVerified": {
+      "djBhatia": true,
+      "revisedPrices": true,
+      "freeAdmissionRules": true,
+      "eventDateAndAddress": true,
+      "allTempleAndPriestPhones": true,
+      "templeEmail": true
+    }
+  },
+  {
+    "palette": "navratri-yellow",
+    "layout": "centered",
+    "file": "flyers/raas-garba-06-navratri-yellow-centered.png",
+    "width": 2112,
+    "height": 2640,
+    "sha256": "27c46f07cf1633fd10393aa410a685a2740a66a0a793abc0123930bfa2586ce7",
+    "promptHash": "adeb0831c8210ed0d4400252df4a531538776d9f428524c34719317674169b90",
+    "promptVersion": "flyer-intent-catalog-v34",
+    "model": "gpt-image-2.5-sunburst",
+    "quality": "high",
+    "verifiedQrUrls": [
+      "https://redmondhindutempleandculturalcenter.org/register-attendee/",
+      "https://redmondhindutempleandculturalcenter.org/register-vendor/"
+    ],
+    "qrCodeScale": 1.2,
+    "organizerLogoScale": 0.8,
+    "method": "Fresh full-canvas generation through canonical generate_flyer(force=True), supplied only a fresh config-derived schematic and official temple reference. The model generates all event text, typography and background together. Original prepared logos are proportionally fitted between the detected native sponsor heading and contact footnote. Exact QR codes fill their native openings at a minimum 330-pixel square size; at most 10% size normalization is allowed only when an edge guard confirms no nearby text or artwork would be covered. No previous flyer reference, localized text-correction mask, retyped event text or background patch. Only original prepared logo assets and functional QR pixels are composited afterward.",
+    "nativeArtworkSha256": "55ea9f4740c4e758de4d9b6da8521976959d502fc726bf3c40ff0f3f6d79be23",
+    "nativeSourcePromptHash": "654c04fb9ecdd18941a3c010c00f06544260f6dbd97f2bb64a9ccf91b7b37429",
+    "nativeRecognitionBounds": [
+      2060,
+      2425
+    ],
+    "brandPlacements": [
+      {
+        "asset": "prepared-personal-touch.png",
+        "sourceSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+        "bounds": [
+          732,
+          2060,
+          1038,
+          2264
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-haven-of-heat.png",
+        "sourceSha256": "ae6084222b7062eb3a951dc433ca703caa022a93e1733fe69e2429c9099b8e94",
+        "bounds": [
+          1074,
+          2060,
+          1380,
+          2264
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-tandoori-bites.png",
+        "sourceSha256": "bfa0c7d799456ba0b27415d4c61262b1214fac489c4fdda941919b2b0b738b44",
+        "bounds": [
+          295,
+          2275,
+          450,
+          2424
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-seattle-samosa.png",
+        "sourceSha256": "f10ca95bbae95bc74f2e09d3147a42ca275140bdd87b1e61288b218c614a2f60",
+        "bounds": [
+          469,
+          2275,
+          618,
+          2424
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-satguru-jewellers.png",
+        "sourceSha256": "9a57856301eaeb9af6aa7cbfc2738f93cc760bebd6a17b754813f7bece20f8eb",
+        "bounds": [
+          637,
+          2275,
+          908,
+          2424
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-restopros.png",
+        "sourceSha256": "0ff2ebb21dd7425c451888dd1e0e6998d4a187150e9bd13fb9a44b8c3b8a1a9f",
+        "bounds": [
+          927,
+          2275,
+          1166,
+          2424
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-jewelry-chaniya-choli.png",
+        "sourceSha256": "7e2ccee4f16d6bdd8239f581f1d74cdf559a3ffa5520e540d4ce46d2323e5a77",
+        "bounds": [
+          1185,
+          2275,
+          1331,
+          2424
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-rayarc-financial.png",
+        "sourceSha256": "e258c105aa38cbea0c298f34e494c715fd44713f27533234a90aaa49c53c848c",
+        "bounds": [
+          1350,
+          2275,
+          1648,
+          2424
+        ],
+        "exactOpaquePixelsVerified": true
+      },
+      {
+        "asset": "prepared-sanatan-llc.png",
+        "sourceSha256": "9dc53fba21c5043dfd37efd5c11dc2693f619cd9472edb9b4f679f68ea3a2594",
+        "bounds": [
+          1667,
+          2275,
+          1816,
+          2424
+        ],
+        "exactOpaquePixelsVerified": true
+      }
+    ],
+    "qrBounds": [
+      [
+        155,
+        1556,
+        520,
+        1921
+      ],
+      [
+        1184,
+        1556,
+        1549,
+        1921
+      ]
+    ],
+    "nativeEventTextAndBackgroundPixelsUnchanged": true,
+    "nativeSourceReused": "654c04fb9ecdd18941a3c010c00f06544260f6dbd97f2bb64a9ccf91b7b37429.artwork.png",
+    "qrPixelsFillAllocatedSpace": true,
+    "quietZoneModules": 4,
+    "brandFidelity": "Exact prepared logos proportionally fitted from unchanged original assets, not model-redrawn lettering.",
+    "eventSubtitle": "with DJ Bhatia & Special Laser Lights",
+    "nativeCopyOcrVerified": {
+      "djBhatia": true,
+      "revisedPrices": true,
+      "freeAdmissionRules": true,
+      "eventDateAndAddress": true,
+      "allTempleAndPriestPhones": true,
+      "templeEmail": true
+    }
+  }
+]

@@ -4,11 +4,45 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from scripts.prepare_garba_logos import (
-    ASSETS, extract_satguru_artwork, remove_exterior_white_background, remove_plain_background,
+    ASSETS, LOGOS, darken_restopros_blue, extract_satguru_artwork,
+    remove_exterior_white_background, remove_plain_background,
 )
 
 
 class PrepareGarbaLogosTests(unittest.TestCase):
+    def test_restopros_darkening_preserves_flame_alpha_and_original(self):
+        source = Image.new("RGBA", (3, 1))
+        source.putdata([(40, 140, 220, 128), (255, 150, 10, 255), (240, 240, 240, 0)])
+        before = np.asarray(source).copy()
+        result = darken_restopros_blue(source)
+        self.assertEqual(result.getpixel((0, 0)), (26, 91, 143, 128))
+        self.assertEqual(result.getpixel((1, 0)), source.getpixel((1, 0)))
+        self.assertEqual(result.getpixel((2, 0)), source.getpixel((2, 0)))
+        np.testing.assert_array_equal(np.asarray(result)[:, :, 3], before[:, :, 3])
+        np.testing.assert_array_equal(np.asarray(source), before)
+
+    def test_haven_installs_the_approved_matching_height_card_without_changes(self):
+        review = ASSETS.parents[2] / "design-assets" / "raas-garba-logos" / "review-two-main-sponsors"
+        approved = (review / "haven-of-heat.png").read_bytes()
+        self.assertEqual((ASSETS / "haven-of-heat-approved-card.png").read_bytes(), approved)
+        self.assertEqual((ASSETS / "prepared-haven-of-heat.png").read_bytes(), approved)
+        for filename in ("prepared-haven-of-heat.png", "prepared-personal-touch.png"):
+            with Image.open(ASSETS / filename) as image:
+                self.assertEqual(image.size, (1024, 682))
+
+    def test_new_logos_keep_their_original_background_and_transparency(self):
+        specs = {slug: (filename, treatment) for slug, _, filename, treatment, *_ in LOGOS}
+        for slug in ("personal-touch", "sanatan-llc"):
+            filename, treatment = specs[slug]
+            self.assertIsNone(treatment)
+            prepared = ASSETS / f"prepared-{slug}.png"
+            self.assertEqual(prepared.read_bytes(), (ASSETS / filename).read_bytes())
+        with Image.open(ASSETS / specs["personal-touch"][0]) as image:
+            self.assertEqual(image.convert("RGBA").getpixel((0, 0)), (9, 50, 54, 255))
+        with Image.open(ASSETS / specs["sanatan-llc"][0]) as image:
+            self.assertEqual(image.getpixel((0, 0))[3], 0)
+            self.assertEqual(image.getpixel((384, 384))[3], 255)
+
     def test_black_matte_removal_keeps_dark_logo_outlines_and_dimensions(self):
         image = Image.new("RGBA", (40, 30), "black")
         image.putpixel((15, 12), (35, 31, 32, 255))

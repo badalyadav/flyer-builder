@@ -1,0 +1,152 @@
+{
+  "status": "Logo review only; not installed into flyer layouts.",
+  "logos": [
+    {
+      "name": "Haven of Heat",
+      "file": "haven-of-heat.png",
+      "original": "originals/haven-of-heat.png",
+      "width": 1024,
+      "height": 682,
+      "crop": null,
+      "sourceSha256": "31d835d6859b80484ae8b2310cf917217762727ebc89b0a21ef66e331c268efc",
+      "preparedSha256": "ae6084222b7062eb3a951dc433ca703caa022a93e1733fe69e2429c9099b8e94",
+      "treatment": "1024x682 black card. Original symbol, wordmark and America's trusted sauna and cold plunge partner slogan retained. Supporting science-of-heat-and-cold slogan removed. Original website and phone enlarged together on one row; original email enlarged on the second row, all uniformly scaled 1.65x from source without retyping or AI redraw. Upper artwork shifted down by 14 pixels; measured visible top margin is 30 pixels. Personal Touch unchanged.",
+      "components": [
+        {
+          "name": "Original website and phone",
+          "sourceCrop": [
+            90,
+            414,
+            549,
+            450
+          ],
+          "position": [
+            133,
+            525
+          ],
+          "uniformScale": 1.65,
+          "scaledSize": [
+            757,
+            59
+          ]
+        },
+        {
+          "name": "Original email",
+          "sourceCrop": [
+            563,
+            414,
+            874,
+            450
+          ],
+          "position": [
+            255,
+            592
+          ],
+          "uniformScale": 1.65,
+          "scaledSize": [
+            513,
+            59
+          ]
+        }
+      ],
+      "upperArtworkComposition": {
+        "components": [
+          {
+            "name": "House/heat symbol",
+            "sourceCrop": [
+              78,
+              130,
+              204,
+              254
+            ],
+            "position": [
+              386,
+              26
+            ],
+            "uniformScale": 2
+          },
+          {
+            "name": "Original wordmark",
+            "sourceCrop": [
+              207,
+              164,
+              851,
+              249
+            ],
+            "position": [
+              190,
+              276
+            ],
+            "uniformScale": 1
+          },
+          {
+            "name": "Primary slogan",
+            "sourceCrop": [
+              207,
+              268,
+              891,
+              310
+            ],
+            "position": [
+              170,
+              394
+            ],
+            "uniformScale": 1
+          }
+        ],
+        "contentTransform": {
+          "sourcePreparedSha256": "9d3e6d9e4df17ad5fb4624e039ee1b5f59200e6bfc170253a77ffda904170ecd",
+          "sourceCanvas": [
+            1024,
+            682
+          ],
+          "crop": [
+            118,
+            46,
+            896,
+            596
+          ],
+          "uniformScale": 1.1963636363636363,
+          "position": [
+            46,
+            12
+          ],
+          "scaledContentSize": [
+            931,
+            658
+          ],
+          "minimumOuterPadding": 12,
+          "componentsCoordinateSpace": "Original card layout before this contentTransform"
+        },
+        "previousPreparedSha256": "702e1c885ecec689f26e41d3f0d2b330f38d4ca03ebac917d68e217e0e34c239",
+        "copiedRegion": [
+          0,
+          0,
+          1024,
+          490
+        ],
+        "finalTranslation": [
+          0,
+          14
+        ],
+        "note": "Symbol, wordmark and primary slogan preserved exactly; shifted down 14 pixels."
+      },
+      "contactDetails": {
+        "website": "havenofheat.com",
+        "phone": "(360) 233-2867",
+        "email": "info@havenofheat.com"
+      }
+    },
+    {
+      "name": "Personal Touch",
+      "file": "personal-touch.png",
+      "original": "originals/personal-touch.png",
+      "width": 1024,
+      "height": 682,
+      "crop": null,
+      "sourceSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+      "preparedSha256": "71ebcb6a88ce1854e3031823cd7901cad7d2d988ed394064c511d3378deeb6e5",
+      "treatment": "Complete original artwork retained byte-for-byte, including dark teal background, white heart mark, name and tagline. No editing, resizing or redraw."
+    }
+  ]
+}

@@ -644,6 +644,19 @@ class FlyerServiceTests(unittest.TestCase):
             {(145, 145)},
         )
 
+    def test_native_composition_can_place_large_qr_slots_above_midpoint(self):
+        image = Image.new("RGB", (2112, 2640), "#4a1020")
+        draw = ImageDraw.Draw(image)
+        regions = [(100, 1260, 460, 1620), (1650, 1280, 2010, 1640)]
+        for left, top, right, bottom in regions:
+            draw.rectangle((left, top, right - 1, bottom - 1), fill="white")
+        with self.assertRaises(RuntimeError):
+            _detect_qr_slot_regions(image, 2, scale=1.2)
+        self.assertEqual(
+            _detect_qr_slot_regions(image, 2, scale=1.2, allow_upper_slots=True),
+            regions,
+        )
+
     def test_detects_scaled_high_resolution_slots_across_white_thresholds(self):
         image = Image.new("RGB", (2112, 2640), "#4a1020")
         image.paste((250, 250, 250), (113, 1812, 304, 1987))
@@ -675,6 +688,26 @@ class FlyerServiceTests(unittest.TestCase):
         image.paste("white", (120, 1080, 215, 1175))
         with self.assertRaisesRegex(RuntimeError, "0 detectable white QR slots"):
             _detect_qr_slot_regions(image, 1)
+
+    def test_full_slot_qr_keeps_only_its_required_quiet_zone(self):
+        url = "https://redmondhindutempleandculturalcenter.org/register-attendee/"
+        code = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=1, border=4)
+        code.add_data(url)
+        code.make(fit=True)
+        modules = len(code.get_matrix())
+        for size in (141, 330, 343, 365, 492):
+            with self.subTest(size=size):
+                image = create_qr_image(url, size, fill_slot=True)
+                pixels = np.asarray(image)
+                black_y, black_x = np.where(np.all(pixels == 0, axis=2))
+                expected = size * 4 / modules
+                self.assertAlmostEqual(int(black_x.min()), expected, delta=1)
+                self.assertAlmostEqual(int(black_y.min()), expected, delta=1)
+                self.assertAlmostEqual(size - 1 - int(black_x.max()), expected, delta=1)
+                self.assertAlmostEqual(size - 1 - int(black_y.max()), expected, delta=1)
+                self.assertTrue(set(np.unique(pixels)).issubset({0, 255}))
+                decoded, _, _ = cv2.QRCodeDetector().detectAndDecode(pixels)
+                self.assertEqual(decoded, url)
 
     def test_qr_fills_slot_without_padding_beyond_quiet_zone(self):
         url = "https://redmondhindutempleandculturalcenter.org/register-attendee/"

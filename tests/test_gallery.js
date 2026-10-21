@@ -51,6 +51,8 @@ test("revised Garba vendor tiers and assets survive preset selection without lea
   assert.deepEqual(JSON.parse(JSON.stringify(context.state.content.vendors)), vendors);
   assert.deepEqual(JSON.parse(JSON.stringify(context.state.content.contacts)), revised.contacts);
   assert.equal(context.state.content.organicComposition, true);
+  assert.equal(context.state.content.qrCodeScale, 1.2);
+  assert.equal(context.state.content.organizerLogoScale, 0.8);
   assert.equal(context.state.outputSize, "large");
   assert.equal(context.state.content.registration.enclosed, true);
   assert.equal(context.state.content.vendorRegistration.enclosed, true);
@@ -58,15 +60,24 @@ test("revised Garba vendor tiers and assets survive preset selection without lea
   assert.equal(context.state.content.sponsorship.mainSponsorLabel, "");
   assert.equal(context.state.content.sponsorship.heading, "Sponsored By");
   assert.equal(context.state.content.sponsorship.preserveArtwork, false);
+  assert.equal(context.state.content.sponsorship.preserveBrandAssets, true);
   assert.equal(context.state.content.sponsorship.useCompleteArtwork, true);
+  assert.equal(context.state.content.sponsorship.equalSponsorProminence, true);
+  assert.equal(context.state.content.sponsorship.surroundMainSponsors, false);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.state.content.sponsors)), revised.sponsors);
   vm.runInContext('state.content.vendors[0].name = "Edited business"', context);
   assert.equal(vendors[0].name, "Approved Business");
   vm.runInContext('applyPreset("raas-garba-dandiya-night")', context);
   assert.deepEqual(JSON.parse(JSON.stringify(context.state.content.vendors)), []);
   assert.equal(context.state.content.organicComposition, false);
+  assert.equal(context.state.content.qrCodeScale, 1);
+  assert.equal(context.state.content.organizerLogoScale, 1);
   assert.equal(context.state.content.sponsorship.mainSponsorLabel, "");
   assert.equal(context.state.content.sponsorship.preserveArtwork, false);
+  assert.equal(context.state.content.sponsorship.preserveBrandAssets, false);
   assert.equal(context.state.content.sponsorship.useCompleteArtwork, false);
+  assert.equal(context.state.content.sponsorship.equalSponsorProminence, false);
+  assert.equal(context.state.content.sponsorship.surroundMainSponsors, false);
   assert.equal(context.state.outputSize, "large");
 });
 
